@@ -613,18 +613,31 @@ document.addEventListener('pointerdown', (e) => {
 }, { passive: true });
 
 /* ---------- partikler bagerst ---------- */
-/* Små lysprikker i grøn og cyan, der svæver langsomt opad og forbindes med svage linjer, når de er tæt på hinanden. Tegnes med ca. 30 billeder i sekundet og står stille, når fanen er skjult eller ved reduceret bevægelse. */
+/* Tre lag på ét canvas: 1) lysprikker i grøn og cyan, der svæver opad i forskellige tempi og forbindes med linjer, når de er tæt på,
+   2) store slørede lyskugler (bokeh), der driver langsomt skråt hen over, 3) kameraglimt som i en hal: korte lysblink, der dukker op tilfældige steder og dør ud.
+   Tegnes med ca. 30 billeder i sekundet og holder pause, når fanen er skjult. Slået fra ved reduceret bevægelse. */
 (function bgDots() {
-  const c = document.getElementById('bgdots'); if (!c || reduceMotion()) return; const ctx = c.getContext('2d'); let W = 0, H = 0, dots = [], last = 0;
-  const N = () => Math.round(Math.min(55, Math.max(24, innerWidth * innerHeight / 36000)));
-  function size() { W = c.width = innerWidth; H = c.height = innerHeight; while (dots.length < N()) dots.push(mk(true)); dots.length = N(); }
-  function mk(any) { const g = Math.random() < .6; return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: 1 + Math.random() * 2.2, vx: (Math.random() - .5) * .05, vy: -(.03 + Math.random() * .08), a: .25 + Math.random() * .5, g, p: Math.random() * Math.PI * 2 }; }
+  const c = document.getElementById('bgdots'); if (!c || reduceMotion()) return; const ctx = c.getContext('2d'); let W = 0, H = 0, dots = [], orbs = [], flashes = [], last = 0, nextFlash = 0;
+  const N = () => Math.round(Math.min(110, Math.max(40, innerWidth * innerHeight / 16000)));
+  const col = (g, a) => g ? `rgba(200,255,0,${a})` : `rgba(25,211,255,${a})`;
+  function size() { W = c.width = innerWidth; H = c.height = innerHeight; while (dots.length < N()) dots.push(mk(true)); dots.length = N(); if (!orbs.length) for (let i = 0; i < 7; i++) orbs.push(mkOrb(true)); }
+  function mk(any) { const g = Math.random() < .65, fast = Math.random() < .25; return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: fast ? .8 + Math.random() : 1.2 + Math.random() * 2.4, vx: (Math.random() - .5) * (fast ? .25 : .08), vy: -(fast ? .25 + Math.random() * .35 : .05 + Math.random() * .12), a: .25 + Math.random() * .55, g, p: Math.random() * Math.PI * 2 }; }
+  function mkOrb(any) { const g = Math.random() < .6, dir = Math.random() < .5 ? 1 : -1; return { x: any ? Math.random() * W : (dir > 0 ? -80 : W + 80), y: Math.random() * H, r: 40 + Math.random() * 90, vx: dir * (.08 + Math.random() * .12), vy: -(.02 + Math.random() * .05), a: .05 + Math.random() * .07, g, p: Math.random() * Math.PI * 2 }; }
   function frame(t) {
-    requestAnimationFrame(frame); if (document.hidden || t - last < 50) return; last = t; ctx.clearRect(0, 0, W, H);
-    for (const d of dots) { d.x += d.vx + Math.sin(t / 3200 + d.p) * .04; d.y += d.vy; if (d.y < -10 || d.x < -10 || d.x > W + 10) Object.assign(d, mk(false)); }
+    requestAnimationFrame(frame); if (document.hidden || t - last < 33) return; const dt = Math.min(3, (t - last) / 33); last = t; ctx.clearRect(0, 0, W, H);
+    /* lyskugler */
+    for (const o of orbs) { o.x += o.vx * dt; o.y += o.vy * dt + Math.sin(t / 4000 + o.p) * .15; if (o.x < -150 || o.x > W + 150 || o.y < -150) Object.assign(o, mkOrb(false));
+      const g = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.r); const pulse = .8 + .2 * Math.sin(t / 2600 + o.p); g.addColorStop(0, col(o.g, o.a * pulse)); g.addColorStop(1, col(o.g, 0)); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(o.x, o.y, o.r, 0, Math.PI * 2); ctx.fill(); }
+    /* prikker og linjer */
+    for (const d of dots) { d.x += (d.vx + Math.sin(t / 2600 + d.p) * .06) * dt; d.y += d.vy * dt; if (d.y < -10 || d.x < -10 || d.x > W + 10) Object.assign(d, mk(false)); }
     ctx.lineWidth = 1;
-    for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const a = dots[i], b = dots[j], dx = a.x - b.x, dy = a.y - b.y, q = dx * dx + dy * dy; if (q < 120 * 120) { ctx.strokeStyle = `rgba(200,255,0,${(1 - Math.sqrt(q) / 120) * .12})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
-    for (const d of dots) { const tw = .7 + .3 * Math.sin(t / 2200 + d.p); ctx.fillStyle = d.g ? `rgba(200,255,0,${d.a * tw})` : `rgba(25,211,255,${d.a * tw})`; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
+    for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const a = dots[i], b = dots[j], dx = a.x - b.x, dy = a.y - b.y, q = dx * dx + dy * dy; if (q < 130 * 130) { ctx.strokeStyle = `rgba(200,255,0,${(1 - Math.sqrt(q) / 130) * .16})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+    for (const d of dots) { const tw = .65 + .35 * Math.sin(t / 1600 + d.p); ctx.fillStyle = col(d.g, d.a * tw); ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
+    /* kameraglimt */
+    if (t > nextFlash) { nextFlash = t + 500 + Math.random() * 1600; flashes.push({ x: Math.random() * W, y: Math.random() * H * .8, t0: t, big: Math.random() < .2 }); }
+    flashes = flashes.filter(f => t - f.t0 < 700);
+    for (const f of flashes) { const k = (t - f.t0) / 700, a = (1 - k) * (1 - k), r = (f.big ? 26 : 12) * (1 + k * 2.2); const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, r); g.addColorStop(0, `rgba(255,255,255,${.9 * a})`); g.addColorStop(.25, `rgba(200,255,0,${.5 * a})`); g.addColorStop(1, 'rgba(200,255,0,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(f.x, f.y, r, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = `rgba(255,255,255,${.6 * a})`; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(f.x - r * 1.6, f.y); ctx.lineTo(f.x + r * 1.6, f.y); ctx.moveTo(f.x, f.y - r * 1.6); ctx.lineTo(f.x, f.y + r * 1.6); ctx.stroke(); }
   }
   size(); addEventListener('resize', size, { passive: true }); requestAnimationFrame(frame);
 })();

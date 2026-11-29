@@ -524,19 +524,20 @@ dialog[open]{display:flex;flex-direction:column}
 .bgfx canvas{position:absolute;inset:0;width:100%;height:100%;opacity:.8}
 .bgfx i{position:absolute;display:block;will-change:transform}
 .bgfx .b1,.bgfx .b2,.bgfx .b3{border-radius:50%;filter:blur(80px);opacity:.75}
-.bgfx .b1{width:64vw;height:64vw;left:-20vw;top:-26vw;background:radial-gradient(circle,rgba(200,255,0,.2),transparent 62%);animation:drift1 60s var(--ease-io) infinite alternate}
-.bgfx .b2{width:58vw;height:58vw;right:-22vw;top:16vh;background:radial-gradient(circle,rgba(25,211,255,.17),transparent 62%);animation:drift2 75s var(--ease-io) infinite alternate}
-.bgfx .b3{width:46vw;height:46vw;left:26vw;bottom:-28vw;background:radial-gradient(circle,rgba(200,255,0,.12),transparent 62%);animation:drift3 90s var(--ease-io) infinite alternate}
+.bgfx .b1{width:64vw;height:64vw;left:-20vw;top:-26vw;background:radial-gradient(circle,rgba(200,255,0,.2),transparent 62%);animation:drift1 32s var(--ease-io) infinite alternate,breathe 9s ease-in-out infinite}
+.bgfx .b2{width:58vw;height:58vw;right:-22vw;top:16vh;background:radial-gradient(circle,rgba(25,211,255,.17),transparent 62%);animation:drift2 40s var(--ease-io) infinite alternate,breathe 11s ease-in-out infinite reverse}
+.bgfx .b3{width:46vw;height:46vw;left:26vw;bottom:-28vw;background:radial-gradient(circle,rgba(200,255,0,.12),transparent 62%);animation:drift3 48s var(--ease-io) infinite alternate,breathe 13s ease-in-out infinite}
+@keyframes breathe{0%,100%{opacity:.6}50%{opacity:.95}}
 @keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(16vw,12vh) scale(1.18)}}
 @keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-14vw,-16vh) scale(.92)}}
 @keyframes drift3{from{transform:translate(0,0)}to{transform:translate(-18vw,-10vh) scale(1.25)}}
 /* Projektører: to lyskegler fra øverste hjørner, der svinger langsomt */
-.bgfx .s1,.bgfx .s2{top:-30vh;width:160vmax;height:160vmax;border-radius:0;transform-origin:0 0;background:conic-gradient(from 0deg at 0 0,transparent 0deg,rgba(200,255,0,.1) 8deg,rgba(200,255,0,.2) 14deg,rgba(200,255,0,.08) 22deg,transparent 30deg);mix-blend-mode:screen;opacity:.9}
-.bgfx .s1{left:-10vw;animation:sweep1 26s ease-in-out infinite alternate}
-.bgfx .s2{left:110vw;background:conic-gradient(from 0deg at 0 0,transparent 0deg,rgba(25,211,255,.09) 8deg,rgba(25,211,255,.18) 14deg,rgba(25,211,255,.06) 22deg,transparent 30deg);animation:sweep2 31s ease-in-out infinite alternate}
-@keyframes sweep1{from{transform:rotate(22deg)}to{transform:rotate(62deg)}}
-@keyframes sweep2{from{transform:rotate(118deg)}to{transform:rotate(158deg)}}
-.bgfx .grid{inset:-10% -10% -30%;opacity:.45;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;transform:perspective(900px) rotateX(62deg);transform-origin:50% 100%;mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);animation:gridmove 28s linear infinite}
+.bgfx .s1,.bgfx .s2{top:-30vh;width:160vmax;height:160vmax;border-radius:0;transform-origin:0 0;background:conic-gradient(from 0deg at 0 0,transparent 0deg,rgba(200,255,0,.12) 8deg,rgba(200,255,0,.26) 14deg,rgba(200,255,0,.1) 22deg,transparent 30deg);mix-blend-mode:screen;opacity:.9}
+.bgfx .s1{left:-10vw;animation:sweep1 16s ease-in-out infinite alternate}
+.bgfx .s2{left:110vw;background:conic-gradient(from 0deg at 0 0,transparent 0deg,rgba(25,211,255,.11) 8deg,rgba(25,211,255,.24) 14deg,rgba(25,211,255,.08) 22deg,transparent 30deg);animation:sweep2 19s ease-in-out infinite alternate}
+@keyframes sweep1{from{transform:rotate(8deg)}to{transform:rotate(78deg)}}
+@keyframes sweep2{from{transform:rotate(102deg)}to{transform:rotate(172deg)}}
+.bgfx .grid{inset:-10% -10% -30%;opacity:.6;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:72px 72px;transform:perspective(900px) rotateX(62deg);transform-origin:50% 100%;mask-image:linear-gradient(to top,rgba(0,0,0,1),transparent 70%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,1),transparent 70%);animation:gridmove 9s linear infinite}
 @keyframes gridmove{from{background-position:0 0,0 0}to{background-position:0 72px,0 0}}
 .wrap{position:relative;z-index:1}
 /* Knapper og kort: rolige overgange, løft ved hover */
