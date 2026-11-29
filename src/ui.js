@@ -139,7 +139,7 @@ function grow(el) { if (!el) return; el.style.height = 'auto'; el.style.height =
 function drawHero() {
   const empty = isEmpty(), tot = prog.total, goal = st.D * 60, diff = Math.round((goal - tot) / 60);
   const t = $('title'); if (document.activeElement !== t) { t.value = empty && !titleEdited ? '' : prog.title; grow(t); }
-  $('tot').textContent = mins(tot); $('tot-of').textContent = `af ${st.D} min.`;
+  const totEl = $('tot'), totTxt = mins(tot); if (totEl.textContent !== totTxt) { totEl.textContent = totTxt; totEl.classList.remove('bump'); void totEl.offsetWidth; totEl.classList.add('bump'); } $('tot-of').textContent = `af ${st.D} min.`;
   const sEl = $('status');
   sEl.textContent = empty ? 'Ingen rutiner endnu' : diff > 3 ? `${diff} min. tilbage at fylde` : diff < -1 ? `${-diff} min. over tiden` : 'Passer til timen';
   sEl.dataset.state = empty ? 'empty' : diff < -1 ? 'over' : diff > 3 ? 'under' : 'ok';
@@ -600,6 +600,15 @@ function gdFail(e) {
 }
 $('btn-gsign').addEventListener('click', () => { if (gd.on || (LS.get('gauth', 0) && gd.tok)) gdLogout(); else gdLogin(); });
 
+/* ---------- bølge ved klik ---------- */
+/* En lille cirkel, der breder sig fra klikpunktet på knapper og kort. Knappen får klassen rip-host (position: relative, overflow: hidden), så bølgen bliver inden i den. */
+document.addEventListener('pointerdown', (e) => {
+  const el = e.target.closest && e.target.closest('.btn, .kat, .wcard, .tab, .ic, .tbtn, .seg span, .chips span'); if (!el || el.disabled || reduceMotion()) return;
+  const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.1; el.classList.add('rip-host');
+  const s = document.createElement('span'); s.className = 'ripple'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
+  el.appendChild(s); setTimeout(() => s.remove(), 600);
+}, { passive: true });
+
 /* ---------- timer ---------- */
 const T = { segs: [], i: 0, left: 0, run: false, last: 0, shown: -1, sound: true, iv: 0, wait: '', ac: null, wl: null };
 const KIND = { w: 'Arbejde', r: 'Pause', s: 'Skift' };
@@ -647,7 +656,8 @@ function drawTimer() {
   $('t-kind').textContent = T.wait && !T.run ? T.wait : KIND[g.k];
   $('t-label').textContent = g.prep && g.l === 'Gør klar' ? 'Gør klar: ' + BYID[g.b.mid].name : g.l;
   $('t-sub').textContent = g.prep ? (g.d || BYID[g.b.mid].grp + ' · ' + g.b.inst.timing) : [g.d, g.b.inst.timing].filter(Boolean).join(' · ');
-  const str = mmss(sec); $('t-clock').innerHTML = [...str].map(c => c === ':' ? '<span class="col">:</span>' : `<span>${c}</span>`).join('');
+  const str = mmss(sec), ck = $('t-clock'); ck.innerHTML = [...str].map(c => c === ':' ? '<span class="col">:</span>' : `<span>${c}</span>`).join('');
+  ck.classList.toggle('last', T.run && sec <= 3 && sec >= 1 && g.k === 'w'); ck.classList.remove('tick'); void ck.offsetWidth; if (T.run) ck.classList.add('tick');
   const prep = $('t-prep');
   if (g.prep) { const v = g.b.inst.view; prep.hidden = false; prep.innerHTML = `<h3>${esc(BYID[g.b.mid].name)}</h3><p>${esc(BYID[g.b.mid].grp)} · ${esc(g.b.inst.timing)}</p>${g.b.inst.setup ? `<p>${esc(g.b.inst.setup)}</p>` : ''}${v.t === 'list' ? `<ol>${v.items.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : v.t === 'table' ? `<ol>${v.rows.map(r => `<li>${esc(r.join(' / '))}</li>`).join('')}</ol>` : ''}`; } else { prep.hidden = true; prep.innerHTML = ''; }
   timerAnim(g.k === 'w' && !g.prep ? animKey(g.l) : null);

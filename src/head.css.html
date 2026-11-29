@@ -514,4 +514,72 @@ dialog[open]{display:flex;flex-direction:column}
 /* den nye figur: farver i mørkt tema */
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--an3-body:#C9D4F2;--an3-r:#5B8BFF;--an3-l:#9CC2FF;--an3-floor:#1E2740;--an3-line:#2E3A5C;--an3-shadow:rgba(0,0,0,.35);--an3-prop:#B8C2DA;--an3-prop2:#8E9AB8;--an3-partner:#5C6887;--an3-eye:#0D111C;--sk-fig:#7FA6FF;--sk-inst:#E6EAF5;--sk-glove:#FF6B5E;--sk-pad:#F2C94C;--sk-prop:#B8C2DA;--sk-bag:#C9D4F2;--sk-cone:#FFA04A;--sk-floor:#1E2740;--sk-wall:#4B5878;--sk-route:#7FA6FF;--sk-zone:rgba(127,166,255,.12)}}
 :root[data-theme="dark"]{--an3-body:#C9D4F2;--an3-r:#5B8BFF;--an3-l:#9CC2FF;--an3-floor:#1E2740;--an3-line:#2E3A5C;--an3-shadow:rgba(0,0,0,.35);--an3-prop:#B8C2DA;--an3-prop2:#8E9AB8;--an3-partner:#5C6887;--an3-eye:#0D111C;--sk-fig:#7FA6FF;--sk-inst:#E6EAF5;--sk-glove:#FF6B5E;--sk-pad:#F2C94C;--sk-prop:#B8C2DA;--sk-bag:#C9D4F2;--sk-cone:#FFA04A;--sk-floor:#1E2740;--sk-wall:#4B5878;--sk-route:#7FA6FF;--sk-zone:rgba(127,166,255,.12)}
+
+/* ===== Liv og effekter (29. november 2026) =====
+   Baggrund: tre bløde lysskyer i fit-green og cyan, der driver langsomt bag indholdet. Knapper: løft, glød, tryk-skalering og en bølge (ripple) fra klikpunktet.
+   Indhold glider ind, når det tegnes. Alt slås fra ved "reduceret bevægelse". */
+:root{--ease:cubic-bezier(.2,.8,.2,1);--ease-io:cubic-bezier(.4,0,.2,1)}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bgfx i{position:absolute;display:block;border-radius:50%;filter:blur(70px);opacity:.55;will-change:transform}
+.bgfx .b1{width:62vw;height:62vw;left:-18vw;top:-24vw;background:radial-gradient(circle,rgba(200,255,0,.22),transparent 62%);animation:drift1 34s var(--ease-io) infinite alternate}
+.bgfx .b2{width:56vw;height:56vw;right:-20vw;top:18vh;background:radial-gradient(circle,rgba(25,211,255,.18),transparent 62%);animation:drift2 41s var(--ease-io) infinite alternate}
+.bgfx .b3{width:44vw;height:44vw;left:28vw;bottom:-26vw;background:radial-gradient(circle,rgba(200,255,0,.12),transparent 62%);animation:drift3 47s var(--ease-io) infinite alternate}
+@keyframes drift1{from{transform:translate(0,0) scale(1)}to{transform:translate(14vw,10vh) scale(1.15)}}
+@keyframes drift2{from{transform:translate(0,0) scale(1.1)}to{transform:translate(-12vw,-14vh) scale(.95)}}
+@keyframes drift3{from{transform:translate(0,0)}to{transform:translate(-16vw,-8vh) scale(1.2)}}
+.wrap{position:relative;z-index:1}
+/* Knapper og kort: bevægelse ved hover og tryk */
+.btn,.ic,.kat,.wcard,.tab,.tbtn,.seg span,.chips span,.quiet,.link,.lrow .btn{transition:transform .18s var(--ease),box-shadow .25s var(--ease),background-color .18s var(--ease),border-color .18s var(--ease),color .18s var(--ease),filter .18s var(--ease)}
+.btn:not(:disabled):hover,.tbtn:hover{transform:translateY(-1px)}
+.btn:not(:disabled):active,.ic:not(:disabled):active,.kat:not(:disabled):active,.wcard:not(:disabled):active,.tab:active,.tbtn:active,.seg label:active span,.chips label:active span{transform:scale(.96)}
+.btn.primary{position:relative;overflow:hidden;box-shadow:0 0 0 0 rgba(200,255,0,0)}
+.btn.primary:not(:disabled):hover,.hero .btn.primary:not(:disabled):hover{transform:translateY(-1px);box-shadow:0 8px 26px rgba(200,255,0,.35)}
+.btn.primary::after{content:"";position:absolute;top:-40%;bottom:-40%;left:-30%;width:28%;transform:skewX(-20deg) translateX(-200%);background:linear-gradient(90deg,transparent,rgba(255,255,255,.55),transparent);pointer-events:none}
+.btn.primary:not(:disabled):hover::after{animation:shimmer .7s var(--ease-io)}
+@keyframes shimmer{from{transform:skewX(-20deg) translateX(-200%)}to{transform:skewX(-20deg) translateX(520%)}}
+.kat:not(:disabled):hover{transform:translateY(-2px);box-shadow:inset 4px 0 0 var(--c),0 10px 28px rgba(0,0,0,.35)}
+.kat-i{transition:transform .25s var(--ease),box-shadow .25s var(--ease)}
+.kat:not(:disabled):hover .kat-i{transform:scale(1.1) rotate(-4deg);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 18%,transparent)}
+.wcard:not(:disabled):hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.ic:not(:disabled):hover{transform:translateY(-1px)}
+/* Bølge fra klikpunktet */
+.rip-host{position:relative;overflow:hidden}
+.ripple{position:absolute;border-radius:50%;pointer-events:none;transform:scale(0);background:rgba(200,255,0,.35);animation:ripple .55s var(--ease-io) forwards}
+.btn.primary .ripple,.kat .ripple,.tbtn.big .ripple{background:rgba(13,13,13,.18)}
+@keyframes ripple{to{transform:scale(2.6);opacity:0}}
+/* Indhold glider ind */
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:none}}
+@keyframes popin{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.sec,.blk,.kat,.wcard,.lrow,.ovrow,.saved li,.panel{animation:rise .38s var(--ease) both}
+.kat:nth-child(2),.wcard:nth-child(2){animation-delay:.04s} .kat:nth-child(3),.wcard:nth-child(3){animation-delay:.08s} .kat:nth-child(4),.wcard:nth-child(4){animation-delay:.12s} .kat:nth-child(5),.wcard:nth-child(5){animation-delay:.16s} .kat:nth-child(6),.wcard:nth-child(6){animation-delay:.2s} .kat:nth-child(7){animation-delay:.24s} .kat:nth-child(8){animation-delay:.28s} .kat:nth-child(9){animation-delay:.32s} .kat:nth-child(10){animation-delay:.36s} .kat:nth-child(11){animation-delay:.4s}
+.blk:nth-child(2){animation-delay:.05s} .blk:nth-child(3){animation-delay:.1s} .blk:nth-child(4){animation-delay:.15s}
+.hero{animation:popin .5s var(--ease) both}
+.tally b.bump{animation:pop .45s var(--ease)}
+.status[data-state="ok"]{animation:pop .5s var(--ease)}
+dialog[open]{animation:popin .24s var(--ease) both} dialog::backdrop{animation:fadein .25s both}
+.ed{animation:fadein .2s both} .ed>*{animation:popin .26s var(--ease) both}
+.toast{animation:toastin .4s cubic-bezier(.2,.9,.3,1.15) both}
+@keyframes toastin{from{opacity:0;transform:translateY(16px) scale(.96)}to{opacity:1;transform:none}}
+.demo,.rdemo{animation:popin .18s var(--ease) both}
+.track-bar i{transition:left .25s ease,width .25s ease,filter .2s}
+.track-bar i:hover{filter:brightness(1.25)}
+/* Timer: åndende glød bag uret under arbejde, tik ved hvert sekund og puls de sidste tre sekunder */
+.timer main{position:relative}
+.timer main::before{content:"";position:absolute;left:50%;top:38%;width:min(70vw,620px);height:min(70vw,620px);transform:translate(-50%,-50%);border-radius:50%;pointer-events:none;background:radial-gradient(circle,rgba(200,255,0,.16),transparent 65%);filter:blur(30px);opacity:0;transition:opacity .6s}
+.timer[data-kind="w"] main::before{opacity:1;animation:halo 2.4s ease-in-out infinite}
+.timer[data-kind="r"] main::before{opacity:1;background:radial-gradient(circle,rgba(25,211,255,.14),transparent 65%);animation:halo 3.2s ease-in-out infinite}
+@keyframes halo{0%,100%{transform:translate(-50%,-50%) scale(.94)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+.timer main>*{position:relative}
+.t-clock span{display:inline-block}
+.t-clock.tick span:not(.col){animation:tick .28s var(--ease)}
+@keyframes tick{0%{transform:translateY(-3px);opacity:.75}100%{transform:none;opacity:1}}
+.t-clock.last{animation:lastpulse 1s ease-in-out infinite}
+@keyframes lastpulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+.tbtn.big{transition:transform .18s var(--ease),box-shadow .25s var(--ease)} .tbtn.big:hover{box-shadow:0 8px 26px rgba(200,255,0,.35)}
+.t-prog div{box-shadow:0 0 12px rgba(200,255,0,.6)}
+@media (max-width:600px){ .bgfx i{filter:blur(40px);opacity:.45} }
+@media (prefers-reduced-motion:reduce){ .bgfx i,.sec,.blk,.kat,.wcard,.lrow,.ovrow,.saved li,.panel,.hero,.tally b.bump,.status,dialog[open],dialog::backdrop,.ed,.ed>*,.toast,.demo,.rdemo,.timer main::before,.t-clock span,.t-clock,.btn.primary::after{animation:none!important} .ripple{display:none} .btn,.ic,.kat,.wcard,.tab,.tbtn{transition:none} }
+
 </style>
