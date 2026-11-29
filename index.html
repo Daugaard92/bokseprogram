@@ -606,6 +606,7 @@ dialog.welcome{width:min(560px,calc(100% - 24px));text-align:center}
 .welcome-in p{color:var(--muted);font-size:16px;max-width:46ch}
 .welcome-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
 .tour{position:fixed;inset:0;z-index:120}
+dialog .tour{position:absolute}
 .tour-dim{position:absolute;inset:0}
 .tour-spot{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(5,5,5,.72),0 0 0 3px var(--fit),0 0 40px rgba(200,255,0,.45);transition:left .5s var(--spring),top .5s var(--spring),width .5s var(--spring),height .5s var(--spring);pointer-events:none}
 .tour-card{position:absolute;width:min(380px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;box-shadow:0 24px 70px rgba(0,0,0,.6);transition:left .5s var(--spring),top .5s var(--spring)}
@@ -8488,14 +8489,18 @@ function tourShow(i) {
   setTimeout(() => tourPlace(el, st), 320); setTimeout(() => tourPlace(el, st), 700);
 }
 function tourPlace(el, st) {
-  const spot = $('tour-spot'), card = $('tour-card'), vw = innerWidth, vh = innerHeight, m = 8;
+  const spot = $('tour-spot'), card = $('tour-card'), m = 8, host = $('tour').parentNode;
+  /* Ligger guiden inde i en dialog, er dens "skærm" dialogens boks: koordinater regnes fra dialogens kant, og kortet holdes inden for den. */
+  const hr = host === document.body ? { left: 0, top: 0, width: innerWidth, height: innerHeight } : host.getBoundingClientRect();
+  const vw = hr.width, vh = hr.height, ox = hr.left, oy = hr.top;
   if (!el) { spot.style.cssText = 'left:50%;top:40%;width:0;height:0'; card.style.left = Math.max(12, vw / 2 - 190) + 'px'; card.style.top = vh * .4 + 'px'; return; }
-  const r = el.getBoundingClientRect(); const big = st.pos === 'center';
+  const g = el.getBoundingClientRect(), r = { left: g.left - ox, top: g.top - oy, right: g.right - ox, bottom: g.bottom - oy, width: g.width, height: g.height }; const big = st.pos === 'center';
   spot.style.left = (r.left - m) + 'px'; spot.style.top = (r.top - m) + 'px'; spot.style.width = (r.width + 2 * m) + 'px'; spot.style.height = (r.height + 2 * m) + 'px';
   const cw = Math.min(380, vw - 24), ch = card.offsetHeight || 180; let x, y;
-  if (vw <= 600) { x = 12; y = vh - ch - 12; }
-  else if (big) { x = Math.max(12, Math.min(vw - cw - 12, r.left + r.width / 2 - cw / 2)); y = Math.max(12, r.top + 60); }
+  if (innerWidth <= 600) { x = 12; y = vh - ch - 12; }
+  else if (big) { x = Math.max(12, Math.min(vw - cw - 12, r.left + r.width / 2 - cw / 2)); y = Math.max(12, Math.min(vh - ch - 12, r.top + 60)); }
   else { y = r.bottom + 16; if (y + ch > vh - 12) y = r.top - ch - 16; if (y < 12) { y = Math.max(12, Math.min(vh - ch - 12, r.top)); x = r.right + 16 + cw <= vw - 12 ? r.right + 16 : r.left - cw - 16; } else x = Math.max(12, Math.min(vw - cw - 12, r.left)); }
+  x = Math.max(12, Math.min(vw - cw - 12, x)); y = Math.max(12, Math.min(vh - ch - 12, y));
   card.style.left = x + 'px'; card.style.top = y + 'px';
 }
 function tourStart() { try { localStorage.setItem('bx.tour', '1'); } catch (e) { /* ok */ } if ($('welcome').open) $('welcome').close(); TOUR.made = false; tourShow(0); }
