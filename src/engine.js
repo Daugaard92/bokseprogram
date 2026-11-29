@@ -90,6 +90,8 @@ const SJIP_SLOTS = {
 };
 const clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
 const mmss = (s) => { s = Math.max(0, Math.round(s)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`; };
+/* Tid som "5 min. 30 sek." (Mathias' ønske, 29. november 2026): hele minutter og sekunder, "45 sek." under et minut, "5 min." uden sekunder. */
+const tid = (s) => { s = Math.max(0, Math.round(s)); const m = Math.floor(s / 60), r = s % 60; return m ? (r ? `${m} min. ${r} sek.` : `${m} min.`) : `${r} sek.`; };
 const mins = (s) => { const m = s / 60; return m >= 10 || Math.abs(m - Math.round(m)) < 0.13 ? String(Math.round(m)) : (Math.round(m * 2) / 2).toString().replace('.', ','); };
 /* Sammensatte rækker i tidsplanerne ("30 sek. X + 30 sek. Y") deles i to rækker med én øvelse hver, så hver øvelse kan skiftes og vises. Et enkelt navn betyder bare et renere navn. */
 const TT_SPLIT = {
@@ -885,8 +887,8 @@ function decode(code) {
   const p = layout({ D: +m[1], info: {}, sections: katSections(sections) }); p.title = autoTitle(p); return p;
 }
 function toText(p) {
-  const L = [`Boksetræning, ${p.D} min.: ${p.title}`, `Samlet: ${mins(p.work)} min. arbejde, ca. ${mins(p.total)} min. med skift og vand.`, ''];
-  p.sections.forEach(s => { L.push(`${sectionName(s, p).toUpperCase()} (${mins(s.work)} min.)`);
+  const L = [`Boksetræning, ${p.D} min.: ${p.title}`, `Samlet: ${tid(p.work)} arbejde, ca. ${tid(p.total)} med skift og vand.`, ''];
+  p.sections.forEach(s => { L.push(`${sectionName(s, p).toUpperCase()} (${tid(s.work)})`);
     s.blocks.forEach(b => { const m = BYID[b.mid], v = b.inst.view; L.push(`${mmss(b.start)} – ${mmss(b.end)} · ${m.name} · ${m.grp} · ${b.inst.timing}`); if (b.inst.setup) L.push(b.inst.setup);
       if (v.t === 'list') v.items.forEach((x, i) => L.push(`${i + 1}. ${x}`));
       if (v.t === 'table') { L.push(v.head.join(' | ')); v.rows.forEach(row => L.push(row.join(' | '))); }
@@ -902,5 +904,5 @@ function timerSegs(p, only) {
     b.inst.segs.forEach(x => out.push({ ...x, b, s0: s }));
   })); return out;
 }
-if (typeof module !== 'undefined') module.exports = { setOvx, BUILTIN, classify, OEV, OVCANON, fillSlots, slotName, DELE, TYPER, suggest, placeBlocks, warmPlan, katPool, KATS, KBY, katOf, subOf, katSections, fillSection, orderPool, mk, avail, isOff, LIB, getById: () => BYID, setCustom, compile, toDef, isOff, BUILTIN, BASEMIN, generate, layout, encode, decode, toText, timerSegs, build, mulberry, EQUIP, ORDER, sectionName, mins, mmss };
+if (typeof module !== 'undefined') module.exports = { setOvx, BUILTIN, classify, OEV, OVCANON, fillSlots, slotName, DELE, TYPER, suggest, placeBlocks, warmPlan, katPool, KATS, KBY, katOf, subOf, katSections, fillSection, orderPool, mk, avail, isOff, LIB, getById: () => BYID, setCustom, compile, toDef, isOff, BUILTIN, BASEMIN, generate, layout, encode, decode, toText, timerSegs, build, mulberry, EQUIP, ORDER, sectionName, mins, tid, mmss };
 

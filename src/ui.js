@@ -131,7 +131,7 @@ function fillRest() {
     if (!any) break;
   }
   if (!added) { undoState = null; layout(prog); return toast(leftMin() < 2.5 ? 'Timen er allerede fyldt.' : 'Ingen ledige rutiner passer ind i den tid, der er tilbage. Prøv at tilføje en kategori mere.'); }
-  drawProg(); toast(`${added} ${added === 1 ? 'rutine er' : 'rutiner er'} lagt ind. Programmet er nu på ${mins(prog.total)} min.`, 'Fortryd', undo);
+  drawProg(); toast(`${added} ${added === 1 ? 'rutine er' : 'rutiner er'} lagt ind. Programmet er nu på ${tid(prog.total)}`, 'Fortryd', undo);
 }
 
 /* ---------- tavlen ---------- */
@@ -144,17 +144,17 @@ function drawHero() {
   sEl.textContent = empty ? 'Ingen rutiner endnu' : diff > 3 ? `${diff} min. tilbage at fylde` : diff < -1 ? `${-diff} min. over tiden` : 'Passer til timen';
   sEl.dataset.state = empty ? 'empty' : diff < -1 ? 'over' : diff > 3 ? 'under' : 'ok';
   const scale = Math.max(goal, tot), pct = (x) => (100 * x / scale).toFixed(3);
-  let bar = ''; prog.sections.forEach(s => s.blocks.forEach(b => { bar += `<i class="c-${s.cat}" style="left:${pct(b.start)}%;width:${pct(b.secs)}%" title="${esc(BYID[b.mid].name)}, ${mins(b.secs)} min."></i>`; }));
+  let bar = ''; prog.sections.forEach(s => s.blocks.forEach(b => { bar += `<i class="c-${s.cat}" style="left:${pct(b.start)}%;width:${pct(b.secs)}%" title="${esc(BYID[b.mid].name)}, ${tid(b.secs)}"></i>`; }));
   const over = tot > goal + 30; if (over) bar += `<b style="left:${pct(goal)}%"></b>`;
   let ticks = ''; const last = Math.floor(scale / 900) * 15;
   for (let m = 0; m <= last; m += 15) ticks += `<span class="${m === last && m * 60 > scale * 0.97 ? 'end' : ''}${over && m === st.D ? ' mark' : ''}" style="left:${pct(m * 60)}%">${m}</span>`;
   $('track').innerHTML = `<div class="track-bar${empty ? ' none' : ''}">${bar}</div><div class="ticks">${ticks}</div>`;
-  $('track').setAttribute('aria-label', empty ? `Tom tidslinje fra 0 til ${st.D} minutter` : `Tidslinje: ${prog.sections.map(s => `${sectionName(s)} ${mins(s.work)} min.`).join(', ')}. I alt ${mins(tot)} af ${st.D} minutter.`);
+  $('track').setAttribute('aria-label', empty ? `Tom tidslinje fra 0 til ${st.D} minutter` : `Tidslinje: ${prog.sections.map(s => `${sectionName(s)} ${tid(s.work)}`).join(', ')}. I alt ${mins(tot)} af ${st.D} minutter.`);
   const nb = prog.sections.reduce((a, s) => a + s.blocks.length, 0);
   $('legend').hidden = empty;
-  $('legend').innerHTML = `<div>${prog.sections.map(s => `<span class="k c-${s.cat}">${esc(sectionName(s))} ${mins(s.work)} min.</span>`).join('')}</div><div><span>${mins(prog.work)} min. arbejde</span><span>${mins(tot - prog.work)} min. skift og vand</span><span>${nb} ${nb === 1 ? 'blok' : 'blokke'}</span></div>`;
+  $('legend').innerHTML = `<div>${prog.sections.map(s => `<span class="k c-${s.cat}">${esc(sectionName(s))} ${tid(s.work)}</span>`).join('')}</div><div><span>${tid(prog.work)} arbejde</span><span>${tid(tot - prog.work)} skift og vand</span><span>${nb} ${nb === 1 ? 'blok' : 'blokke'}</span></div>`;
   const he = $('hero-empty'); he.hidden = !empty;
-  if (empty) he.innerHTML = 'Start med "Tilføj kategorier" herunder: tryk på Opvarmning og derefter de kategorier, du vil træne, og vælg rutinerne. "Fyld resten af timen" klarer resten. Du kan også lade programmet trække en tilfældig træning.' + (draft ? `<button type="button" id="btn-draft">Fortsæt, hvor du slap${draftFrom ? ' (fra ' + draftFrom + ')' : ''}: ${esc(draft.name)} (${mins(draft.total)} min.)</button>` : '');
+  if (empty) he.innerHTML = 'Start med "Tilføj kategorier" herunder: tryk på Opvarmning og derefter de kategorier, du vil træne, og vælg rutinerne. "Fyld resten af timen" klarer resten. Du kan også lade programmet trække en tilfældig træning.' + (draft ? `<button type="button" id="btn-draft">Fortsæt, hvor du slap${draftFrom ? ' (fra ' + draftFrom + ')' : ''}: ${esc(draft.name)} (${tid(draft.total)})</button>` : '');
   ['btn-run', 'btn-copy', 'btn-save', 'btn-share', 'btn-clear'].forEach(id => { $(id).disabled = empty; });
   $('btn-fill').hidden = !prog.sections.some(s => s.k !== 'warm') || leftMin() < 3;
   const cb = $('btn-compact'); cb.setAttribute('aria-pressed', ui.compact ? 'true' : 'false'); cb.hidden = empty;
@@ -242,7 +242,7 @@ function timePanel(b) {
 function blockHtml(s, b, bi) {
   const m = BYID[b.mid], open = isOpen(b), body = (b.inst.setup ? `<p class="setup">${esc(b.inst.setup)}</p>` : '') + viewHtml(b.inst.view, exEditable(b) ? { bi } : null), n = esc(m.name), u = subName(s.k, subOf(m));
   return `<article class="blk" data-b="${bi}"><div class="blk-when">${mmss(b.start)}</div><div class="blk-main">
-    <div class="blk-top"><h4 data-rut="${esc(b.mid)}">${n}</h4><button class="blk-min" type="button" data-act="time" title="Juster tiden" aria-expanded="${TOPEN === b}">${mins(b.secs)} min.</button></div>
+    <div class="blk-top"><h4 data-rut="${esc(b.mid)}">${n}</h4><button class="blk-min" type="button" data-act="time" title="Juster tiden" aria-expanded="${TOPEN === b}">${tid(b.secs)}</button></div>
     <div class="tags"><span class="tag grp">${esc(m.grp)}</span><span class="tag">${esc(b.inst.timing)}</span>${u && katOf(m) === s.k ? `<span class="tag">${esc(u)}</span>` : ''}${(m.needs || []).filter(k => k !== s.cat && k !== s.k).map(k => `<span class="tag">${esc(EQN[k])}</span>`).join('')}${m.temp ? '<span class="tag">Tilpasset her</span>' : ''}${b.lock ? '<span class="tag lockt">Låst</span>' : ''}</div>
     ${TOPEN === b ? timePanel(b) : ''}${open && body ? `<div class="blk-body">${body}</div>` : ''}
     <div class="blk-acts"><button class="quiet" type="button" data-act="timer">Timer</button><button class="quiet" type="button" data-act="time" aria-expanded="${TOPEN === b}">Juster tid</button>${m.role || m.wt === 'open' ? '' : '<button class="quiet" type="button" data-act="swap">Byt rutine</button>'}${m.rand ? '<button class="quiet" type="button" data-act="mix">Bland øvelser</button>' : ''}<button class="quiet" type="button" data-act="edit">Vælg øvelser</button>${exEditable(b) ? '<button class="quiet" type="button" data-act="exrandall" title="Byt alle øvelser i blokken til tilfældige af samme slags">Tilfældig på alle</button>' : ''}<button class="quiet" type="button" data-act="lock" aria-pressed="${b.lock ? 'true' : 'false'}" title="Låste blokke bliver stående, når du laver et tilfældigt program">Lås</button>${body ? `<button class="quiet" type="button" data-act="fold" aria-expanded="${open ? 'true' : 'false'}">${open ? 'Skjul indhold' : 'Vis indhold'}</button>` : ''}<span class="spacer"></span><button class="ic" type="button" data-act="up" aria-label="Flyt ${n} op" ${bi === 0 ? 'disabled' : ''}>↑</button><button class="ic" type="button" data-act="down" aria-label="Flyt ${n} ned" ${bi === s.blocks.length - 1 ? 'disabled' : ''}>↓</button><button class="ic" type="button" data-act="del" aria-label="Fjern ${n}">×</button></div>
@@ -253,7 +253,7 @@ function warmChooser(has) {
   return `<p class="sec-note">${has ? 'Vælg en anden type. Den nuværende opvarmning bliver erstattet.' : 'Vælg en type. Ét tryk lægger en hel opvarmning ind, der passer til timens længde.'}</p><div class="wcards">${WARMS.map(([wt, n]) => {
     const bl = cards[wt]; if (!bl) return `<button class="wcard" type="button" disabled><b>${esc(n)}</b><span class="min">Kræver sjippetov</span></button>`;
     const sec = bl.reduce((a, b) => a + b.secs, 0) + Math.max(0, bl.length - 1) * BLK_BREAK;
-    return `<button class="wcard" type="button" data-warm="${wt}"><b>${esc(n)}</b><span class="min">ca. ${mins(sec)} min.</span><ul>${bl.map(b => `<li data-rut="${esc(b.mid)}">${esc(BYID[b.mid].name)}</li>`).join('')}</ul></button>`;
+    return `<button class="wcard" type="button" data-warm="${wt}"><b>${esc(n)}</b><span class="min">ca. ${tid(sec)}</span><ul>${bl.map(b => `<li data-rut="${esc(b.mid)}">${esc(BYID[b.mid].name)}</li>`).join('')}</ul></button>`;
   }).join('')}</div><div class="wlinks"><button class="quiet" type="button" data-act="add">Vælg selv rutiner</button>${has ? '<button class="quiet" type="button" data-act="keepwarm">Behold den nuværende</button>' : ''}</div>`;
 }
 function drawSections() {
@@ -261,7 +261,7 @@ function drawSections() {
   const w = secOf('warm'), others = prog.sections.filter(s => s.k !== 'warm');
   /* 1. opvarmning */
   if (w) {
-    h += `<section class="sec c-warm" data-k="warm" aria-labelledby="sec-warm"><header class="sec-h">${ico('warm')}<h3 id="sec-warm">${esc(sectionName(w))}</h3><span class="sec-meta"><b>${mins(w.work)} min.</b> fra ${mmss(w.start)} til ${mmss(w.end)}</span>${warmOpen ? '' : '<span class="sec-acts"><button class="btn sm" type="button" data-act="warmopen">Skift opvarmning</button><button class="btn sm" type="button" data-act="one">Forslag</button><button class="btn sm" type="button" data-act="add">Vælg selv</button><button class="ic" type="button" data-act="sdel" aria-label="Fjern opvarmningen fra programmet">×</button></span>'}</header>`;
+    h += `<section class="sec c-warm" data-k="warm" aria-labelledby="sec-warm"><header class="sec-h">${ico('warm')}<h3 id="sec-warm">${esc(sectionName(w))}</h3><span class="sec-meta"><b>${tid(w.work)}</b> fra ${mmss(w.start)} til ${mmss(w.end)}</span>${warmOpen ? '' : '<span class="sec-acts"><button class="btn sm" type="button" data-act="warmopen">Skift opvarmning</button><button class="btn sm" type="button" data-act="one">Forslag</button><button class="btn sm" type="button" data-act="add">Vælg selv</button><button class="ic" type="button" data-act="sdel" aria-label="Fjern opvarmningen fra programmet">×</button></span>'}</header>`;
     if (warmOpen) h += warmChooser(true);
     w.blocks.forEach((b, bi) => { h += blockHtml(w, b, bi); });
     h += '</section>';
@@ -269,7 +269,7 @@ function drawSections() {
   /* 2. kategorierne i den rækkefølge, de står */
   others.forEach((s, oi) => {
     const K = KBY[s.k], n = esc(K.n);
-    h += `<section class="sec c-${s.cat}" data-k="${s.k}" aria-labelledby="sec-${s.k}"><header class="sec-h">${ico(s.k)}<h3 id="sec-${s.k}">${esc(sectionName(s))}</h3><span class="sec-meta"><b>${mins(s.work)} min.</b> fra ${mmss(s.start)} til ${mmss(s.end)}</span><span class="sec-acts"><button class="btn sm" type="button" data-act="one" aria-label="Foreslå én rutine mere til ${n}">Forslag</button><button class="btn sm" type="button" data-act="add" aria-label="Vælg selv rutiner til ${n}">Vælg selv</button><button class="ic" type="button" data-act="sup" aria-label="Flyt ${n} op" ${oi === 0 ? 'disabled' : ''}>↑</button><button class="ic" type="button" data-act="sdown" aria-label="Flyt ${n} ned" ${oi === others.length - 1 ? 'disabled' : ''}>↓</button><button class="ic" type="button" data-act="sdel" aria-label="Fjern ${n} fra programmet">×</button></span></header>`;
+    h += `<section class="sec c-${s.cat}" data-k="${s.k}" aria-labelledby="sec-${s.k}"><header class="sec-h">${ico(s.k)}<h3 id="sec-${s.k}">${esc(sectionName(s))}</h3><span class="sec-meta"><b>${tid(s.work)}</b> fra ${mmss(s.start)} til ${mmss(s.end)}</span><span class="sec-acts"><button class="btn sm" type="button" data-act="one" aria-label="Foreslå én rutine mere til ${n}">Forslag</button><button class="btn sm" type="button" data-act="add" aria-label="Vælg selv rutiner til ${n}">Vælg selv</button><button class="ic" type="button" data-act="sup" aria-label="Flyt ${n} op" ${oi === 0 ? 'disabled' : ''}>↑</button><button class="ic" type="button" data-act="sdown" aria-label="Flyt ${n} ned" ${oi === others.length - 1 ? 'disabled' : ''}>↓</button><button class="ic" type="button" data-act="sdel" aria-label="Fjern ${n} fra programmet">×</button></span></header>`;
     s.blocks.forEach((b, bi) => { h += blockHtml(s, b, bi); });
     h += '</section>';
   });
@@ -334,7 +334,7 @@ $('prog').addEventListener('click', (e) => {
   if (act === 'time') { TOPEN = TOPEN === b ? null : b; drawProg(); return focusSec(k, TOPEN ? `.blk[data-b="${bi}"] [data-tf]` : `.blk[data-b="${bi}"] .blk-min`); }
   if (act === 'timeno') { TOPEN = null; drawProg(); return focusSec(k, `.blk[data-b="${bi}"] .blk-min`); }
   if (act === 'timeok') { const d = timeDef(b); if (!d) return; const n = timeRead(btn.closest('.blk'), d), was = b.secs; remember(); saveTempDef(s, bi, n); TOPEN = null; drawProg();
-    focusSec(k, `.blk[data-b="${bi}"] .blk-min`); return toast(`${BYID[b.mid].name}: ${mins(was)} min. er ændret til ${mins(s.blocks[bi].secs)} min.`, 'Fortryd', undo); }
+    focusSec(k, `.blk[data-b="${bi}"] .blk-min`); return toast(`${BYID[b.mid].name}: ${tid(was)} er ændret til ${tid(s.blocks[bi].secs)}`, 'Fortryd', undo); }
   if (act === 'exrand') { exRandom(s, bi, +btn.dataset.i); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exrand"][data-i="${btn.dataset.i}"]`); }
   if (act === 'exrandall') { exRandomAll(s, bi); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exrandall"]`); }
   if (act === 'exswap') return openEditor({ mode: 'prog', s: prog.sections.indexOf(s), bi, slim: true, row: +btn.dataset.i });
@@ -358,7 +358,7 @@ const exBtns = (n, i) => `<span class="exb"><button class="exbtn" type="button" 
 function listWithTags(items, two, cx) { return `<ol class="tagl${two && items.length > 5 ? ' two' : ''}">${items.map((x, i) => { const n = nm(x); return `<li><span data-ex="${esc(n)}">${esc(n)}</span> ${playBtn(n)}<span class="et">${esc(exTag(n))}</span>${cx ? exBtns(n, i) : ''}</li>`; }).join('')}</ol>`; }
 function detailHtml(id) {
   const m = BYID[id], base = BASE[id], v = base.inst.view, k = katOf(m), u = subName(k, subOf(m)), needs = (m.needs || []).filter(x => x !== m.cat).map(x => EQN[x]);
-  const facts = [['Underkategori', u], ['Makkerformat', m.grp], ['Varighed', `ca. ${mins(base.min * 60)} min.`], ['Tid', base.inst.timing], ['Udstyr', needs.length ? needs.join(', ') : 'Intet ud over ' + (m.cat === 'plet' ? 'plethandsker' : m.cat === 'bag' ? 'sandsæk' : 'kropsvægt')]].filter(x => x[1]);
+  const facts = [['Underkategori', u], ['Makkerformat', m.grp], ['Varighed', `ca. ${tid(base.min * 60)}`], ['Tid', base.inst.timing], ['Udstyr', needs.length ? needs.join(', ') : 'Intet ud over ' + (m.cat === 'plet' ? 'plethandsker' : m.cat === 'bag' ? 'sandsæk' : 'kropsvægt')]].filter(x => x[1]);
   let body = v.t === 'list' ? listWithTags(v.items, false) : v.t === 'groups' ? v.groups.map(g => `<p class="grp-h">${esc(g.h)}</p>${listWithTags(g.items, false)}`).join('') : viewHtml(v);
   const typs = {}; (v.t === 'list' ? v.items : v.t === 'groups' ? v.groups.flatMap(g => g.items) : []).forEach(x => { const t = classify(nm(x), '').typ; typs[t] = (typs[t] || 0) + 1; });
   const mix = Object.entries(typs).sort((a, b) => b[1] - a[1]).map(([t, c]) => `${c} ${TYPN[t].toLowerCase()}`).join(', ');
@@ -391,12 +391,12 @@ function openPicker(k) {
 }
 function drawPickerList() {
   const k = PKR.k, used = new Set(idsOf(prog)), s = secOf(k), q = PKR.q.trim().toLowerCase(), us = [...KBY[k].u.map(x => x[0]), 'egen'];
-  $('pk-sum').textContent = `${s ? mins(s.work) : 0} min. i kategorien. Hele programmet er på ${mins(prog.total)} af ${st.D} min.`;
+  $('pk-sum').textContent = `${s ? tid(s.work) : "0 min."} i kategorien. Hele programmet er på ${mins(prog.total)} af ${st.D} min.`;
   const hit = inKat(k).filter(m => (PKR.f === 'any' || grpKey(m) === PKR.f) && (PKR.u === 'all' || subOf(m) === PKR.u) && (!q || (m.name + ' ' + BASE[m.id].setup + ' ' + m.grp).toLowerCase().includes(q)))
     .sort((a, b) => (avail(b, st) - avail(a, st)) || a.name.localeCompare(b.name, 'da'));
   const row = (m) => {
     const ok = avail(m, st), inP = used.has(m.id), base = BASE[m.id], miss = (m.needs || []).filter(x => !st.eq[x]).map(x => EQN[x].toLowerCase()), open = PKR.open === m.id;
-    const tags = [m.grp, `ca. ${mins(base.min * 60)} min.`, ...(m.needs || []).filter(x => x !== KBY[k].cat && x !== k).map(x => EQN[x]), ...(m.custom ? ['Egen blok'] : m.over ? ['Tilpasset'] : [])];
+    const tags = [m.grp, `ca. ${tid(base.min * 60)}`, ...(m.needs || []).filter(x => x !== KBY[k].cat && x !== k).map(x => EQN[x]), ...(m.custom ? ['Egen blok'] : m.over ? ['Tilpasset'] : [])];
     const btns = inP ? `<button class="btn sm" type="button" data-pk-ex="${m.id}">Vælg øvelser</button><button class="btn sm" type="button" data-pk-rm="${m.id}" aria-label="Fjern ${esc(m.name)} fra programmet">Fjern</button>` : `<button class="btn sm solid" type="button" data-pk-add="${m.id}" aria-label="Tilføj ${esc(m.name)}" ${ok ? '' : 'disabled'}>Tilføj</button>`;
     return `<li class="pk-row${inP ? ' in' : ''}${ok ? '' : ' na'}" data-pk="${m.id}" tabindex="-1"><div><p class="pk-name">${esc(m.name)}</p><p class="pk-meta">${tags.map(x => `<span class="tag">${esc(x)}</span>`).join('')}</p>${base.setup ? `<p class="pk-desc">${esc(base.setup)}</p>` : ''}${ok ? '' : `<p class="pk-miss">Kræver ${esc(miss.join(' og '))}, som er slået fra under Udstyr i salen.</p>`}<button class="quiet pk-more-btn" type="button" data-pk-more="${m.id}" aria-expanded="${open}">${open ? 'Skjul detaljer' : 'Vis detaljer'}</button>${open ? `<div class="pk-more">${detailHtml(m.id)}</div>` : ''}</div><div class="pk-btns">${btns}</div></li>`;
   };
@@ -747,7 +747,7 @@ function drawLibList() {
   KATS.forEach(K => {
     const all = inKat(K.k), rows = all.filter(m => !q || (m.name + ' ' + srcLabel(m) + ' ' + m.grp + ' ' + subName(K.k, subOf(m))).toLowerCase().includes(q));
     h += `<section class="sec c-${K.cat}" data-k="${K.k}"><header class="sec-h">${ico(K.k)}<h3>${esc(K.n)}</h3><span class="count">${all.length} rutiner · ${all.filter(m => !isOff(m)).length} i forslag</span><button class="btn sm" type="button" data-lib="new" data-kat="${K.k}">Ny blok</button></header>`;
-    const row = (m) => { const off = isOff(m); return `<div class="lrow${off ? ' off' : ''}" data-id="${esc(m.id)}"><input type="checkbox" data-toggle="${esc(m.id)}" id="tg-${esc(m.id)}" aria-label="${esc(m.name)} er med i forslag" ${off ? '' : 'checked'}><label class="lname" for="tg-${esc(m.id)}"><b data-rut="${esc(m.id)}">${esc(m.name)}</b><span class="meta">${esc(m.grp)} · ${mins(BASEMIN[m.id] * 60)} min. · ${srcLabel(m)}${(m.needs || []).filter(n => n !== m.cat && n !== K.k).map(n => ' · ' + esc(EQN[n])).join('')}</span></label><div class="lacts"><button class="btn sm" type="button" data-lib="edit">Tilpas</button><button class="btn sm" type="button" data-lib="copy">Kopiér</button>${m.over ? '<button class="btn sm" type="button" data-lib="reset">Nulstil</button>' : m.custom ? '<button class="btn sm" type="button" data-lib="del">Slet</button>' : ''}</div></div>`; };
+    const row = (m) => { const off = isOff(m); return `<div class="lrow${off ? ' off' : ''}" data-id="${esc(m.id)}"><input type="checkbox" data-toggle="${esc(m.id)}" id="tg-${esc(m.id)}" aria-label="${esc(m.name)} er med i forslag" ${off ? '' : 'checked'}><label class="lname" for="tg-${esc(m.id)}"><b data-rut="${esc(m.id)}">${esc(m.name)}</b><span class="meta">${esc(m.grp)} · ${tid(BASEMIN[m.id] * 60)} · ${srcLabel(m)}${(m.needs || []).filter(n => n !== m.cat && n !== K.k).map(n => ' · ' + esc(EQN[n])).join('')}</span></label><div class="lacts"><button class="btn sm" type="button" data-lib="edit">Tilpas</button><button class="btn sm" type="button" data-lib="copy">Kopiér</button>${m.over ? '<button class="btn sm" type="button" data-lib="reset">Nulstil</button>' : m.custom ? '<button class="btn sm" type="button" data-lib="del">Slet</button>' : ''}</div></div>`; };
     if (!rows.length) h += `<p class="empty">${q ? 'Ingen rutiner matcher søgningen.' : 'Ingen rutiner endnu.'}</p>`;
     else { const us = [...K.u.map(x => x[0]), 'egen', '']; us.forEach(u => { const g = rows.filter(m => subOf(m) === u); if (!g.length) return; if (u && us.filter(x => rows.some(m => subOf(m) === x)).length > 1) h += `<p class="lsub">${esc(subName(K.k, u))}</p>`; h += g.map(row).join(''); }); }
     h += '</section>';

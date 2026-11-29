@@ -371,7 +371,7 @@ function rutShow(id, anchorEl) {
   const host = anchorEl.closest('dialog') || document.body; if (box.parentNode !== host) host.appendChild(box);
   if (RDEMO.id !== id) { RDEMO.id = id; const inst = base.inst, names = [...new Set(rutNames(inst.view))], shown = names.slice(0, 10), rest = names.length - shown.length;
     const picks = []; for (const n of names) { const B = animKey(n); if (B) picks.push([n, B]); if (picks.length === 3) break; }
-    const tags = [m.grp, inst.timing, `ca. ${mins(base.min * 60)} min.`].filter(Boolean);
+    const tags = [m.grp, inst.timing, `ca. ${tid(base.min * 60)}`].filter(Boolean);
     box.innerHTML = `<p class="demo-n">${esc(m.name)}</p><p class="rdemo-tags">${tags.map(t => `<span class="et">${esc(t)}</span>`).join('')}</p>${inst.setup ? `<p class="rdemo-setup">${esc(inst.setup)}</p>` : ''}<div class="rdemo-map"></div>${picks.length ? `<div class="rdemo-anims">${picks.map(([n]) => `<figure><div class="rdemo-svg"></div><figcaption>${esc(n)}</figcaption></figure>`).join('')}</div>` : ''}${shown.length ? `<p class="rdemo-list"><b>Øvelser:</b> ${esc(shown.join(', '))}${rest > 0 ? ` og ${rest} til` : ''}</p>` : ''}`;
     RDEMO.Bs = picks.map(p => p[1]); RDEMO.holders = [...box.querySelectorAll('.rdemo-svg')]; RDEMO.t0 = performance.now();
     RDEMO.map = box.querySelector('.rdemo-map'); try { RDEMO.scene = SK.scene(m, inst); } catch (e) { RDEMO.scene = null; }

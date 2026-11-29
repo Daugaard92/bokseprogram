@@ -78,7 +78,7 @@ Sektionerne kan flyttes frit, men opvarmningen står altid først.
 - Ikoner: ét SVG-symbol pr. kategori og udstyr i spriten øverst i `body.html` (`#i-warm`, `#i-plet`, `#i-bag`, `#i-gulv`, `#i-dumb`, `#i-bar`, `#i-ball`, `#i-slide`, `#i-mix`, `#i-abs`, `#i-stool`, `#i-rope`, `#i-cone`, `#i-timer`). `ico(k)` i ui.js sætter dem ind i kategorikortene (`.kat-i`), sektionsoverskrifter, vælgerens titel og udstyrschips. Nye kategorier eller udstyr skal have et symbol og en linje i `KICO`.
 - Den mørke tavle med tidslinjen er sidens ene markante element. Resten er lys baggrund, åbne lister og en farvet kant pr. sektion.
 - Farver ligger som tokens i `:root`: `--warm` (fit-green), `--plet` (rød), `--mid` (stål), `--bag` (cyan), `--abs` (mint); alle udstyrskategorier bruger `--mid`, hver med en lysere `-hi` til den mørke tavle. Siden er altid mørk (se Fitness-palet); de to mørke blokke (`prefers-color-scheme` og `:root[data-theme="dark"]`) findes stadig, men `:root` har de samme værdier.
-- Almindelig skrivemåde i etiketter, ingen versaler. Enheder skrives "min." og "sek.", makkerformat "2 & 2".
+- Almindelig skrivemåde i etiketter, ingen versaler. Enheder skrives "min." og "sek.", makkerformat "2 & 2". Varigheder skrives med `tid(sek)` i engine.js som "5 min. 30 sek." (Mathias' ønske); `mins()` bruges kun til tavlens store tal og "x af 90 min.".
 - Timeren er sort med grønne cifre under arbejde og mørkegrå med cyan cifre i pauser.
 
 ## Test
