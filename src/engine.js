@@ -108,6 +108,8 @@ const TT_SPLIT = {
   'Sjip: 10 sek. hurtigt / 10 sek. langsomt': ['Sjip: 10 sek. hurtigt, 10 sek. langsomt'], 'Sjip: 15 sek. hurtigt / 15 sek. roligt (×2)': ['Sjip: 15 sek. hurtigt, 15 sek. roligt'], 'Sjip 4 på venstre / 4 på højre': ['Sjip, 4 hop på hvert ben'], 'Dobbeltsjip hvert 6. hop': ['Dobbeltsjip på hver 6. sjip'],
   '30 sek. goblet squats + 30 sek. goblet squat med calf raise': ['Goblet squat', 'Goblet squat til tåhævning'], '30 sek. overhead press + 30 sek. bent over rows': ['Skulderpres med håndvægte', 'Foroverbøjet roning'], '30 sek. renegade rows + 30 sek. weighted dead bug': ['Renegade rows', 'Dead bug med vægt'], '30 sek. curtsy lunge + curl venstre, 30 sek. højre': ['Curtsy lunge med curl, venstre ben', 'Curtsy lunge med curl, højre ben'], '30 sek. weighted hollow hold + 30 sek. sit-up med pres mod loftet': ['Hollow hold med vægt', 'Sit-up med pres mod loftet'], '30 sek. russian twists med vægt + 30 sek. weighted bicycle': ['Russian twists med vægt', 'Bicycle crunches med vægt'], '30 sek. woodchopper venstre + 30 sek. højre': ['Woodchopper, venstre', 'Woodchopper, højre'], 'Thrusters (goblet squat, så pres op)': ['Thrusters'], 'Weighted hip thrusts med 1 sek. hold i toppen': ['Hip thrust med vægt'],
 };
+/* Tidsplan-visning direkte af segmenterne (klokkeslæt, navn, type), så hver øvelse kan skiftes i blokken. Bruges af rutiner med "A / B"-trin. */
+function ttOf(segs) { let t = 0; return { t: 'tt', rows: segs.map(s => { const r = [`${clock(t)} – ${clock(t + s.s)}`, s.l, s.k]; t += s.s; return r; }) }; }
 function timetable(rows) { rows = rows.flatMap(([l, s, k]) => { const sp = TT_SPLIT[l]; return !sp ? [[l, s, k]] : sp.length === 1 ? [[sp[0], s, k]] : [[sp[0], s / 2, k], [sp[1], s - s / 2, k]]; });
   let t = 0; const view = [], segs = []; rows.forEach(([l, s, k]) => { view.push([`${clock(t)} – ${clock(t + s)}`, l]); segs.push(seg(l, s, 'w', k || '')); t += s; }); return { view: { t: 'tt', rows: view }, segs }; }
 add({ id: 'w04', cat: 'warm', wt: 'sjip', needs: ['rope'], name: 'Sjippeprogram', grp: 'Alle', rand: true, make(r) {
@@ -238,7 +240,8 @@ add({ id: 'p14', cat: 'plet', needs: ['plet'], fam: 'rundt', name: 'Kæmpe cirke
   return { setup: 'Plethandskerne står i siderne. Sandsækhandskerne løber rundt i salen og slår 4 lige slag, hooks eller uppercuts ved hver plet. Er der ingen ledig plet, løber man videre. I den ene ende spurter man ind mod midten og ud igen.', timing: '4 min. til hver halvdel', view: { t: 'none' }, segs: [seg('4 slag ved hver plet, spurt mod midten', 240, 'w', 'Første halvdel slår'), seg('Byt handsker', 30, 's'), seg('4 slag ved hver plet, spurt mod midten', 240, 'w', 'Anden halvdel slår')] };
 } });
 add({ id: 'p15', cat: 'plet', needs: ['plet', 'cone'], fam: 'rundt', name: 'Plet og zig-zag', grp: 'Alle', make() {
-  return { setup: 'Sæt plethandsker i 75 % af salen og lav en zig-zag-bane med kegler i resten. 4 hooks ved den ene sektion og 4 lige slag ved den anden. Løb zig-zag imellem.', timing: '3 min. til hver halvdel', view: { t: 'none' }, segs: [seg('4 hooks / 4 lige slag og zig-zag', 180, 'w', 'Første halvdel slår'), seg('Byt handsker', 30, 's'), seg('4 hooks / 4 lige slag og zig-zag', 180, 'w', 'Anden halvdel slår')] };
+  const segs = [seg('4 hooks / 4 lige slag og zig-zag', 180, 'w', 'Første halvdel slår'), seg('Byt handsker', 30, 's'), seg('4 hooks / 4 lige slag og zig-zag', 180, 'w', 'Anden halvdel slår')];
+  return { setup: 'Sæt plethandsker i 75 % af salen og lav en zig-zag-bane med kegler i resten. 4 hooks ved den ene sektion og 4 lige slag ved den anden. Løb zig-zag imellem.', timing: '3 min. til hver halvdel', view: ttOf(segs), segs };
 } });
 PAIR({ id: 'p16', cat: 'plet', needs: ['plet'], fam: 'statisk', name: 'Max power + statisk', grp: '2 & 2', head: ['30 sek. slag', '30 sek. statisk'], secs: [30, 30], swap: true, setup: 'Slag for fuld power i 30 sek., derefter holder begge den statiske øvelse i 30 sek. Byt roller efter fire par.', timing: '30 sek. slag / 30 sek. statisk', variants: [
   [['Lige slag', 'Planke'], ['Hurtige hooks', 'Syrestol'], ['Hurtige uppercuts', 'Ben 10 cm over gulv'], ['Lige slag', 'Omvendt planke']],
@@ -287,8 +290,8 @@ add({ id: 'p26', cat: 'plet', needs: ['plet'], fam: 'lob3', name: 'Slag, plet og
   return { setup: `3 & 3. Én slår konstant lige slag, én tager imod med plethandsker, og én løber til den modsatte ende og laver: ${ex}. Løberen bestemmer, hvornår der roteres.`, timing: '3 × 1 min. 15 sek.', view: { t: 'none' }, segs: [1, 2, 3].map(i => seg('Slag, plet og løb', 75, 'w', `Rotation ${i} af 3`)) };
 } });
 add({ id: 'p27', cat: 'plet', needs: ['plet'], name: 'To sandsækhandsker, én plet', grp: '3 & 3', make() {
-  const segs = []; [1, 2, 3].forEach(i => { if (i > 1) segs.push(seg('Rotér plethandsken', 15, 's')); segs.push(seg('Lige slag / spraldemand, skift hvert 5. sek.', 105, 'w', `Rotation ${i} af 3`)); });
-  return { setup: 'To personer med sandsækhandsker står i hver sin side med plethandsken i midten. Plethandsken står ved den ene, som slår lige slag, mens den anden laver spraldemænd. Du råber "skift" hvert 5.-6. sekund, og plethandsken løber over til den anden.', timing: '3 × 1 min. 45 sek.', view: { t: 'none' }, segs };
+  const segs = []; [1, 2, 3].forEach(i => { if (i > 1) segs.push(seg('Rotér plethandsken', 15, 's')); segs.push(seg('Lige slag / Spraldemand', 105, 'w', `Rotation ${i} af 3, skift hvert 5. sek.`)); });
+  return { setup: 'To personer med sandsækhandsker står i hver sin side med plethandsken i midten. Plethandsken står ved den ene, som slår lige slag, mens den anden laver spraldemænd. Du råber "skift" hvert 5.-6. sekund, og plethandsken løber over til den anden.', timing: '3 × 1 min. 45 sek.', view: ttOf(segs), segs };
 } });
 add({ id: 'p28', cat: 'plet', needs: ['plet', 'cone'], fam: 'rundt', name: 'Slag og slalom', grp: 'Alle', rand: true, make(r) {
   const items = sample(r, ['Slalom ned gennem keglebanen og rør keglerne, forskellige slag ved plet', 'Froggy ned til den anden ende, spurt med flade fødder i gulvet ved plet', 'Militær-crawl ned, forskellige slag ved plet'], 2); const segs = [];
@@ -434,7 +437,8 @@ add({ id: 'b06', cat: 'bag', role: 'close', needs: ['bag'], name: 'Sidste op på
   return { setup: '3 & 3 på række foran hver sandsæk. Fuld tæv i 10 sek., og så er det næste mand.', timing: '10 sek. fuld power · 3 min.', view: { t: 'none' }, segs: Array.from({ length: 18 }, (_, i) => seg('Fuld power! Skift ved bip', 10, 'w', `Tur ${i + 1} af 18`)) };
 } });
 add({ id: 'b07', cat: 'bag', needs: ['bag'], name: 'Spurt og øvelse, hurtige skift', grp: '2 & 2', make() {
-  return { setup: '2 & 2. Den ene spurter på sækken, den anden laver øvelsen. Du kalder hurtige skift.', timing: '2 × 1 min. 15 sek.', view: { t: 'list', items: ['Squats', 'Squat dips'] }, segs: [seg('Spurt på sæk / squats', 75, 'w', 'Skift, når jeg kalder'), seg('Pause', 15, 'r'), seg('Spurt på sæk / squat dips', 75, 'w', 'Skift, når jeg kalder')] };
+  const segs = [seg('Spurt på sæk / Squats', 75, 'w', 'Skift, når jeg kalder'), seg('Pause', 15, 'r'), seg('Spurt på sæk / Squat dips', 75, 'w', 'Skift, når jeg kalder')];
+  return { setup: '2 & 2. Den ene spurter på sækken, den anden laver øvelsen. Du kalder hurtige skift.', timing: '2 × 1 min. 15 sek.', view: ttOf(segs), segs };
 } });
 add({ id: 'b08', cat: 'bag', needs: ['bag'], fam: 'titi', name: 'Slag og pause 10/10', grp: '2 & 2', rand: true, make(r) {
   const types = r() < 0.5 ? ['Lige slag', 'Hooks'] : ['Lige slag', 'Hooks', 'Lynhurtige slag']; const segs = [];
@@ -447,7 +451,7 @@ add({ id: 'b09', cat: 'bag', needs: ['bag'], fam: 'hooks', name: 'Hooks: én hol
 add({ id: 'b10', cat: 'bag', needs: ['bag'], fam: 'tre', name: '1 slår, 1 pause, 1 øvelse', grp: '3 & 3', make() {
   const items = ['Russian twists', 'Sid ned og ind/ud med benene', 'Klap hænderne mellem benene, mens du sidder ned']; const segs = [];
   items.forEach(x => [1, 2, 3].forEach(i => segs.push(seg('10 lige slag, 10 hooks, 10 sek. spurt / ' + x, 30, 'w', `Rotation ${i} af 3`))));
-  return { setup: '3 & 3. Én slår 10-10-10 (lige slag, hooks og spurt), én holder pause, og én laver øvelsen. Rotér ved bip.', timing: '30 sek. pr. rotation', view: { t: 'list', items }, segs };
+  return { setup: '3 & 3. Én slår 10-10-10 (lige slag, hooks og spurt), én holder pause, og én laver øvelsen. Rotér ved bip.', timing: '30 sek. pr. rotation', view: ttOf(segs), segs };
 } });
 add({ id: 'b11', cat: 'bag', needs: ['bag'], fam: 'tempo', name: 'Temposkift 15/15', grp: '2 & 2', make() {
   const rows = [['Skyggeboks og højt tempo', 'Ben 10 cm over gulv, skiftevis op/ned'], ['Skyggeboks og hooks', 'Squats og hurtige squats'], ['Skyggeboks og spurt', 'Planke og plankewalk']]; const segs = [];
@@ -503,7 +507,8 @@ add({ id: 'b21', cat: 'bag', needs: ['bag'], fam: 'statisk', name: 'Slag + stati
   return { setup: '2 & 2. Én slår på sækken, én holder øvelsen. Byt hvert 30. sek.', timing: '30 sek. til hver', view: { t: 'table', head: ['På sækken', 'Makkeren'], rows }, segs };
 } });
 add({ id: 'b22', cat: 'bag', needs: ['bag'], fam: 'spurt', name: 'Én ligger, én spurter', grp: '2 & 2', make() {
-  return { setup: 'Den ene ligger nede på gulvet med benene 10 cm over gulvet, den anden spurter på sækken. Hurtige skift, når jeg kalder.', timing: '10 sek. ad gangen · 2 min.', view: { t: 'none' }, segs: Array.from({ length: 12 }, (_, i) => seg('Spurt på sæk / ben 10 cm over gulv', 10, 'w', i % 2 ? B : A)) };
+  const segs = Array.from({ length: 12 }, (_, i) => seg('Spurt på sæk / Ben 10 cm over gulv', 10, 'w', i % 2 ? B : A));
+  return { setup: 'Den ene ligger nede på gulvet med benene 10 cm over gulvet, den anden spurter på sækken. Hurtige skift, når jeg kalder.', timing: '10 sek. ad gangen · 2 min.', view: ttOf(segs), segs };
 } });
 add({ id: 'b23', cat: 'bag', needs: ['bag'], name: 'Faint ×2', grp: '2 & 2', make() {
   return { setup: 'Sæt Linkin Parks "Faint" på to gange. Skift mellem langsom spurt i versene og fuld power i omkvædet. Makkeren skifter mellem planke og sakse ben. Byt mellem de to afspilninger.', timing: '2 × sangen', view: { t: 'none' }, segs: [seg('Spurt i versene, fuld power i omkvædet', 162, 'w', A + ' på sækken'), seg('Byt, og start sangen igen', 20, 's'), seg('Spurt i versene, fuld power i omkvædet', 162, 'w', B + ' på sækken')] };
@@ -514,20 +519,20 @@ add({ id: 'b24', cat: 'bag', needs: ['bag'], fam: 'tre', name: 'Stafet-sæk', gr
 add({ id: 'b25', cat: 'bag', needs: ['bag'], fam: 'tre', name: 'Én slår, to laver gruppeøvelse', grp: '3 & 3', rand: true, make(r) {
   const items = choice(r, [['Ned på ryggen og benene ud til siderne', 'Rygbøjninger', 'Håndstand over for hinanden'], ['Lunges', 'Dips', 'Mavebøjninger']]); const segs = [];
   items.forEach(x => { for (let i = 1; i <= 3; i++) segs.push(seg('Slag på sæk / ' + x, 20, 'w', `Rotation ${i} af 3`)); }); const s2 = segs.map(s => ({ ...s }));
-  return { setup: '3 & 3. Én slår på sækken, og de to andre laver øvelsen sammen. 20 sek. og rotér. Hele listen køres to gange.', timing: '20 sek. aktiv × 2', view: { t: 'list', items }, segs: [...segs, ...s2] };
+  return { setup: '3 & 3. Én slår på sækken, og de to andre laver øvelsen sammen. 20 sek. og rotér. Hele listen køres to gange.', timing: '20 sek. aktiv × 2', view: ttOf([...segs, ...s2]), segs: [...segs, ...s2] };
 } });
 add({ id: 'b26', cat: 'bag', needs: ['bag'], name: 'Én smadrer, én laver øvelse', grp: '2 & 2', make() {
   const items = ['Vinkelstillinger', 'Spraldemand', 'Armbøjninger']; const segs = [];
   for (let k = 1; k <= 2; k++) items.forEach(x => [A, B].forEach(p => segs.push(seg('Smadr sækken / ' + x, 20, 'w', p + ' på sækken'))));
-  return { setup: '2 & 2. Én smadrer sandsækken i 20 sek., mens makkeren laver øvelsen. Byt ved bip.', timing: '20 sek. · 2 runder', view: { t: 'list', items }, segs };
+  return { setup: '2 & 2. Én smadrer sandsækken i 20 sek., mens makkeren laver øvelsen. Byt ved bip.', timing: '20 sek. · 2 runder', view: ttOf(segs), segs };
 } });
 add({ id: 'b29', cat: 'bag', needs: ['bag'], name: '1 minut konstant, 1 minut pause', grp: '2 & 2', make() {
   const segs = []; [A, B, A, B].forEach(p => ['Lige slag', 'Hooks', 'Dybe slag', 'Lige slag'].forEach(x => segs.push(seg(x, 15, 'w', p))));
   return { setup: 'Konstante slag i 1 minut: lige slag, hooks, dybe slag og lige slag i 15 sek. hver. Makkeren holder pause imens.', timing: '15-15-15-15 sek. · 2× til hver', view: { t: 'none' }, segs };
 } });
 add({ id: 'b30', cat: 'bag', needs: ['bag'], fam: 'ovslag', name: '10× øvelsen jeg kalder', grp: '2 & 2', make() {
-  const items = ['Squats', 'Vinkelstillinger', 'Rygbøjninger', 'Høje knæ'];
-  return { setup: '2 & 2. Den ene slår konstant på sækken. Makkeren laver 10 af den øvelse, jeg kalder, og så bytter de.', timing: '4 × 1 min.', view: { t: 'list', items }, segs: items.map(x => seg('Konstante slag / 10 × ' + x.toLowerCase(), 60, 'w', 'Byt efter 10 gentagelser')) };
+  const items = ['Squats', 'Vinkelstillinger', 'Rygbøjninger', 'Høje knæ'], segs = items.map(x => seg('Konstante slag / ' + x, 60, 'w', '10 gentagelser, så byt'));
+  return { setup: '2 & 2. Den ene slår konstant på sækken. Makkeren laver 10 af den øvelse, jeg kalder, og så bytter de.', timing: '4 × 1 min.', view: ttOf(segs), segs };
 } });
 add({ id: 'b31', cat: 'bag', needs: ['bag'], fam: 'ovslag', name: 'Slag og øvelse på sæk 25/5', grp: '2 & 2', make() {
   const rows = [['Lige slag', 'Squats'], ['Hooks', 'Jump squats'], ['Lige slag', 'Halv burpee'], ['Hooks', 'Armbøjninger']]; const segs = [];
@@ -535,10 +540,10 @@ add({ id: 'b31', cat: 'bag', needs: ['bag'], fam: 'ovslag', name: 'Slag og øvel
   return { setup: '2 & 2. Én slår, én laver øvelsen. 25 sek. aktiv og 5 sek. til at bytte.', timing: '25 sek. aktiv / 5 sek. skift', view: { t: 'table', head: ['På sækken', 'Makkeren'], rows }, segs };
 } });
 add({ id: 'b32', cat: 'bag', needs: ['bag'], name: 'Skyggeboks, flade fødder og spurt', grp: '2 & 2', make() {
-  const segs = [seg('10 armbøjninger + 10 squats / makker skyggebokser', 90, 'w', 'Byt efter hver omgang')];
+  const segs = [seg('10 armbøjninger + 10 squats / Skyggeboksning', 90, 'w', 'Byt efter hver omgang')];
   for (let i = 0; i < 6; i++) segs.push(seg('Konstante lige slag med flade fødder', 20, 'w', i % 2 ? B : A));
   segs.push(seg('Spurt, men slå kun hvert 10. sek.', 120, 'w', 'Begge'));
-  return { setup: 'Tre korte dele på sækken, 2 & 2.', timing: '1½ min. + 3 × 20 sek. til hver + 2 min.', view: { t: 'list', items: ['Én laver 10 armbøjninger og 10 squats, mens den anden skyggebokser (1½ min.)', 'Konstante lige slag med flade fødder, 20 sek. × 3, på skift', 'Spurt i 2 min., men man slår kun hvert 10. sek.'] }, segs };
+  return { setup: 'Tre korte dele på sækken, 2 & 2.', timing: '1½ min. + 3 × 20 sek. til hver + 2 min.', view: ttOf(segs), segs };
 } });
 
 /* ---------------------------------------------------------------- MAVE */

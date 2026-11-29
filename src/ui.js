@@ -170,7 +170,8 @@ function viewHtml(v, cx) {
   if (v.t === 'table') return `<div class="tw"><table><thead><tr>${v.head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${v.rows.map(r => `<tr>${r.map(c => `<td>${animKey(c) ? `<span data-ex="${esc(c)}">${esc(c)}</span> ${playBtn(c)}` : esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
   if (v.t === 'groups') return v.groups.map(g => `<p class="grp-h">${esc(g.h)}</p>${listWithTags(g.items, true)}`).join('');
   /* tidsplan: pauser og skift (r[2]) er bare tekst, øvelser får animation, mærke og knapper */
-  if (v.t === 'tt') return `<div class="tw"><table><tbody>${v.rows.map((r, i) => `<tr><td class="tt">${esc(r[0])}</td><td>${(r[2] || 'w') !== 'w' ? esc(r[1]) : `${animKey(r[1]) ? `<span data-ex="${esc(r[1])}">${esc(r[1])}</span> ${playBtn(r[1])}` : esc(r[1])}<span class="et">${esc(exTag(r[1]))}</span>${cx ? exBtns(r[1], i) : ''}`}</td></tr>`).join('')}</tbody></table></div>`;
+  const exCell = (n, i, p) => `${animKey(n) ? `<span data-ex="${esc(n)}">${esc(n)}</span> ${playBtn(n)}` : esc(n)}<span class="et">${esc(exTag(n))}</span>${cx ? exBtns(n, i, p) : ''}`;
+  if (v.t === 'tt') return `<div class="tw"><table><tbody>${v.rows.map((r, i) => { const m = (r[2] || 'w') === 'w' && duo(r[1]); return `<tr><td class="tt">${esc(r[0])}</td><td>${(r[2] || 'w') !== 'w' ? esc(r[1]) : m ? `<div class="duo"><div>${exCell(m[0], i, 0)}</div><span class="duo-sep">og samtidig, skift når der kaldes</span><div>${exCell(m[1], i, 1)}</div></div>` : exCell(r[1], i)}</td></tr>`; }).join('')}</tbody></table></div>`;
   return '';
 }
 const isOpen = (b) => b.open !== undefined ? b.open : !ui.compact;
@@ -178,34 +179,41 @@ const katOk = (k) => inKat(k).some(m => avail(m, st));
 /* Udstyr, som alle rutiner i kategorien kræver. Bruges til at forklare, hvorfor en kategori er slået fra. */
 const katNeeds = (k) => { const l = inKat(k); return l.length ? EQUIP.map(e => e[0]).filter(n => l.every(m => (m.needs || []).includes(n))) : []; };
 /* Enkelte øvelser i en blok kan skiftes, når blokken er en liste af øvelser på tid. Ændringen gemmes som en t…-rutine, der kun gælder i programmet. */
+/* Duo-trin: et trin, hvis navn er "A / B", er to øvelser i samme tid (to makkere, eller skift når træneren kalder). Hver del kan skiftes for sig.
+   En plads i editoren og i blokken har en nøgle: tallet i for et almindeligt trin, "ipP" (fx "3p1") for del P af duo-trin i. */
+const duo = (l) => { if (typeof l !== 'string' || !l.includes(' / ')) return null; const i = l.indexOf(' / '); if (l.lastIndexOf('(', i) > l.lastIndexOf(')', i)) return null; if (typeof oevKnown === 'function' && oevKnown(l)) return null; const m = l.split(' / ').map(x => x.trim()); return m.length === 2 && m[0] && m[1] ? m : null; };
+const keyOf = (i, p) => p == null ? i : `${i}p${p}`;
+const parseKey = (k) => { const m = String(k).match(/^(\d+)p(\d)$/); return m ? { i: +m[1], p: +m[2] } : { i: +k, p: null }; };
+const stepPart = (d, i, p) => { const l = d.kind === 'seq' ? (d.steps[i] || {}).l || '' : d.items[i] || ''; if (p == null) return l; const m = duo(l); return m ? m[p] : (p ? '' : l); };
+const setStepPart = (d, i, p, v) => { if (p == null) { if (d.kind === 'seq') d.steps[i].l = v; else d.items[i] = v; return; } const l = stepPart(d, i, null), m = duo(l) || [l, '']; m[p] = v; const nl = m.filter(Boolean).length === 2 ? m.join(' / ') : (m[0] || m[1]); if (d.kind === 'seq') d.steps[i].l = nl; else d.items[i] = nl; };
 function exDef(b) { try { const d = toDef(BYID[b.mid], b.inst, true), v = b.inst.view; return (d.kind === 'iv' && v.t === 'list' && (d.items || []).length === v.items.length) || (d.kind === 'seq' && v.t === 'tt' && (d.steps || []).length === v.rows.length) ? d : null; } catch (e) { return null; } }
-const exShown = (b, i) => b.inst.view.t === 'tt' ? b.inst.view.rows[i][1] : nm(b.inst.view.items[i]);
-const exNames = (b) => b.inst.view.t === 'tt' ? b.inst.view.rows.map(r => r[1]) : b.inst.view.items.map(nm);
+const exShown = (b, i, p) => { const l = b.inst.view.t === 'tt' ? b.inst.view.rows[i][1] : nm(b.inst.view.items[i]); if (p == null) return l; const m = duo(l); return m ? m[p] : l; };
+const exNames = (b) => (b.inst.view.t === 'tt' ? b.inst.view.rows.map(r => r[1]) : b.inst.view.items.map(nm)).flatMap(l => duo(l) || [l]);
 const exEditable = (b) => !!exDef(b);
 function saveTempDef(s, bi, d) {
   const b = s.blocks[bi], m = BYID[b.mid]; d.id = m.temp ? m.id : newId('t'); d.temp = true; d.cat = KBY[d.kat] ? KBY[d.kat].cat : d.cat;
   custom = custom.filter(c => c.id !== d.id); custom.push(d); s.blocks[bi] = { mid: d.id, seed: b.seed, fit: 0, lock: b.lock, open: b.open }; saveLib();
 }
 /* Finder en tilfældig øvelse af samme slags som plads i (samme kropsdel og type, udstyr som blokken; en sjip-række får en anden sjip-variant). have = navne, der allerede er i blokken. */
-function exPick(b, d, i, have) {
-  const seq = d.kind === 'seq', cur = seq ? d.steps[i].l : d.items[i], shown = exShown(b, i);
+function exPick(b, d, i, have, p) {
+  const cur = stepPart(d, i, p), shown = exShown(b, i, p);
   const want = isSlot(cur) ? slotOf(cur) : oevInfo(shown), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat], eqs = new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), sjip = /sjip/i.test(shown);
   let pool = sjip ? OEV().filter(e => /sjip/i.test(e.n) && !have.has(e.n.toLowerCase())) : OEV().filter(e => e.del === want.del && e.typ === want.typ && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
   if (!pool.length) pool = OEV().filter(e => e.del === want.del && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
-function exRandom(s, bi, i) {
-  const b = s.blocks[bi], d = exDef(b); if (!d) return; const shown = exShown(b, i), pick = exPick(b, d, i, new Set(exNames(b).map(x => x.toLowerCase())));
+function exRandom(s, bi, i, p) {
+  const b = s.blocks[bi], d = exDef(b); if (!d) return; const shown = exShown(b, i, p), pick = exPick(b, d, i, new Set(exNames(b).map(x => x.toLowerCase())), p);
   if (!pick) return toast('Der er ingen anden øvelse af samme slags at skifte til.');
-  remember(); if (d.kind === 'seq') d.steps[i].l = pick.n; else d.items[i] = pick.n; saveTempDef(s, bi, d);
+  remember(); setStepPart(d, i, p, pick.n); saveTempDef(s, bi, d);
   toast(`${shown} er skiftet til ${pick.n}.`, 'Fortryd', undo);
 }
 /* "Tilfældig på alle": hver øvelse i blokken byttes til en tilfældig af samme slags (pauser og skift rører vi ikke) */
 function exRandomAll(s, bi) {
   const b = s.blocks[bi], d = exDef(b); if (!d) return; const seq = d.kind === 'seq', n = seq ? d.steps.length : d.items.length, have = new Set(exNames(b).map(x => x.toLowerCase())); let k = 0;
-  const picks = []; for (let i = 0; i < n; i++) { if (seq && d.steps[i].k !== 'w') continue; const p = exPick(b, d, i, have); if (p) { picks.push([i, p.n]); have.add(p.n.toLowerCase()); k++; } }
+  const picks = []; for (let i = 0; i < n; i++) { if (seq && d.steps[i].k !== 'w') continue; const parts = duo(stepPart(d, i, null)) ? [0, 1] : [null]; for (const pp of parts) { const p = exPick(b, d, i, have, pp); if (p) { picks.push([i, pp, p.n]); have.add(p.n.toLowerCase()); k++; } } }
   if (!k) return toast('Der er ingen andre øvelser af samme slags at skifte til.');
-  remember(); picks.forEach(([i, nm]) => { if (seq) d.steps[i].l = nm; else d.items[i] = nm; }); saveTempDef(s, bi, d);
+  remember(); picks.forEach(([i, pp, nm]) => setStepPart(d, i, pp, nm)); saveTempDef(s, bi, d);
   toast(`${k} ${k === 1 ? 'øvelse er' : 'øvelser er'} skiftet til tilfældige af samme slags.`, 'Fortryd', undo);
 }
 /* Tid på en blok: arbejde/pause/runder for lister, sekunder for makkerøvelser, samlet tid for tidsplaner og andre forløb. Gemmes som en t…-rutine. */
@@ -335,9 +343,9 @@ $('prog').addEventListener('click', (e) => {
   if (act === 'timeno') { TOPEN = null; drawProg(); return focusSec(k, `.blk[data-b="${bi}"] .blk-min`); }
   if (act === 'timeok') { const d = timeDef(b); if (!d) return; const n = timeRead(btn.closest('.blk'), d), was = b.secs; remember(); saveTempDef(s, bi, n); TOPEN = null; drawProg();
     focusSec(k, `.blk[data-b="${bi}"] .blk-min`); return toast(`${BYID[b.mid].name}: ${tid(was)} er ændret til ${tid(s.blocks[bi].secs)}`, 'Fortryd', undo); }
-  if (act === 'exrand') { exRandom(s, bi, +btn.dataset.i); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exrand"][data-i="${btn.dataset.i}"]`); }
+  if (act === 'exrand') { exRandom(s, bi, +btn.dataset.i, btn.dataset.p != null ? +btn.dataset.p : null); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exrand"][data-i="${btn.dataset.i}"]${btn.dataset.p != null ? `[data-p="${btn.dataset.p}"]` : ''}`); }
   if (act === 'exrandall') { exRandomAll(s, bi); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exrandall"]`); }
-  if (act === 'exswap') return openEditor({ mode: 'prog', s: prog.sections.indexOf(s), bi, slim: true, row: +btn.dataset.i });
+  if (act === 'exswap') return openEditor({ mode: 'prog', s: prog.sections.indexOf(s), bi, slim: true, row: keyOf(+btn.dataset.i, btn.dataset.p != null ? +btn.dataset.p : null) });
   if (act === 'edit') return openEditor({ mode: 'prog', s: prog.sections.indexOf(s), bi, slim: true });
   if (act === 'swap') { swapBlock(s, bi); return focusSec(k, `.blk[data-b="${bi}"] [data-act="swap"]`); }
   if (act === 'del') { remember(); s.blocks.splice(bi, 1); drawProg(); focusSec(k, `.blk[data-b="${Math.min(bi, s.blocks.length - 1)}"] [data-act="del"]`); return toast(`${BYID[b.mid].name} er fjernet.`, 'Fortryd', undo); }
@@ -354,7 +362,7 @@ const PKR = { k: null, q: '', f: 'any', u: 'all', open: null, cur: null };
 const grpKey = (m) => m.grp === '2 & 2' ? '2' : m.grp === '3 & 3' ? '3' : 'hold';
 const exTag = (n) => { const c = oevInfo(n); return `${DELN[c.del]} · ${TYPN[c.typ]}`; };
 /* Øvelser med kropsdel og type, når blokken er en liste. Bruges i detaljerne og i blokkene. */
-const exBtns = (n, i) => `<span class="exb"><button class="exbtn" type="button" data-act="exswap" data-i="${i}" title="Vælg en anden øvelse" aria-label="Vælg en anden øvelse i stedet for ${esc(n)}">Skift</button><button class="exbtn" type="button" data-act="exrand" data-i="${i}" title="Byt til en tilfældig øvelse af samme slags" aria-label="Byt ${esc(n)} til en tilfældig øvelse af samme slags">Tilfældig</button></span>`;
+const exBtns = (n, i, p) => `<span class="exb"><button class="exbtn" type="button" data-act="exswap" data-i="${i}"${p != null ? ` data-p="${p}"` : ''} title="Vælg en anden øvelse" aria-label="Vælg en anden øvelse i stedet for ${esc(n)}">Skift</button><button class="exbtn" type="button" data-act="exrand" data-i="${i}"${p != null ? ` data-p="${p}"` : ''} title="Byt til en tilfældig øvelse af samme slags" aria-label="Byt ${esc(n)} til en tilfældig øvelse af samme slags">Tilfældig</button></span>`;
 function listWithTags(items, two, cx) { return `<ol class="tagl${two && items.length > 5 ? ' two' : ''}">${items.map((x, i) => { const n = nm(x); return `<li><span data-ex="${esc(n)}">${esc(n)}</span> ${playBtn(n)}<span class="et">${esc(exTag(n))}</span>${cx ? exBtns(n, i) : ''}</li>`; }).join('')}</ol>`; }
 function detailHtml(id) {
   const m = BYID[id], base = BASE[id], v = base.inst.view, k = katOf(m), u = subName(k, subOf(m)), needs = (m.needs || []).filter(x => x !== m.cat).map(x => EQN[x]);
@@ -693,7 +701,7 @@ function drawTimer() {
   ck.classList.toggle('last', T.run && sec <= 3 && sec >= 1 && g.k === 'w'); 
   const prep = $('t-prep');
   if (g.prep) { const v = g.b.inst.view; prep.hidden = false; prep.innerHTML = `<h3>${esc(BYID[g.b.mid].name)}</h3><p>${esc(BYID[g.b.mid].grp)} · ${esc(g.b.inst.timing)}</p>${g.b.inst.setup ? `<p>${esc(g.b.inst.setup)}</p>` : ''}${v.t === 'list' ? `<ol>${v.items.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : v.t === 'table' ? `<ol>${v.rows.map(r => `<li>${esc(r.join(' / '))}</li>`).join('')}</ol>` : ''}`; } else { prep.hidden = true; prep.innerHTML = ''; }
-  timerAnim(g.k === 'w' && !g.prep ? animKey(g.l) : null);
+  timerAnim(g.k === 'w' && !g.prep ? (duo(g.l) ? (animKey(duo(g.l)[0]) || animKey(duo(g.l)[1])) : animKey(g.l)) : null);
   $('t-next').textContent = nx ? `Næste: ${nx.prep && nx.l === 'Gør klar' ? 'Gør klar til ' + BYID[nx.b.mid].name : nx.l} (${mmss(nx.s)})` : 'Sidste interval';
   let rest = T.left / 1000; for (let k = T.i + 1; k < T.segs.length; k++) rest += T.segs[k].s; const tot = T.segs.reduce((a, x) => a + x.s, 0);
   $('t-bar').style.width = (100 * (1 - rest / tot)).toFixed(2) + '%';
@@ -920,9 +928,11 @@ const rowBtns = (i) => `<button class="ic" type="button" data-ed="up" data-i="${
 /* Hver plads i en blok har kropsdel, type og øvelse. Øvelsen vælges blandt dem, der passer til kropsdel og type,
    eller sættes til "Tilfældig", så programmet trækker en. ED.rs[i] husker valget af kropsdel og type for pladsen. */
 let OEVM = null, OEVA = null;
+/* Findes navnet (eller et alias) som øvelse i biblioteket? */
+const oevKnown = (n) => { const a = OEV(); if (a !== OEVA) { OEVA = a; OEVM = new Map(a.map(e => [e.n.toLowerCase(), e])); } const k = String(n).trim().toLowerCase(); return OEVM.has(k) || OEVM.has(OVCANON(k)); };
 const oevInfo = (n) => { const a = OEV(); if (a !== OEVA) { OEVA = a; OEVM = new Map(a.map(e => [e.n.toLowerCase(), e])); } const k = String(n).trim().toLowerCase(); return OEVM.get(k) || OEVM.get(OVCANON(k)) || classify(String(n), ''); };
-const edGetL = (i) => ED.def.kind === 'seq' ? (ED.def.steps[i] || {}).l || '' : ED.def.items[i] || '';
-const edSetL = (i, v) => { if (ED.def.kind === 'seq') ED.def.steps[i].l = v; else ED.def.items[i] = v; };
+const edGetL = (k) => { const { i, p } = parseKey(k); return stepPart(ED.def, i, p); };
+const edSetL = (k, v) => { const { i, p } = parseKey(k); setStepPart(ED.def, i, p, v); };
 function rowState(i) { const x = edGetL(i); if (!ED.rs[i]) ED.rs[i] = isSlot(x) ? { ...slotOf(x) } : x.trim() ? (({ del, typ }) => ({ del, typ }))(oevInfo(x)) : { del: '', typ: '' }; return ED.rs[i]; }
 const fitsRow = (n, r) => { const e = oevInfo(n); return (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ); };
 function edEqs() { const d = ED.def, kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat]; return new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]); }
@@ -930,15 +940,27 @@ function edEqs() { const d = ED.def, kq = { dumb: 'dumb', ball: 'ball', bar: 'ba
 const edHead = (seq) => ED.slim ? `<div class="erow ex head" aria-hidden="true"><span class="n">#</span><span>Kropsdel</span><span>Type</span><span>Øvelse</span><span class="rb">${seq ? 'Sek. · arbejde/pause' : ''}</span></div>` : '';
 /* Tom række nederst med "+": lægger en ny række til, hvor kropsdel, type og øvelse vælges */
 const edAddRow = () => ED.slim ? `<div class="erow addrow"><button class="ic plus" type="button" data-ed="addrow" aria-label="Tilføj en række">+</button><span class="hint">Tilføj en række, og vælg kropsdel, type og øvelse</span></div>` : '';
-function exRow(x, i) {
-  const r = rowState(i), sl = isSlot(x), eqs = edEqs(), d = ED.def, seq = d.kind === 'seq', stp = seq ? d.steps[i] : null;
-  if (stp && stp.k !== 'w') return `<div class="erow" data-row="${i}"><input class="field" data-row="${i}" data-f="l" value="${esc(x)}" aria-label="Navn på trin ${i + 1}"><span class="rb"><input class="field sm" type="number" data-row="${i}" data-f="s" value="${stp.s}" min="1" max="7200" aria-label="Sekunder for trin ${i + 1}" inputmode="numeric"><select class="sm" data-row="${i}" data-f="k" aria-label="Type for trin ${i + 1}">${[['w', 'Arbejde'], ['r', 'Pause'], ['s', 'Skift']].map(o => `<option value="${o[0]}" ${stp.k === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>${rowBtns(i)}</span></div>`;
+/* Kropsdel, type og øvelse for én plads (nøgle k: tal eller "ipP"). Bruges af exRow for almindelige trin og for hver del af et duo-trin. */
+function exSelects(k, x, num) {
+  const r = rowState(k), sl = isSlot(x), eqs = edEqs(), d = ED.def, seq = d.kind === 'seq';
   const opts = OEV().filter(e => (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ) && eqs.has(e.eq || '')).sort((a, b) => ((b.kats || []).includes(d.kat) - (a.kats || []).includes(d.kat)) || a.n.localeCompare(b.n, 'da'));
   const cur = !sl && x.trim(), inList = cur && opts.some(e => e.n.toLowerCase() === x.trim().toLowerCase());
-  const sel = (k, v, list, lab) => `<select data-r${k}="${i}" aria-label="${lab} for øvelse ${i + 1}"><option value="">${k === 'del' ? 'Alle kropsdele' : 'Alle typer'}</option>${list.map(([kk, n]) => `<option value="${kk}" ${v === kk ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
-  const exSel = r.txt ? `<input class="field" data-row="${i}"${seq ? ' data-f="l"' : ''} value="${esc(x)}" aria-label="Øvelse ${i + 1}, skriv selv" autocomplete="off" placeholder="Skriv øvelsen">`
-    : `<select class="exsel" data-rex="${i}" aria-label="Øvelse ${i + 1}">${!sl && !cur ? `<option value="" selected>${r.need ? 'Vælg en øvelse, der passer' : 'Vælg øvelse …'}</option>` : ''}${seq ? '' : `<option value="__rand" ${sl ? 'selected' : ''}>Tilfældig: programmet vælger</option>`}${cur && !inList ? `<option value="${esc(x)}" selected>${esc(x)}</option>` : ''}${opts.map(e => `<option value="${esc(e.n)}" ${cur && e.n.toLowerCase() === x.trim().toLowerCase() ? 'selected' : ''}>${esc(e.n)}</option>`).join('')}<option value="__txt">Skriv selv …</option></select>`;
-  return `<div class="erow ex${r.need && !x ? ' need' : ''}"${cur ? ` data-ex="${esc(x)}"` : ''}><span class="n">${i + 1}</span>${sel('del', r.del, DELE, 'Kropsdel')}${sel('typ', r.typ, TYPER, 'Type')}${exSel}<span class="rb">${seq ? `<input class="field sm" type="number" data-row="${i}" data-f="s" value="${stp.s}" min="1" max="7200" aria-label="Sekunder for trin ${i + 1}" inputmode="numeric"><select class="sm" data-row="${i}" data-f="k" aria-label="Type for trin ${i + 1}">${[['w', 'Arbejde'], ['r', 'Pause'], ['s', 'Skift']].map(o => `<option value="${o[0]}" ${stp.k === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>` : ''}${cur ? playBtn(x) : '<span class="play-sp"></span>'}${rowBtns(i)}</span></div>`;
+  const sel = (kk, v, list, lab) => `<select data-r${kk}="${k}" aria-label="${lab} for øvelse ${num}"><option value="">${kk === 'del' ? 'Alle kropsdele' : 'Alle typer'}</option>${list.map(([key, n]) => `<option value="${key}" ${v === key ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  const exSel = r.txt ? `<input class="field" data-row="${k}"${seq ? ' data-f="l"' : ''} value="${esc(x)}" aria-label="Øvelse ${num}, skriv selv" autocomplete="off" placeholder="Skriv øvelsen">`
+    : `<select class="exsel" data-rex="${k}" aria-label="Øvelse ${num}">${!sl && !cur ? `<option value="" selected>${r.need ? 'Vælg en øvelse, der passer' : 'Vælg øvelse …'}</option>` : ''}${seq ? '' : `<option value="__rand" ${sl ? 'selected' : ''}>Tilfældig: programmet vælger</option>`}${cur && !inList ? `<option value="${esc(x)}" selected>${esc(x)}</option>` : ''}${opts.map(e => `<option value="${esc(e.n)}" ${cur && e.n.toLowerCase() === x.trim().toLowerCase() ? 'selected' : ''}>${esc(e.n)}</option>`).join('')}<option value="__txt">Skriv selv …</option></select>`;
+  return { r, cur, html: sel('del', r.del, DELE, 'Kropsdel') + sel('typ', r.typ, TYPER, 'Type') + exSel };
+}
+function exRow(x, i) {
+  const r = rowState(i), sl = isSlot(x), eqs = edEqs(), d = ED.def, seq = d.kind === 'seq', stp = seq ? d.steps[i] : null;
+  const tidK = seq ? `<input class="field sm" type="number" data-row="${i}" data-f="s" value="${stp.s}" min="1" max="7200" aria-label="Sekunder for trin ${i + 1}" inputmode="numeric"><select class="sm" data-row="${i}" data-f="k" aria-label="Type for trin ${i + 1}">${[['w', 'Arbejde'], ['r', 'Pause'], ['s', 'Skift']].map(o => `<option value="${o[0]}" ${stp.k === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>` : '';
+  const m = seq && stp.k === 'w' && duo(x);
+  if (m) { /* duo-trin: to øvelser i samme tid, hver med egne vælgere */
+    const a = exSelects(keyOf(i, 0), m[0], `${i + 1}a`), b = exSelects(keyOf(i, 1), m[1], `${i + 1}b`);
+    return `<div class="erow ex duo${(a.r.need && !m[0]) || (b.r.need && !m[1]) ? ' need' : ''}"><span class="n">${i + 1}</span><div class="duo-parts"><div class="duo-part"${a.cur ? ` data-ex="${esc(m[0])}"` : ''}>${a.html}${a.cur ? playBtn(m[0]) : '<span class="play-sp"></span>'}</div><div class="duo-sep">og samtidig, skift når der kaldes</div><div class="duo-part"${b.cur ? ` data-ex="${esc(m[1])}"` : ''}>${b.html}${b.cur ? playBtn(m[1]) : '<span class="play-sp"></span>'}</div></div><span class="rb">${tidK}${rowBtns(i)}</span></div>`;
+  }
+  if (stp && stp.k !== 'w') return `<div class="erow" data-row="${i}"><input class="field" data-row="${i}" data-f="l" value="${esc(x)}" aria-label="Navn på trin ${i + 1}"><span class="rb"><input class="field sm" type="number" data-row="${i}" data-f="s" value="${stp.s}" min="1" max="7200" aria-label="Sekunder for trin ${i + 1}" inputmode="numeric"><select class="sm" data-row="${i}" data-f="k" aria-label="Type for trin ${i + 1}">${[['w', 'Arbejde'], ['r', 'Pause'], ['s', 'Skift']].map(o => `<option value="${o[0]}" ${stp.k === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>${rowBtns(i)}</span></div>`;
+  const sx = exSelects(i, x, i + 1), cur = sx.cur;
+  return `<div class="erow ex${r.need && !x ? ' need' : ''}"${cur ? ` data-ex="${esc(x)}"` : ''}><span class="n">${i + 1}</span>${sx.html}<span class="rb">${tidK}${cur ? playBtn(x) : '<span class="play-sp"></span>'}${rowBtns(i)}</span></div>`;
 }
 function drawEdType() {
   const d = ED.def; let h = '';
@@ -1007,19 +1029,19 @@ $('ed').addEventListener('input', (e) => {
   if (t.dataset.add) { ED.add[t.dataset.add] = t.value; ED.add.n = 24; return drawSugg(); }
   if (t.dataset.k) { d[t.dataset.k] = t.value; if (t.dataset.k === 'kat') { if (!KBY[d.kat].u.some(x => x[0] === d.u)) d.u = 'egen'; $('ed-u').innerHTML = subOpts(d); } }
   else if (t.dataset.n) { const k = t.dataset.n, v = t.value === '' ? 0 : +t.value; if (k === 'sa') d.secs[0] = v; else if (k === 'sb') d.secs[1] = v; else d[k] = v; }
-  else if (t.dataset.row !== undefined) { const i = +t.dataset.row; if (d.kind === 'iv') { d.items[i] = t.value; const tg = $('ed').querySelector(`[data-tag="${i}"]`); if (tg) tg.textContent = t.value.trim() ? exTag(t.value) : ''; } else if (d.kind === 'pair') d.rows[i][+t.dataset.col] = t.value; else d.steps[i][t.dataset.f] = t.dataset.f === 's' ? (+t.value || 0) : t.value; }
+  else if (t.dataset.row !== undefined) { const i = +t.dataset.row; if (d.kind === 'iv') { d.items[i] = t.value; const tg = $('ed').querySelector(`[data-tag="${i}"]`); if (tg) tg.textContent = t.value.trim() ? exTag(t.value) : ''; } else if (d.kind === 'pair') d.rows[i][+t.dataset.col] = t.value; else if (t.dataset.f === 'l') edSetL(t.dataset.row, t.value); else d.steps[i][t.dataset.f] = t.dataset.f === 's' ? (+t.value || 0) : t.value; }
   else return; edSum();
 });
 $('ed').addEventListener('change', (e) => {
   if (!ED) return; const t = e.target, d = ED.def;
   if (t.name === 'ed-kind') return switchKind(t.value);
   if (t.dataset.rdel !== undefined || t.dataset.rtyp !== undefined) {
-    const i = +(t.dataset.rdel ?? t.dataset.rtyp), r = rowState(i), x = edGetL(i); if (t.dataset.rdel !== undefined) r.del = t.value; else r.typ = t.value;
+    const i = t.dataset.rdel ?? t.dataset.rtyp, r = rowState(i), x = edGetL(i); if (t.dataset.rdel !== undefined) r.del = t.value; else r.typ = t.value;
     if (isSlot(x)) edSetL(i, `?${r.del}|${r.typ}`); else if (x.trim() && !r.txt && !fitsRow(x, r)) { edSetL(i, ''); r.need = true; }
-    drawEdType(); const el = $('ed').querySelector(`[data-rex="${i}"]`) || $('ed').querySelector(`[data-row="${i}"]`); if (el && edGetL(i) === '') { el.focus(); toast(`Vælg en ny øvelse på plads ${i + 1}, der passer til det, du har valgt.`); } return;
+    drawEdType(); const el = $('ed').querySelector(`[data-rex="${i}"]`) || $('ed').querySelector(`[data-row="${i}"]`); if (el && edGetL(i) === '') { el.focus(); toast(`Vælg en ny øvelse på plads ${parseKey(i).i + 1}, der passer til det, du har valgt.`); } return;
   }
   if (t.dataset.rex !== undefined) {
-    const i = +t.dataset.rex, r = rowState(i); r.need = false;
+    const i = t.dataset.rex, r = rowState(i); r.need = false;
     if (t.value === '__rand') edSetL(i, `?${r.del}|${r.typ}`); else if (t.value === '__txt') { r.txt = true; if (isSlot(edGetL(i))) edSetL(i, ''); } else edSetL(i, t.value);
     drawEdType(); const el = r.txt ? $('ed').querySelector(`[data-row="${i}"]`) : $('ed').querySelector(`[data-rex="${i}"]`); if (el) el.focus(); return;
   }
