@@ -8,7 +8,9 @@ Et værktøj til Mathias, som underviser et hold i motionsboksning. Han bygger e
 
 Appen leveres som én fil: `Bokseprogram.html` (ca. 830 KB, heraf ca. 600 KB øvelsesbank). CSS og JavaScript ligger inline, og der er ingen afhængigheder ud over én Google-skrifttype. Al tekst i brugerfladen og alle kodekommentarer er på dansk.
 
-**Kilden ligger i `src/`, og `Bokseprogram.html` bygges med `src/build.sh`.** Ret i `src/`, kør `sh src/build.sh`, ret aldrig direkte i HTML-filen.
+**Kilden ligger i `src/`, og `index.html` bygges med `src/build.sh`.** Ret i `src/`, kør `sh src/build.sh`, ret aldrig direkte i HTML-filen.
+
+**Repoet `Daugaard92/bokseprogram` på GitHub er hjemmet (fra 29. november 2026).** GitHub Pages serverer `index.html` på https://daugaard92.github.io/bokseprogram/, som er den udgave, Mathias og kollegerne bruger (med Google Drive-login). Arbejdsgang: ret i `src/`, byg, test, `git commit` og `git push origin main`; et minut senere er det online. Testudgaven på claude.ai (artifacten) opdateres ved at kopiere `index.html` til `/home/user/Bokseprogram.html` og udgive den samme sti igen. `privatliv.html` og `vilkaar.html` er de sider, Googles samtykkeskærm linker til. `.nojekyll` får Pages til at servere alt, som det er. Den gamle mappe `/home/user/src` uden for repoet er forældet.
 
 | Fil | Indhold |
 |---|---|
