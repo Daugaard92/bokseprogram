@@ -594,4 +594,27 @@ dialog::backdrop{background:rgba(5,5,5,.55);backdrop-filter:blur(7px);-webkit-ba
 @media (max-width:600px){ .bgfx .b1,.bgfx .b2,.bgfx .b3{filter:blur(44px);opacity:.55} .bgfx .s1,.bgfx .s2{display:none} }
 @media (prefers-reduced-motion:reduce){ .bgfx i,.bgfx canvas,.sec,.blk,.kat,.wcard,.lrow,.ovrow,.saved li,.panel,.pk-row,.tpanel,.pk-detail>*,.hero,.tally b.bump,.status,dialog[open],dialog::backdrop,.ed,.ed>*,.toast,.demo,.rdemo,.timer,.timer main::before,.t-label,.t-sub,.t-clock,.hit{animation:none!important} .bgfx canvas,.fx-layer{display:none} .btn,.ic,.kat,.wcard,.tab,.tbtn{transition:none} }
 
+
+/* ===== Velkomst og guiden "Sådan gør du" ===== */
+.mast-r{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.btn.howto{gap:6px;border-color:var(--fit);color:var(--fit)} .btn.howto:hover{background:rgba(200,255,0,.1)}
+.btn.howto .ico{width:18px;height:18px}
+dialog.welcome{width:min(560px,calc(100% - 24px));text-align:center}
+.welcome-in{padding:34px 30px 30px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.welcome-in .logo.big{width:56px;height:56px}
+.welcome-in h2{font-size:28px;font-weight:750;font-stretch:84%;line-height:1.1}
+.welcome-in p{color:var(--muted);font-size:16px;max-width:46ch}
+.welcome-acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.tour{position:fixed;inset:0;z-index:120}
+.tour-dim{position:absolute;inset:0}
+.tour-spot{position:absolute;border-radius:14px;box-shadow:0 0 0 9999px rgba(5,5,5,.72),0 0 0 3px var(--fit),0 0 40px rgba(200,255,0,.45);transition:left .5s var(--spring),top .5s var(--spring),width .5s var(--spring),height .5s var(--spring);pointer-events:none}
+.tour-card{position:absolute;width:min(380px,calc(100vw - 24px));background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;box-shadow:0 24px 70px rgba(0,0,0,.6);transition:left .5s var(--spring),top .5s var(--spring)}
+.tour-step{font-size:12.5px;font-weight:700;color:var(--fit);letter-spacing:.02em;margin-bottom:4px}
+.tour-card h3{font-size:19px;font-weight:750;font-stretch:88%;line-height:1.2;margin-bottom:6px}
+.tour-card p{font-size:15px;color:var(--muted);line-height:1.45}
+.tour-acts{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.tour-acts .quiet{margin-left:auto;color:var(--muted)}
+.tour-target{position:relative;z-index:121}
+@media (max-width:600px){ .tour-card{left:12px!important;right:12px;width:auto;top:auto!important;bottom:12px} .btn.howto span{display:none} }
+
 </style>

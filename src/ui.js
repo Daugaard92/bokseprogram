@@ -1060,6 +1060,3 @@ setOvx(ovx); setCustom(custom, pref); calcBase();
 prog = emptyProg(); drawSettings(); drawSaved(); drawProg(); route(); cloudInit();
 /* Når appen kommer frem igen (telefonen låses op, fanen vælges), hentes skyen igen, højst hvert halve minut, så en kladde fra pc'en dukker op uden genindlæsning. */
 let cloudSeen = Date.now(); document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && cloudRef && Date.now() - cloudSeen > 30000) { cloudSeen = Date.now(); cloudInit(); } });
-</script>
-</body>
-</html>

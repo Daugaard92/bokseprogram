@@ -16,6 +16,7 @@
   <symbol id="i-stool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="8" width="17" height="4.5" rx="1.5"/><path d="M6.5 12.5v7M17.5 12.5v7"/></g></symbol>
   <symbol id="i-rope" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4.5 3.5l3 3M19.5 3.5l-3 3"/><path d="M7.5 6.5c-2.5 5.5.5 12.5 4.5 13.5 4-1 7-8 4.5-13.5"/></g></symbol>
   <symbol id="i-cone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l5.5 15.5h-11z"/><path d="M8.6 13h6.8M4 19h16"/></g></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.3 9.5a2.8 2.8 0 1 1 4 2.6c-.9.5-1.3 1-1.3 1.9M12 17.2h.01"/></g></symbol>
   <symbol id="i-timer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9.5 2.5h5"/></g></symbol>
 </svg>
 <div class="bgfx" aria-hidden="true"><i class="s1"></i><i class="s2"></i><canvas id="bgdots"></canvas><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="grid"></i></div>
@@ -23,10 +24,13 @@
 <div class="wrap">
   <header class="mast">
     <div class="brand"><svg class="ico logo" aria-hidden="true"><use href="#i-glove"/></svg><h1>Bokseprogram</h1></div>
-    <nav class="tabs" aria-label="Visning">
-      <button class="tab" type="button" id="tab-prog" aria-current="page">Program</button>
-      <button class="tab" type="button" id="tab-lib">Bibliotek</button>
-    </nav>
+    <div class="mast-r">
+      <button class="btn sm howto" type="button" id="btn-howto" title="Trin for trin: sådan laver du en træning"><svg class="ico" aria-hidden="true"><use href="#i-help"/></svg>Sådan gør du</button>
+      <nav class="tabs" aria-label="Visning">
+        <button class="tab" type="button" id="tab-prog" aria-current="page">Program</button>
+        <button class="tab" type="button" id="tab-lib">Bibliotek</button>
+      </nav>
+    </div>
   </header>
 
   <div id="v-prog">
@@ -95,6 +99,25 @@
 </div>
 
 <div class="toast" id="toast" role="status" hidden></div>
+<!-- Velkomst første gang og guiden "Sådan gør du" (tour.js) -->
+<dialog class="welcome" id="welcome" aria-labelledby="welcome-h">
+  <div class="welcome-in">
+    <svg class="ico logo big" aria-hidden="true"><use href="#i-glove"/></svg>
+    <h2 id="welcome-h">Velkommen til Bokseprogram</h2>
+    <p>Her bygger du en boksetime af rutiner, retter øvelser og tider, og kører timen med den indbyggede timer i salen. Vil du have en kort gennemgang, trin for trin? Det tager et par minutter, og du kan altid finde den igen under "Sådan gør du" øverst.</p>
+    <div class="welcome-acts"><button class="btn primary" type="button" id="welcome-go">Vis mig, hvordan man gør</button><button class="btn" type="button" id="welcome-skip">Jeg ved, hvordan man gør</button></div>
+  </div>
+</dialog>
+<div class="tour" id="tour" hidden>
+  <div class="tour-dim" id="tour-dim"></div>
+  <div class="tour-spot" id="tour-spot"></div>
+  <div class="tour-card" id="tour-card" role="dialog" aria-labelledby="tour-h" aria-live="polite">
+    <p class="tour-step" id="tour-n"></p>
+    <h3 id="tour-h"></h3>
+    <p id="tour-p"></p>
+    <div class="tour-acts"><button class="btn sm" type="button" id="tour-prev">Tilbage</button><button class="btn sm primary" type="button" id="tour-next">Næste</button><button class="quiet" type="button" id="tour-close">Luk guiden</button></div>
+  </div>
+</div>
 
 <dialog id="picker" aria-labelledby="pk-h">
   <div class="pk-head">
