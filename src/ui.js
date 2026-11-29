@@ -600,29 +600,31 @@ function gdFail(e) {
 }
 $('btn-gsign').addEventListener('click', () => { if (gd.on || (LS.get('gauth', 0) && gd.tok)) gdLogout(); else gdLogin(); });
 
-/* ---------- bølge ved klik ---------- */
-/* En lille cirkel, der breder sig fra klikpunktet på knapper og kort. Knappen får klassen rip-host (position: relative, overflow: hidden), så bølgen bliver inden i den. */
+/* ---------- slaget ved klik ---------- */
+/* Knappen klemmes sammen og fjedrer tilbage (klassen hit), og fra fingeren springer gnister og en stødbølge i et lag øverst på siden. */
 document.addEventListener('pointerdown', (e) => {
   const el = e.target.closest && e.target.closest('.btn, .kat, .wcard, .tab, .ic, .tbtn, .seg span, .chips span'); if (!el || el.disabled || reduceMotion()) return;
-  const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.1; el.classList.add('rip-host');
-  const s = document.createElement('span'); s.className = 'ripple'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-  el.appendChild(s); setTimeout(() => s.remove(), 700);
-  el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 600);
+  el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); setTimeout(() => el.classList.remove('hit'), 800);
+  const fx = document.getElementById('fx'); if (!fx) return; const big = el.matches('.btn.primary, .tbtn.big, .kat, .wcard');
+  const ring = document.createElement('i'); ring.className = 'fx-ring'; ring.style.left = e.clientX + 'px'; ring.style.top = e.clientY + 'px'; fx.appendChild(ring);
+  const n = big ? 10 : 6; for (let i = 0; i < n; i++) { const sp = document.createElement('i'); sp.className = 'fx-spark'; const a = Math.round(i * 360 / n + (Math.random() - .5) * 30), d = Math.round((big ? 70 : 44) + Math.random() * 40);
+    sp.style.cssText = `left:${e.clientX}px;top:${e.clientY}px;--a:${a}deg;--d:${d}px;--fxc:${Math.random() < .25 ? '#19D3FF' : '#C8FF00'}`; fx.appendChild(sp); }
+  setTimeout(() => { ring.remove(); fx.querySelectorAll('.fx-spark').forEach(x => { if (Date.now() - (+x.dataset.t || 0) > 0) x.remove(); }); }, 950);
 }, { passive: true });
 
 /* ---------- partikler bagerst ---------- */
 /* Små lysprikker i grøn og cyan, der svæver langsomt opad og forbindes med svage linjer, når de er tæt på hinanden. Tegnes med ca. 30 billeder i sekundet og står stille, når fanen er skjult eller ved reduceret bevægelse. */
 (function bgDots() {
   const c = document.getElementById('bgdots'); if (!c || reduceMotion()) return; const ctx = c.getContext('2d'); let W = 0, H = 0, dots = [], last = 0;
-  const N = () => Math.round(Math.min(90, Math.max(35, innerWidth * innerHeight / 22000)));
+  const N = () => Math.round(Math.min(55, Math.max(24, innerWidth * innerHeight / 36000)));
   function size() { W = c.width = innerWidth; H = c.height = innerHeight; while (dots.length < N()) dots.push(mk(true)); dots.length = N(); }
-  function mk(any) { const g = Math.random() < .6; return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: 1 + Math.random() * 2.2, vx: (Math.random() - .5) * .12, vy: -(.08 + Math.random() * .22), a: .25 + Math.random() * .5, g, p: Math.random() * Math.PI * 2 }; }
+  function mk(any) { const g = Math.random() < .6; return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: 1 + Math.random() * 2.2, vx: (Math.random() - .5) * .05, vy: -(.03 + Math.random() * .08), a: .25 + Math.random() * .5, g, p: Math.random() * Math.PI * 2 }; }
   function frame(t) {
-    requestAnimationFrame(frame); if (document.hidden || t - last < 33) return; last = t; ctx.clearRect(0, 0, W, H);
-    for (const d of dots) { d.x += d.vx + Math.sin(t / 1800 + d.p) * .08; d.y += d.vy; if (d.y < -10 || d.x < -10 || d.x > W + 10) Object.assign(d, mk(false)); }
+    requestAnimationFrame(frame); if (document.hidden || t - last < 50) return; last = t; ctx.clearRect(0, 0, W, H);
+    for (const d of dots) { d.x += d.vx + Math.sin(t / 3200 + d.p) * .04; d.y += d.vy; if (d.y < -10 || d.x < -10 || d.x > W + 10) Object.assign(d, mk(false)); }
     ctx.lineWidth = 1;
     for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const a = dots[i], b = dots[j], dx = a.x - b.x, dy = a.y - b.y, q = dx * dx + dy * dy; if (q < 120 * 120) { ctx.strokeStyle = `rgba(200,255,0,${(1 - Math.sqrt(q) / 120) * .12})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
-    for (const d of dots) { const tw = .75 + .25 * Math.sin(t / 900 + d.p); ctx.fillStyle = d.g ? `rgba(200,255,0,${d.a * tw})` : `rgba(25,211,255,${d.a * tw})`; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
+    for (const d of dots) { const tw = .7 + .3 * Math.sin(t / 2200 + d.p); ctx.fillStyle = d.g ? `rgba(200,255,0,${d.a * tw})` : `rgba(25,211,255,${d.a * tw})`; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
   }
   size(); addEventListener('resize', size, { passive: true }); requestAnimationFrame(frame);
 })();
@@ -672,10 +674,10 @@ function drawTimer() {
   $('timer').dataset.kind = T.wait && !T.run ? 's' : g.k;
   $('t-where').textContent = `${sectionName(g.s0)}: ${BYID[g.b.mid].name}`;
   $('t-kind').textContent = T.wait && !T.run ? T.wait : KIND[g.k];
-  $('t-label').textContent = g.prep && g.l === 'Gør klar' ? 'Gør klar: ' + BYID[g.b.mid].name : g.l;
+  const lab = g.prep && g.l === 'Gør klar' ? 'Gør klar: ' + BYID[g.b.mid].name : g.l; if ($('t-label').textContent !== lab) { $('t-label').textContent = lab; ['t-label', 't-sub'].forEach(id => { const el = $(id); el.classList.remove('swap'); void el.offsetWidth; el.classList.add('swap'); }); }
   $('t-sub').textContent = g.prep ? (g.d || BYID[g.b.mid].grp + ' · ' + g.b.inst.timing) : [g.d, g.b.inst.timing].filter(Boolean).join(' · ');
   const str = mmss(sec), ck = $('t-clock'); ck.innerHTML = [...str].map(c => c === ':' ? '<span class="col">:</span>' : `<span>${c}</span>`).join('');
-  ck.classList.toggle('last', T.run && sec <= 3 && sec >= 1 && g.k === 'w'); ck.classList.remove('tick'); void ck.offsetWidth; if (T.run) ck.classList.add('tick');
+  ck.classList.toggle('last', T.run && sec <= 3 && sec >= 1 && g.k === 'w'); 
   const prep = $('t-prep');
   if (g.prep) { const v = g.b.inst.view; prep.hidden = false; prep.innerHTML = `<h3>${esc(BYID[g.b.mid].name)}</h3><p>${esc(BYID[g.b.mid].grp)} · ${esc(g.b.inst.timing)}</p>${g.b.inst.setup ? `<p>${esc(g.b.inst.setup)}</p>` : ''}${v.t === 'list' ? `<ol>${v.items.slice(0, 12).map(x => `<li>${esc(x)}</li>`).join('')}</ol>` : v.t === 'table' ? `<ol>${v.rows.map(r => `<li>${esc(r.join(' / '))}</li>`).join('')}</ol>` : ''}`; } else { prep.hidden = true; prep.innerHTML = ''; }
   timerAnim(g.k === 'w' && !g.prep ? animKey(g.l) : null);
