@@ -606,8 +606,26 @@ document.addEventListener('pointerdown', (e) => {
   const el = e.target.closest && e.target.closest('.btn, .kat, .wcard, .tab, .ic, .tbtn, .seg span, .chips span'); if (!el || el.disabled || reduceMotion()) return;
   const r = el.getBoundingClientRect(), d = Math.max(r.width, r.height) * 1.1; el.classList.add('rip-host');
   const s = document.createElement('span'); s.className = 'ripple'; s.style.cssText = `width:${d}px;height:${d}px;left:${e.clientX - r.left - d / 2}px;top:${e.clientY - r.top - d / 2}px`;
-  el.appendChild(s); setTimeout(() => s.remove(), 600);
+  el.appendChild(s); setTimeout(() => s.remove(), 700);
+  el.classList.remove('pressed'); void el.offsetWidth; el.classList.add('pressed'); setTimeout(() => el.classList.remove('pressed'), 600);
 }, { passive: true });
+
+/* ---------- partikler bagerst ---------- */
+/* Små lysprikker i grøn og cyan, der svæver langsomt opad og forbindes med svage linjer, når de er tæt på hinanden. Tegnes med ca. 30 billeder i sekundet og står stille, når fanen er skjult eller ved reduceret bevægelse. */
+(function bgDots() {
+  const c = document.getElementById('bgdots'); if (!c || reduceMotion()) return; const ctx = c.getContext('2d'); let W = 0, H = 0, dots = [], last = 0;
+  const N = () => Math.round(Math.min(90, Math.max(35, innerWidth * innerHeight / 22000)));
+  function size() { W = c.width = innerWidth; H = c.height = innerHeight; while (dots.length < N()) dots.push(mk(true)); dots.length = N(); }
+  function mk(any) { const g = Math.random() < .6; return { x: Math.random() * W, y: any ? Math.random() * H : H + 10, r: 1 + Math.random() * 2.2, vx: (Math.random() - .5) * .12, vy: -(.08 + Math.random() * .22), a: .25 + Math.random() * .5, g, p: Math.random() * Math.PI * 2 }; }
+  function frame(t) {
+    requestAnimationFrame(frame); if (document.hidden || t - last < 33) return; last = t; ctx.clearRect(0, 0, W, H);
+    for (const d of dots) { d.x += d.vx + Math.sin(t / 1800 + d.p) * .08; d.y += d.vy; if (d.y < -10 || d.x < -10 || d.x > W + 10) Object.assign(d, mk(false)); }
+    ctx.lineWidth = 1;
+    for (let i = 0; i < dots.length; i++) for (let j = i + 1; j < dots.length; j++) { const a = dots[i], b = dots[j], dx = a.x - b.x, dy = a.y - b.y, q = dx * dx + dy * dy; if (q < 120 * 120) { ctx.strokeStyle = `rgba(200,255,0,${(1 - Math.sqrt(q) / 120) * .12})`; ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke(); } }
+    for (const d of dots) { const tw = .75 + .25 * Math.sin(t / 900 + d.p); ctx.fillStyle = d.g ? `rgba(200,255,0,${d.a * tw})` : `rgba(25,211,255,${d.a * tw})`; ctx.beginPath(); ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2); ctx.fill(); }
+  }
+  size(); addEventListener('resize', size, { passive: true }); requestAnimationFrame(frame);
+})();
 
 /* ---------- timer ---------- */
 const T = { segs: [], i: 0, left: 0, run: false, last: 0, shown: -1, sound: true, iv: 0, wait: '', ac: null, wl: null };

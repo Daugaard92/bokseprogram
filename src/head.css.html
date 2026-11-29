@@ -582,4 +582,27 @@ dialog[open]{animation:popin .24s var(--ease) both} dialog::backdrop{animation:f
 @media (max-width:600px){ .bgfx i{filter:blur(40px);opacity:.45} }
 @media (prefers-reduced-motion:reduce){ .bgfx i,.sec,.blk,.kat,.wcard,.lrow,.ovrow,.saved li,.panel,.hero,.tally b.bump,.status,dialog[open],dialog::backdrop,.ed,.ed>*,.toast,.demo,.rdemo,.timer main::before,.t-clock span,.t-clock,.btn.primary::after{animation:none!important} .ripple{display:none} .btn,.ic,.kat,.wcard,.tab,.tbtn{transition:none} }
 
+
+/* Kraftigere udgave (29. november 2026, anden runde): partikler og gitter bagerst, tydelig trykbølge og lysring, vinduer med fjeder og sløret baggrund */
+.bgfx i{opacity:.85}
+.bgfx canvas{position:absolute;inset:0;width:100%;height:100%}
+.bgfx .grid{position:absolute;inset:-10% -10% -30%;border-radius:0;filter:none;opacity:.5;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:64px 64px;transform:perspective(900px) rotateX(62deg);transform-origin:50% 100%;mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);-webkit-mask-image:linear-gradient(to top,rgba(0,0,0,.9),transparent 70%);animation:gridmove 12s linear infinite}
+@keyframes gridmove{from{background-position:0 0,0 0}to{background-position:0 64px,0 0}}
+.btn:not(:disabled):active,.ic:not(:disabled):active,.kat:not(:disabled):active,.wcard:not(:disabled):active,.tab:active,.tbtn:active,.seg label:active span,.chips label:active span{transform:scale(.93)}
+.pressed{animation:press .5s var(--ease)}
+.btn.primary.pressed,.tbtn.big.pressed{animation:pressgo .55s var(--ease)}
+@keyframes press{0%{box-shadow:0 0 0 0 rgba(200,255,0,.55)}100%{box-shadow:0 0 0 14px rgba(200,255,0,0)}}
+@keyframes pressgo{0%{box-shadow:0 0 0 0 rgba(200,255,0,.8),0 0 0 0 rgba(200,255,0,.5)}100%{box-shadow:0 0 0 12px rgba(200,255,0,0),0 0 40px 10px rgba(200,255,0,0)}}
+.ripple{background:rgba(200,255,0,.5);animation-duration:.65s}
+@keyframes ripple{to{transform:scale(3);opacity:0}}
+dialog[open]{animation:spring .42s cubic-bezier(.2,.9,.3,1.12) both} dialog::backdrop{background:rgba(5,5,5,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadein .35s both}
+@keyframes spring{0%{opacity:0;transform:translateY(28px) scale(.94)}100%{opacity:1;transform:none}}
+.ed{backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:fadein .3s both} .ed>*{animation:spring .42s cubic-bezier(.2,.9,.3,1.12) both}
+.demo,.rdemo{animation:spring .28s cubic-bezier(.2,.9,.3,1.12) both}
+.toast{animation:toastin .5s cubic-bezier(.2,.9,.3,1.2) both;box-shadow:0 12px 40px rgba(0,0,0,.5),0 0 0 1px rgba(200,255,0,.25)}
+.tpanel,.pk-detail>*{animation:rise .35s var(--ease) both}
+.pk-row,.picker li{animation:rise .3s var(--ease) both}
+.timer{animation:fadein .35s both} .timer main>*{animation:popin .45s var(--ease) both}
+@media (prefers-reduced-motion:reduce){ .bgfx canvas,.bgfx .grid,.pressed,.tpanel,.pk-row,.picker li,.timer,.timer main>*{animation:none!important;display:revert} .bgfx canvas{display:none} }
+
 </style>
