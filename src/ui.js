@@ -197,8 +197,10 @@ function saveTempDef(s, bi, d) {
 /* Finder en tilfældig øvelse af samme slags som plads i (samme kropsdel og type, udstyr som blokken; en sjip-række får en anden sjip-variant). have = navne, der allerede er i blokken. */
 function exPick(b, d, i, have, p) {
   const cur = stepPart(d, i, p), shown = exShown(b, i, p);
-  const want = isSlot(cur) ? slotOf(cur) : oevInfo(shown), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat], eqs = new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), sjip = /sjip/i.test(shown);
-  let pool = sjip ? OEV().filter(e => /sjip/i.test(e.n) && !have.has(e.n.toLowerCase())) : OEV().filter(e => e.del === want.del && e.typ === want.typ && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
+  const want = isSlot(cur) ? slotOf(cur) : oevInfo(shown), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat], eqs = new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), sjip = /sjip/i.test(shown);
+  /* Slag holder sig til samme udstyr: slag på sæk byttes kun med andre slag på sæk, pletslag med pletslag */
+  const ce = want.typ === 'slag' ? (oevInfo(shown).eq || '') : null;
+  let pool = sjip ? OEV().filter(e => /sjip/i.test(e.n) && !have.has(e.n.toLowerCase())) : OEV().filter(e => e.del === want.del && e.typ === want.typ && eqs.has(e.eq || '') && (ce == null || (e.eq || '') === ce) && !have.has(e.n.toLowerCase()));
   if (!pool.length) pool = OEV().filter(e => e.del === want.del && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
@@ -935,7 +937,7 @@ const edGetL = (k) => { const { i, p } = parseKey(k); return stepPart(ED.def, i,
 const edSetL = (k, v) => { const { i, p } = parseKey(k); setStepPart(ED.def, i, p, v); };
 function rowState(i) { const x = edGetL(i); if (!ED.rs[i]) ED.rs[i] = isSlot(x) ? { ...slotOf(x) } : x.trim() ? (({ del, typ }) => ({ del, typ }))(oevInfo(x)) : { del: '', typ: '' }; return ED.rs[i]; }
 const fitsRow = (n, r) => { const e = oevInfo(n); return (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ); };
-function edEqs() { const d = ED.def, kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat]; return new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]); }
+function edEqs() { const d = ED.def, kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat]; return new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]); }
 /* Overskriftsrække i "Vælg øvelser" (samme gitter som rækkerne) */
 const edHead = (seq) => ED.slim ? `<div class="erow ex head" aria-hidden="true"><span class="n">#</span><span>Kropsdel</span><span>Type</span><span>Øvelse</span><span class="rb">${seq ? 'Sek. · arbejde/pause' : ''}</span></div>` : '';
 /* Tom række nederst med "+": lægger en ny række til, hvor kropsdel, type og øvelse vælges */
@@ -982,7 +984,7 @@ function edEqOpts(cur) {
   return opt('', own.length ? 'Alt udstyr i blokken' : 'Kropsvægt') + (own.length ? opt('kv', 'Kun kropsvægt') + own.map(k => opt(k, 'Kun ' + EQN[k].toLowerCase())).join('') : '') + (rest.length ? `<optgroup label="Andet udstyr">${rest.map(k => opt(k, EQN[k])).join('')}</optgroup>` : '');
 }
 function drawSugg() {
-  const d = ED.def, A = ED.add, toks = A.q.toLowerCase().split(/\s+/).filter(Boolean), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat];
+  const d = ED.def, A = ED.add, toks = A.q.toLowerCase().split(/\s+/).filter(Boolean), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat];
   const eqs = A.eq === 'kv' ? new Set(['']) : A.eq ? new Set([A.eq]) : new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), have = new Set(edList().map(x => (typeof x === 'string' ? x : Array.isArray(x) ? x[1] : x.l || '').toLowerCase()));
   const all = OEV().filter(e => (!A.del || e.del === A.del) && (!A.typ || e.typ === A.typ) && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()) && toks.every(t => e.n.toLowerCase().includes(t)))
     .sort((a, b) => ((b.kats || []).includes(d.kat) - (a.kats || []).includes(d.kat)) || a.n.localeCompare(b.n, 'da'));

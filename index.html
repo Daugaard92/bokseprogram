@@ -817,13 +817,13 @@ const BANK=[["3/4 Sit-Up",0,2,0,0,"Lie down on the floor and secure your feet. Y
 const KILDER = ["Inspireret af Hilary Lissenden, The Complete Guide to Boxing Fitness", "Convict Conditioning Volume II: The Ultimate Bodyweight Squat Course (Paul \"Coach\" Wade)", "Convict Conditioning Volume 3 – Leg Raises: Six-Pack from Hell (Paul \"Coach\" Wade)", "Convict Conditioning Volume 5 – Maximum Strength: The One-Arm Pullup Series (Paul \"Coach\" Wade)", "You Are Your Own Gym: The Bible of Bodyweight Exercises (Mark Lauren)", "100 No-Equipment Workouts, Volume 3 (N. Rey, Darebee, 2018)", "Advanced Circuit Training (Debbie Lawrence)", "The Men's Health Big Book of Exercises (Adam Campbell)"];
 /* [navn, kropsdel, type, udstyr, niveau 1-3, beskrivelse, kategorier, kræver makker] */
 const OVELSER = [
-  ["Squat-hold med lige slag", "ben", "statisk", "plet", 2, "Sid i bunden af et squat med ret ryg og slå lige slag mod pletterne uden at rejse dig.", "plet", 1],
+  ["Squat-hold med lige slag", "ben", "slag", "plet", 2, "Sid i bunden af et squat med ret ryg og slå lige slag mod pletterne uden at rejse dig.", "plet", 1],
   ["Bokse-sit-up", "mave", "styrke", "plet", 2, "Sit-up med fødderne låst af makkeren. I toppen slås 4 lige slag mod pletterne, så ned igen.", "abs", 1],
   ["Albueblok med rotation", "mave", "styrke", "plet", 2, "Sid i V-hold og drej fra side til side med albuerne tæt på kroppen, mens makkeren tapper let på albuerne med pletterne.", "abs", 1],
   ["Stempelarme", "arme", "cardio", "", 1, "Stå over for makkeren, hold hinanden i hænderne og kør armene skiftevis ind og ud så hurtigt som muligt.", "warm", 1],
   ["Makkerfange", "krop", "cardio", "", 1, "I boksestilling prøver du at røre makkerens forreste fod eller krop, mens makkeren undviger med fodarbejde. Byt roller.", "warm", 1],
   ["Skub-væk", "krop", "cardio", "plet", 2, "Efter en jab finter pletholderen. Slageren skubber sig væk fra forreste fod og går straks ind igen med 1-2.", "plet", 1],
-  ["Y-slag (brede pletter)", "arme", "cardio", "plet", 3, "Pletterne holdes bredt ude til siderne. Lange slag med rotation fra taljen. Ikke ved ondt i ryggen.", "plet", 1],
+  ["Y-slag (brede pletter)", "arme", "slag", "plet", 3, "Pletterne holdes bredt ude til siderne. Lange slag med rotation fra taljen. Ikke ved ondt i ryggen.", "plet", 1],
   ["Duk", "krop", "cardio", "", 1, "Gå ned i knæene med ret ryg og blikket fremad, så et tænkt slag går over hovedet. Op igen i guard.", "warm", 0],
   ["Skulderstands-squat, halv dybde", "ben", "styrke", "", 1, "Som skulderstands-squat, men knæene sænkes kun halvvejs. Øg dybden lidt fra gang til gang, til knæene rører panden.", "abs", 0],
   ["Skulderstand-hold", "krop", "statisk", "", 1, "Hold kroppen lodret og strakt i skulderstand med hænderne i lænden. Træk vejret roligt og hold vægten væk fra nakken.", "abs", 0],
@@ -932,7 +932,7 @@ const OVELSER = [
   ["Medicinboldkast over hovedet til makker", "krop", "styrke", "ball", 2, "Stå over for makker med 3-4 meters afstand. Kast bolden fra bag hovedet med et kraftigt træk i lats og mave. Makker griber og kaster tilbage.", "ball", 1],
   ["Liggende pullover med medicinbold", "ryg", "styrke", "ball", 1, "Lig på ryggen med bolden over hovedet. Træk den op over brystet og ned mod knæene, mens du ruller skuldrene let op i en crunch.", "abs ball", 0],
   ["Spring-burpee med armtræk", "krop", "cardio", "", 2, "Burpee, hvor du i opspringet rækker armene op og trækker albuerne hårdt ned til ribbenene, som om du trak dig op over en stang.", "mix ball", 0],
-  ["Hurtige slag på sæk", "arme", "cardio", "bag", 1, "Korte lige slag i højt tempo tæt på sækken med garden oppe og skuldrene afslappede men stabile.", "bag", 0],
+  ["Hurtige slag på sæk", "arme", "slag", "bag", 1, "Korte lige slag i højt tempo tæt på sækken med garden oppe og skuldrene afslappede men stabile.", "bag", 0],
   ["Lat-stræk mod væg", "ryg", "stræk", "", 1, "Stå med hænderne på væggen i hoftehøjde og skub hofterne bagud, så ryg og arme strækkes ud. Svarer til bunden af et lodret træk.", "abs", 0],
   ["Bicepsstræk mod væg", "arme", "stræk", "", 1, "Placér håndfladen på væggen i skulderhøjde med strakt arm og drej kroppen langsomt væk. Skift side.", "abs", 0],
   ["Underarmsstræk", "arme", "stræk", "", 1, "Stræk armen frem og bøj hånden ned og derefter op med den anden hånd. Vigtigt efter meget grebsarbejde.", "abs", 0],
@@ -1085,7 +1085,7 @@ const OVELSER = [
   ["Knæstød", "krop", "cardio", "", 1, "Hænderne griber en tænkt modstander i nakkehøjde og trækkes ned, mens knæet køres op mod dem. Skift ben, hold tempoet og spænd i maven.", "gulv", 0],
   ["Frontspark", "ben", "cardio", "", 2, "Løft knæet, stræk benet frem og skub med hælen i hoftehøjde, træk benet hjem og sæt det ned. Hænderne bliver i garden. Skift ben.", "gulv", 0],
   ["Sidespark", "ben", "cardio", "", 2, "Stå i garde eller sidelæns. Løft knæet op foran kroppen, og stød hælen ud til siden, mens hoften drejer og kroppen læner lidt væk. Sæt foden ned i garden, og skift ben.", "gulv", 0],
-  ["Bagslag (backfist)", "arme", "cardio", "", 1, "Fra garden slås forreste hånd ud i en kort bue, så bagsiden af knoerne rammer, og den piskes hurtigt hjem igen. Skift side halvvejs.", "gulv", 0],
+  ["Bagslag (backfist)", "arme", "slag", "", 1, "Fra garden slås forreste hånd ud i en kort bue, så bagsiden af knoerne rammer, og den piskes hurtigt hjem igen. Skift side halvvejs.", "gulv", 0],
   ["Armstræk ud til siderne (bicep extensions)", "arme", "cardio", "", 1, "Start med knyttede hænder ved skuldrene og albuerne ude. Stræk armene vandret ud til siderne og tilbage i et jævnt, hurtigt tempo.", "gulv warm", 0],
   ["Saksehug (scissor chops)", "arme", "cardio", "", 1, "Stræk armene frem i skulderhøjde og bevæg dem skiftevis op og ned som en saks, der klipper lodret. Små, hurtige bevægelser.", "warm", 0],
   ["Armsaks", "arme", "cardio", "", 1, "Strakte arme frem i skulderhøjde, der krydser vandret over hinanden og åbner igen. Skift hvilken arm der ligger øverst.", "warm", 0],
@@ -1354,6 +1354,23 @@ const OVELSER = [
   ["Sidesquat mod pistol (smal stand)","ben","styrke","",2,"Sidesquat med fødderne tættere på hinanden end normalt. Sæt dig helt ned over det ene ben, mens det andet er strakt med tæerne op, så vægten ligger næsten kun på det ene ben. Skift side hver gang.","gulv",0],
   ["Etbens balance-hold i bøjet knæ","ben","statisk","",1,"Stå på ét ben med det andet strakt lidt frem. Bøj knæet en kvart vej og hold stille, bøj så til halv dybde og hold igen. Knæet skal pege over tæerne hele tiden. Byt ben.","gulv",0],
   ["Dyb step-up på høj skammel","ben","styrke","stool",2,"Sæt foden på en høj skammel, så knæet er over hoften. Træd op uden at sætte af fra gulvfoden, ret dig helt ud på toppen, og sænk dig roligt ned igen. Skift ben efter hvert sæt.","gulv",0],
+  ["Spurt på sæk", "arme", "slag", "bag", 2, "Korte, hurtige lige slag i højeste tempo tæt på sækken. Garden oppe, albuerne inde, og slå så mange slag som muligt, til tiden er gået.", "bag", 0],
+  ["Lige slag på sæk", "arme", "slag", "bag", 1, "Stå i boksestilling en armslængde fra sækken. Slå jab og cross lige frem med hofte og skulder bag slaget, og træk hånden lige hjem til garden.", "bag", 0],
+  ["Hooks på sæk", "arme", "slag", "bag", 1, "Slå i en vandret bue ind i siden af sækken med albuen i skulderhøjde. Drej hofte og fod med, og skift mellem forreste og bageste hånd.", "bag", 0],
+  ["Uppercuts på sæk", "arme", "slag", "bag", 1, "Bøj knæene let, og slå opad i en bue ind under sækken. Kraften kommer fra benene og hoftedrejningen, og hånden går lige hjem i garden igen.", "bag", 0],
+  ["Dybe slag på sæk", "arme", "slag", "bag", 2, "Gå ned i knæene, og slå lige slag lavt i sækken i hoftehøjde, som kropsslag. Hold ryggen ret og garden oppe hele vejen ned.", "bag", 0],
+  ["Hårde 1-2 på sæk", "arme", "slag", "bag", 2, "Jab efterfulgt af en hård cross, med fuld kraft i det andet slag. Nulstil i garden, og slå næste 1-2.", "bag", 0],
+  ["Jab-cross-hook på sæk", "arme", "slag", "bag", 2, "Tre slag i rækkefølge: jab, cross og forreste hook. Hold tempoet jævnt, og drej hoften med på hook'et.", "bag", 0],
+  ["Hook-cross på sæk", "arme", "slag", "bag", 2, "Forreste hook ind i siden af sækken, straks fulgt af en cross. Vægten skifter fra forreste til bageste fod mellem de to slag.", "bag", 0],
+  ["Smadr sækken", "arme", "slag", "bag", 2, "Frie slag med fuld kraft og højt tempo: lige slag, hooks og uppercuts i vilkårlig rækkefølge. Hold garden oppe mellem slagene, og giv alt, til der kaldes skift.", "bag", 0],
+  ["Konstante slag på sæk", "arme", "slag", "bag", 1, "Lige slag i et jævnt, konstant tempo uden pauser. Fokus er rytme og teknik, ikke kraft: fødderne står roligt, og hånden kommer hjem efter hvert slag.", "bag", 0],
+  ["Kombinationer på sæk", "arme", "slag", "bag", 2, "Frit valgte kombinationer på to til fire slag, fx jab-cross-hook eller jab-jab-cross-uppercut. Kort pause i garden mellem kombinationerne.", "bag", 0],
+  ["Hooks og uppercuts skiftevis på sæk", "arme", "slag", "bag", 2, "Skiftevis en hook og en uppercut med samme hånd, så den anden hånd. Bøj knæene til uppercutten, og drej hoften til hook'et.", "bag", 0],
+  ["Dybe hooks på sæk", "arme", "slag", "bag", 2, "Gå ned i knæene, og slå hooks lavt i sækken i hoftehøjde. Kropsslag med drejning fra hoften; ryggen holdes ret.", "bag", 0],
+  ["Hooks", "arme", "slag", "", 1, "Stå i boksestilling. Slå i en vandret bue med albuen i skulderhøjde, og drej hofte og fod med. Skiftevis forreste og bageste hånd.", "warm,plet", 0],
+  ["Jab-cross", "arme", "slag", "", 1, "Stå i boksestilling. Jab med forreste hånd, og følg op med en cross fra bageste hånd med hofte og skulder bag. Hjem i garden.", "warm,plet", 0],
+  ["Hårde 1-2 slag", "arme", "slag", "", 1, "Jab fulgt af en hård cross med fuld kraft. Hold garden oppe, og nulstil mellem hver 1-2.", "warm,plet", 0],
+  ["Dybe slag", "arme", "slag", "", 1, "Gå ned i knæene, og slå lige slag lavt, som kropsslag mod en forestillet modstander. Ret ryg og garden oppe.", "warm,plet", 0],
 ];
 const NYE = [
   {"id": "p30", "cat": "plet", "name": "Plet-pyramide med squat", "grp": "2 & 2", "needs": ["plet"], "setup": "Slageren arbejder ned gennem pyramiden og laver et squat efter hver kombination. Kort pause i bunden, og så op igen. Makkerne bytter, når pyramiden er kørt.", "kilde": "Inspireret af Hilary Lissenden, The Complete Guide to Boxing Fitness", "u": "pyr", "kind": "seq", "rounds": 1, "steps": [{"l": "4 lige slag + squat, gentag", "s": 45, "k": "w"}, {"l": "3 lige slag + squat, gentag", "s": 40, "k": "w"}, {"l": "1-2 + squat, gentag", "s": 35, "k": "w"}, {"l": "5 jab + 5 cross", "s": 30, "k": "w"}, {"l": "Pause", "s": 30, "k": "r"}, {"l": "1-2 + squat, gentag", "s": 35, "k": "w"}, {"l": "3 lige slag + squat, gentag", "s": 40, "k": "w"}, {"l": "4 lige slag + squat, gentag", "s": 45, "k": "w"}, {"l": "Byt roller", "s": 20, "k": "s"}, {"l": "4 lige slag + squat, gentag", "s": 45, "k": "w"}, {"l": "3 lige slag + squat, gentag", "s": 40, "k": "w"}, {"l": "1-2 + squat, gentag", "s": 35, "k": "w"}, {"l": "5 jab + 5 cross", "s": 30, "k": "w"}, {"l": "Pause", "s": 30, "k": "r"}, {"l": "1-2 + squat, gentag", "s": 35, "k": "w"}, {"l": "3 lige slag + squat, gentag", "s": 40, "k": "w"}, {"l": "4 lige slag + squat, gentag", "s": 45, "k": "w"}]},
@@ -1730,8 +1747,8 @@ const OVNOTER = [
   ["Krydscurl (cross body curl)", "arme", "styrke", "dumb", 1, "Stå med vægtene langs siden. Curl skiftevis en vægt skråt op mod den modsatte skulder. Hold albuen ind til kroppen.", "dumb", 0],
   ["L-løft foroverbøjet", "ryg", "styrke", "dumb", 1, "Bøj frem med lige ryg og lette håndvægte. Løft overarmene ud til siden til skulderhøjde med albuerne bøjet 90 grader, og drej underarmene op, så armene danner et L. Sænk roligt.", "dumb", 0],
   ["Let løb med knæløft", "krop", "cardio", "", 1, "Løb let rundt i salen, og løft knæene lidt højere end normalt. Hold kroppen oprejst og skridtene lette.", "warm", 0],
-  ["Lige slag", "arme", "cardio", "", 1, "Stå i boksestilling. Skub hånden lige frem med hofte og skulder med, og træk den hjem til garden. Skift mellem jab og cross, i luften eller på plet.", "plet gulv", 0],
-  ["Lige slag med vægte", "arme", "cardio", "dumb", 1, "Stå i boksestilling med en let vægt i hver hånd. Slå jab og cross med drej i hofte og skulder, og træk hænderne hjem til garden hver gang.", "dumb gulv", 0],
+  ["Lige slag", "arme", "slag", "", 1, "Stå i boksestilling. Skub hånden lige frem med hofte og skulder med, og træk den hjem til garden. Skift mellem jab og cross, i luften eller på plet.", "plet gulv", 0],
+  ["Lige slag med vægte", "arme", "slag", "dumb", 1, "Stå i boksestilling med en let vægt i hver hånd. Slå jab og cross med drej i hofte og skulder, og træk hænderne hjem til garden hver gang.", "dumb gulv", 0],
   ["Liggende hold med medicinbold over hovedet", "mave", "statisk", "ball", 1, "Lig fladt på ryggen med bolden i strakte arme over hovedet. Pres lænden mod gulvet, spænd maven, og hold stillingen.", "ball", 0],
   ["Liggende skiftevis strakt benløft", "mave", "styrke", "", 1, "Lig på ryggen. Løft langsomt det ene strakte ben højt op, og sænk det igen. Skift ben, og hold lænden presset ned.", "abs", 0],
   ["Lægstræk mod væg", "ben", "stræk", "", 1, "Stå med hænderne mod væggen og bageste ben strakt med hælen i gulvet. Bøj forreste knæ, til du mærker et stræk i læggen. Bøj derefter også bageste knæ lidt for at strække nederst i læggen. Skift side.", "warm abs", 0],
@@ -1797,8 +1814,8 @@ const OVNOTER = [
   ["Skulderpres i udfald med modsat arm", "ben", "styrke", "dumb", 1, "Stå i et udfald med vægtene ved skuldrene. Pres den arm op, der er modsat det forreste ben. Hold overkroppen rank, og skift ben halvvejs.", "dumb", 0],
   ["Skulderpres mod makker", "arme", "styrke", "", 1, "Stå foran makkeren, og pres begge hænder mod makkerens skulder, mens makkeren holder imod. Hold kroppen stram, og skub jævnt. Byt roller halvvejs.", "gulv", 1],
   ["Skulderstands-squat", "ben", "styrke", "", 1, "Lig i skulderstand med hænderne i lænden. Bøj knæ og hofter ned mod panden, og stræk benene op igen. Langsomt og kontrolleret, vægten på øvre ryg og arme, ikke nakken.", "gulv abs", 0],
-  ["Skyggeboksning", "krop", "cardio", "", 1, "Boks mod en forestillet modstander: bevæg dig i garden, slå lige slag, hooks og uppercuts, og træk hænderne hjem efter hvert slag. Varier tempo og fodarbejde.", "gulv warm bag", 0],
-  ["Slag mod loftet", "arme", "cardio", "", 1, "Stå med let bøjede knæ. Slå skiftevis lige op mod loftet, og stræk armene helt ud. Drej skuldrene med.", "gulv", 0],
+  ["Skyggeboksning", "krop", "slag", "", 1, "Boks mod en forestillet modstander: bevæg dig i garden, slå lige slag, hooks og uppercuts, og træk hænderne hjem efter hvert slag. Varier tempo og fodarbejde.", "gulv warm bag", 0],
+  ["Slag mod loftet", "arme", "slag", "", 1, "Stå med let bøjede knæ. Slå skiftevis lige op mod loftet, og stræk armene helt ud. Drej skuldrene med.", "gulv", 0],
   ["Slalom med skarpe retningsskift", "krop", "cardio", "cone", 1, "Løb mellem keglerne i slalom. Sæt yderfoden hårdt i gulvet, og skift retning skarpt med sænket tyngdepunkt.", "warm", 0],
   ["Slip til siden", "krop", "cardio", "", 1, "Stå i garde. Flyt let hoved og overkrop til siden, så slaget går forbi, og kom tilbage i garden. Skift side for hver gang.", "warm", 0],
   ["Spark ud til modsatte hånd", "ben", "cardio", "", 1, "Stå med hænderne foran dig. Spark det ene ben op mod den modsatte hånd, og skift. Hold overkroppen rank.", "gulv warm", 0],
@@ -1846,7 +1863,7 @@ const OVNOTER = [
   ["Udfald med rotation og håndvægt", "krop", "styrke", "dumb", 1, "Stå i udfald med vægten i begge hænder. Drej overkroppen og vægten over forreste ben, drej tilbage, og skift ben.", "mix", 0],
   ["Udfald-hold", "ben", "statisk", "", 1, "Stå i et udfald, og sænk dig, til forreste lår er vandret. Hold stillingen med rank overkrop, evt. med håndvægte langs siden. Skift ben halvvejs.", "dumb", 0],
   ["Udfalds-hold med medicinbold", "ben", "statisk", "ball", 1, "Stå i et lavt udfald med bolden ind til brystet. Hold stillingen med overkroppen rank og forreste knæ over foden. Skift ben halvvejs.", "ball", 0],
-  ["Uppercuts", "arme", "cardio", "", 1, "Stå i boksestilling. Bøj knæene let, og drej hofte og skulder, så hånden slår opad i en bue. Træk hånden hjem til garden, og skift hånd.", "plet bag", 0],
+  ["Uppercuts", "arme", "slag", "", 1, "Stå i boksestilling. Bøj knæene let, og drej hofte og skulder, så hånden slår opad i en bue. Træk hånden hjem til garden, og skift hånd.", "plet bag", 0],
   ["V-crunch med hænderne i gulvet", "mave", "styrke", "", 1, "Sid med hænderne støttet i gulvet bag dig. Løft strakte ben og overkrop, så kroppen danner et V. Sænk kontrolleret.", "abs", 0],
   ["V-hold", "mave", "statisk", "", 1, "Sid og læn overkroppen tilbage. Løft strakte ben, så kroppen danner et V, og hold. Hold ryggen lige og brystet åbent.", "warm abs plet", 0],
   ["V-hold med håndvægt", "mave", "statisk", "dumb", 1, "Sid på bagdelen og løft de strakte ben, så kroppen danner et V. Hold vægten strakt frem, og hold stillingen med lige ryg.", "dumb", 0],
@@ -1861,6 +1878,55 @@ const OVNOTER = [
 ];
 /* Andre skrivemåder i rutinerne (små bogstaver) → den rigtige post. "(3/8)" og "(2 × 30 sek.)" fjernes automatisk, så de står her uden. */
 const OVALIAS = {
+  "hurtige lige slag på sæk": "Spurt på sæk",
+  "spurt på sandsæk": "Spurt på sæk",
+  "fart: hurtigste lige slag": "Spurt på sæk",
+  "hooks på sandsæk": "Hooks på sæk",
+  "frit slag på sandsæk": "Kombinationer på sæk",
+  "konstante slag": "Konstante slag på sæk",
+  "slag på sæk": "Konstante slag på sæk",
+  "jævnt hårdt tempo på sæk": "Konstante slag på sæk",
+  "konstante lige slag med flade fødder": "Konstante slag på sæk",
+  "fuld tæv på sækken": "Smadr sækken",
+  "smadr sandsækken": "Smadr sækken",
+  "hårde 1-2 slag på sæk": "Hårde 1-2 på sæk",
+  "dybe kropsslag": "Dybe slag",
+  "dybe slag og hooks": "Dybe hooks på sæk",
+  "hook-cross-hook": "Hook-cross på sæk",
+  "hooks, hurtige": "Hooks",
+  "hooks, langsomme": "Hooks",
+  "hooks, max power": "Hooks",
+  "hooks, så mange som muligt": "Hooks",
+  "hooks: hurtig": "Hooks",
+  "hooks: langsom": "Hooks",
+  "hooks: middel": "Hooks",
+  "hårde hooks": "Hooks",
+  "hårde lige slag": "Lige slag",
+  "hurtige slag": "Lige slag",
+  "hurtigst mulige lige slag": "Lige slag",
+  "konstante lige slag: hurtig": "Lige slag",
+  "konstante lige slag: langsom": "Lige slag",
+  "konstante lige slag: middel": "Lige slag",
+  "jab": "Jab-cross",
+  "jabs": "Jab-cross",
+  "5 jab + 5 cross": "Jab-cross",
+  "jab-cross-hook": "Jab-cross-hook på sæk",
+  "jab-cross-hook-uppercut": "Kombinationer på sæk",
+  "jab-cross-hook-hook-uppercut-uppercut": "Kombinationer på sæk",
+  "cross-hook-cross": "Hook-cross på sæk",
+  "hook-hook krop, hook-hook hoved": "Dybe hooks på sæk",
+  "dybe slag: hurtig": "Dybe slag",
+  "dybe slag: langsom": "Dybe slag",
+  "dybe slag: middel": "Dybe slag",
+  "dybe slag, så mange som muligt": "Dybe slag",
+  "4 hooks": "Hooks",
+  "30 sek. kombinationer": "Kombinationer på sæk",
+  "40 sek. fri slag": "Kombinationer på sæk",
+  "fri kombination krop og hoved": "Kombinationer på sæk",
+  "4-slags kombi": "Kombinationer på sæk",
+  "høj modstander: uppercuts": "Uppercuts",
+  "høj modstander: lige slag opad": "Lige slag",
+  "45 hurtige uppercuts": "Uppercuts",
   "1-arms burpee": "Etarms burpee",
   "1-bens v-up": "V-up på ét ben",
   "1-bens vinkelstilling": "Vinkelstilling på ét ben",
@@ -4094,7 +4160,7 @@ const SUBOF = (needs) => needs.includes('dumb') ? 'dumb' : needs.includes('bar')
 /* ---------------------------------------------------------------- ØVELSER: KROPSDEL OG TYPE */
 /* Hver øvelse får en kropsdel og en type ud fra ord i navnet. Det er en tommelfingerregel, ikke en facitliste. */
 const DELE = [['ben', 'Ben'], ['arme', 'Arme og skuldre'], ['ryg', 'Bryst og ryg'], ['mave', 'Mave'], ['krop', 'Hele kroppen']];
-const TYPER = [['cardio', 'Cardio'], ['styrke', 'Styrke'], ['spring', 'Spring'], ['statisk', 'Statisk hold'], ['stræk', 'Udstræk']];
+const TYPER = [['cardio', 'Cardio'], ['styrke', 'Styrke'], ['spring', 'Spring'], ['statisk', 'Statisk hold'], ['stræk', 'Udstræk'], ['slag', 'Slag']];
 const DELN = Object.fromEntries(DELE), TYPN = Object.fromEntries(TYPER);
 const DEL_KW = [
   ['krop', /burpee|bjørn|bear|mountain|climber|walk-?out|spraldemand|jumping jack|plank jack|kombi|thruster|woodchop|frø|frog|sjip|jog|løb|spurt|sprint|høje knæ|hælspark|shuffle|hurtige fødder|slalom|suicide/i],
@@ -4104,6 +4170,7 @@ const DEL_KW = [
   ['ryg', /row|ryg|superman|fly|bryst|pull|roning/i],
 ];
 const TYP_KW = [
+  ['slag', /\bslag\b|hooks?\b|uppercut|\bjab|\bcross\b|1-2|smadr|kombination|skyggeboks|på sæk|sækken/i],
   ['stræk', /^(ud)?stræk|stretch/i],
   ['statisk', /\bhold\b|hold i|syrestol|wall ?sit|isometr|planke(?! ?walk)|plank(?! ?jack)(?!e ?walk)|v-hold|vinkelstilling|10 cm over gulv, hold/i],
   ['spring', /jump|hop|spring|frø|frog|pop squat|tuck jump|skater|box|eksplosiv/i],
@@ -7006,6 +7073,23 @@ const ANIM3D = {
   "sidesquat mod pistol (smal stand)": {"cam":"f","s":[[{"base":"stand","p":[0,0.84,0],"fr":[0.28,0,0],"fl":[-0.28,0,0],"hr":[0.2,0.95,0.3],"hl":[-0.2,0.95,0.3]},0.4],[{"base":"stand","p":[0.22,0.36,-0.15],"lean":30,"fr":[0.28,0,0],"fl":[-0.3,0.08,0.02],"al":35,"hr":[0.4,0.75,0.35],"hl":[0.05,0.75,0.35]},0.6],[{"base":"stand","p":[0.22,0.36,-0.15],"lean":30,"fr":[0.28,0,0],"fl":[-0.3,0.08,0.02],"al":35,"hr":[0.4,0.75,0.35],"hl":[0.05,0.75,0.35]},0.3],[{"base":"stand","p":[0,0.84,0],"fr":[0.28,0,0],"fl":[-0.28,0,0],"hr":[0.2,0.95,0.3],"hl":[-0.2,0.95,0.3]},0.4],[{"base":"stand","p":[-0.22,0.36,-0.15],"lean":30,"fr":[0.3,0.08,0.02],"ar":35,"fl":[-0.28,0,0],"hl":[-0.4,0.75,0.35],"hr":[-0.05,0.75,0.35]},0.6],[{"base":"stand","p":[-0.22,0.36,-0.15],"lean":30,"fr":[0.3,0.08,0.02],"ar":35,"fl":[-0.28,0,0],"hl":[-0.4,0.75,0.35],"hr":[-0.05,0.75,0.35]},0.3]],"c":"Smal sidesquat: helt ned over det ene ben, det andet strakt med hælen let fra gulvet"},
   "etbens balance-hold i bøjet knæ": {"cam":"s","s":[[{"base":"stand","fr":[0.11,0,0],"fl":[-0.1,0.2,0.5],"hr":[0.15,1.1,0.4],"hl":[-0.15,1.1,0.4]},0.6],[{"base":"stand","p":[0,0.74,-0.12],"lean":12,"fr":[0.11,0,0],"fl":[-0.1,0.2,0.5],"hr":[0.15,1.05,0.42],"hl":[-0.15,1.05,0.42]},0.6],[{"base":"stand","p":[0,0.74,-0.12],"lean":12,"fr":[0.11,0,0],"fl":[-0.1,0.2,0.5],"hr":[0.15,1.05,0.42],"hl":[-0.15,1.05,0.42]},1.2],[{"base":"stand","p":[0,0.58,-0.22],"lean":25,"fr":[0.11,0,0],"fl":[-0.1,0.2,0.5],"hr":[0.15,0.95,0.45],"hl":[-0.15,0.95,0.45]},0.6],[{"base":"stand","p":[0,0.58,-0.22],"lean":25,"fr":[0.11,0,0],"fl":[-0.1,0.2,0.5],"hr":[0.15,0.95,0.45],"hl":[-0.15,0.95,0.45]},1.2],[{"base":"stand","fr":[0.11,0,0],"fl":[-0.1,0.2,0.5],"hr":[0.15,1.1,0.4],"hl":[-0.15,1.1,0.4]},0.6]],"c":"Stå på ét ben, bøj knæet lidt og hold, bøj dybere og hold igen"},
   "dyb step-up på høj skammel": {"cam":"f","s":[[{"base":"stand","p":[0,0.86,-0.1],"hR":[0.2,0.1,0.3],"hL":[-0.2,0.1,0.3]},0.4],[{"base":"stand","p":[0,0.86,-0.05],"lean":15,"fr":[0.11,0.48,0.45],"fl":[-0.11,0,-0.1],"hR":[0.2,0.2,0.35],"hL":[-0.2,0.2,0.35]},0.5],[{"base":"stand","p":[0,0.95,0.05],"lean":25,"fr":[0.11,0.48,0.45],"fl":[-0.11,0.1,-0.02],"hR":[0.2,0.2,0.35],"hL":[-0.2,0.2,0.35]},0.5],[{"base":"stand","p":[0,1.34,0.45],"fr":[0.11,0.48,0.45],"fl":[-0.11,0.48,0.45],"hR":[0.2,-0.06,0.04],"hL":[-0.2,-0.06,0.04]},0.5],[{"base":"stand","p":[0,0.95,0.05],"lean":25,"fr":[0.11,0.48,0.45],"fl":[-0.11,0.1,-0.02],"hR":[0.2,0.2,0.35],"hL":[-0.2,0.2,0.35]},0.5],[{"base":"stand","p":[0,0.86,-0.1],"hR":[0.2,0.1,0.3],"hL":[-0.2,0.1,0.3]},0.4]],"scene":[{"t":"stool","x":0,"z":0.45,"h":0.48,"w":0.5,"d":0.4}],"c":"Høj skammel, knæet over hoften: træd op uden afsæt fra gulvfoden, ret dig helt ud"},
+  "spurt på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.09],[{"base":"guard","yaw":90,"hl":[0.54,1.3,0.02],"tyaw":-12},0.11],[{"base":"guard","yaw":90},0.09],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":18},0.11]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Korte, lynhurtige lige slag tæt på sækken"},
+  "lige slag på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.25],[{"base":"guard","yaw":90,"hl":[0.54,1.3,0.02],"tyaw":-18},0.2],[{"base":"guard","yaw":90},0.25],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":28},0.22]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Jab og cross lige ind i sækken, hofte og skulder med"},
+  "hooks på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.22],[{"base":"guard","yaw":90,"hl":[0.35,1.32,0.4],"tyaw":10},0.16],[{"base":"guard","yaw":90,"hl":[0.54,1.32,0.06],"tyaw":-30},0.16],[{"base":"guard","yaw":90},0.22],[{"base":"guard","yaw":90,"hr":[0.35,1.32,-0.4],"tyaw":-10},0.16],[{"base":"guard","yaw":90,"hr":[0.54,1.32,-0.06],"tyaw":35},0.16]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Hooks i bue ind i siden af sækken, albuen i skulderhøjde"},
+  "uppercuts på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.22],[{"base":"guard","yaw":90,"p":[0,0.76,0],"hl":[0.4,0.95,0.12],"tyaw":8,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90,"p":[0,0.83,0],"hl":[0.54,1.38,0.02],"tyaw":-24,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90},0.22],[{"base":"guard","yaw":90,"p":[0,0.76,0],"hr":[0.4,0.95,-0.12],"tyaw":-8,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90,"p":[0,0.83,0],"hr":[0.54,1.38,-0.02],"tyaw":28,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Ned i knæene og uppercut opad ind under sækken"},
+  "dybe slag på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90,"p":[0,0.72,0],"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.22],[{"base":"guard","yaw":90,"p":[0,0.72,0],"hl":[0.54,1.02,0.02],"tyaw":-18,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.18],[{"base":"guard","yaw":90,"p":[0,0.72,0],"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.22],[{"base":"guard","yaw":90,"p":[0,0.72,0],"hr":[0.54,1.02,-0.02],"tyaw":28,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.18]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Ned i knæene og lige slag lavt i sækken, kropsslag"},
+  "hårde 1-2 på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.3],[{"base":"guard","yaw":90,"hl":[0.54,1.3,0.02],"tyaw":-12},0.14],[{"base":"guard","yaw":90},0.1],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":38},0.2],[{"base":"guard","yaw":90},0.4]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Jab og hård cross, så hjem i garden"},
+  "jab-cross-hook på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.3],[{"base":"guard","yaw":90,"hl":[0.54,1.3,0.02],"tyaw":-12},0.14],[{"base":"guard","yaw":90},0.1],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":34},0.16],[{"base":"guard","yaw":90},0.1],[{"base":"guard","yaw":90,"hl":[0.35,1.32,0.4],"tyaw":10},0.16],[{"base":"guard","yaw":90,"hl":[0.54,1.32,0.06],"tyaw":-30},0.16],[{"base":"guard","yaw":90},0.4]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Jab, cross og forreste hook i rækkefølge"},
+  "hook-cross på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.3],[{"base":"guard","yaw":90,"hl":[0.35,1.32,0.4],"tyaw":10},0.16],[{"base":"guard","yaw":90,"hl":[0.54,1.32,0.06],"tyaw":-30},0.16],[{"base":"guard","yaw":90},0.1],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":34},0.18],[{"base":"guard","yaw":90},0.4]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Forreste hook og straks en cross"},
+  "smadr sækken": {"cam":"f","s":[[{"base":"guard","yaw":90},0.12],[{"base":"guard","yaw":90,"hl":[0.54,1.3,0.02],"tyaw":-18},0.14],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":32},0.14],[{"base":"guard","yaw":90,"hl":[0.35,1.32,0.4],"tyaw":10},0.16],[{"base":"guard","yaw":90,"hl":[0.54,1.32,0.06],"tyaw":-30},0.16],[{"base":"guard","yaw":90,"hr":[0.35,1.32,-0.4],"tyaw":-10},0.16],[{"base":"guard","yaw":90,"hr":[0.54,1.32,-0.06],"tyaw":35},0.16],[{"base":"guard","yaw":90,"p":[0,0.78,0],"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.1],[{"base":"guard","yaw":90,"p":[0,0.83,0],"hr":[0.54,1.38,-0.02],"tyaw":28,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.14],[{"base":"guard","yaw":90},0.14]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Frie slag i fuld kraft: lige, hooks og uppercut"},
+  "konstante slag på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.2],[{"base":"guard","yaw":90,"hl":[0.54,1.3,0.02],"tyaw":-15},0.22],[{"base":"guard","yaw":90},0.2],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":25},0.22]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Lige slag i jævnt tempo uden pause"},
+  "kombinationer på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.3],[{"base":"guard","yaw":90,"hl":[0.54,1.3,0.02],"tyaw":-12},0.14],[{"base":"guard","yaw":90},0.08],[{"base":"guard","yaw":90,"hr":[0.54,1.3,-0.02],"tyaw":34},0.16],[{"base":"guard","yaw":90},0.08],[{"base":"guard","yaw":90,"hl":[0.35,1.32,0.4],"tyaw":10},0.16],[{"base":"guard","yaw":90,"hl":[0.54,1.32,0.06],"tyaw":-30},0.16],[{"base":"guard","yaw":90},0.08],[{"base":"guard","yaw":90,"p":[0,0.76,0],"hr":[0.4,0.95,-0.12],"tyaw":-8,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90,"p":[0,0.83,0],"hr":[0.54,1.38,-0.02],"tyaw":28,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90},0.45]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Jab, cross, hook og uppercut som kombination"},
+  "hooks og uppercuts skiftevis på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90},0.22],[{"base":"guard","yaw":90,"hl":[0.35,1.32,0.4],"tyaw":10},0.16],[{"base":"guard","yaw":90,"hl":[0.54,1.32,0.06],"tyaw":-30},0.16],[{"base":"guard","yaw":90},0.1],[{"base":"guard","yaw":90,"p":[0,0.76,0],"hl":[0.4,0.95,0.12],"tyaw":8,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90,"p":[0,0.83,0],"hl":[0.54,1.38,0.02],"tyaw":-24,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90},0.22],[{"base":"guard","yaw":90,"hr":[0.35,1.32,-0.4],"tyaw":-10},0.16],[{"base":"guard","yaw":90,"hr":[0.54,1.32,-0.06],"tyaw":35},0.16],[{"base":"guard","yaw":90},0.1],[{"base":"guard","yaw":90,"p":[0,0.76,0],"hr":[0.4,0.95,-0.12],"tyaw":-8,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90,"p":[0,0.83,0],"hr":[0.54,1.38,-0.02],"tyaw":28,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Hook og uppercut med samme hånd, så den anden"},
+  "dybe hooks på sæk": {"cam":"f","s":[[{"base":"guard","yaw":90,"p":[0,0.72,0],"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.22],[{"base":"guard","yaw":90,"p":[0,0.72,0],"hl":[0.35,1.02,0.4],"tyaw":10,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.14],[{"base":"guard","yaw":90,"p":[0,0.72,0],"hl":[0.5,1.02,0.06],"tyaw":-30,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16],[{"base":"guard","yaw":90,"p":[0,0.72,0],"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.22],[{"base":"guard","yaw":90,"p":[0,0.72,0],"hr":[0.35,1.02,-0.4],"tyaw":-10,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.14],[{"base":"guard","yaw":90,"p":[0,0.72,0],"hr":[0.5,1.02,-0.06],"tyaw":35,"fr":[-0.14,0,-0.14],"fl":[0.2,0,0.12]},0.16]],"p":"gloves","scene":[{"t":"bag","x":0.7,"z":0}],"c":"Ned i knæene og hooks lavt i sækken"},
+  "hooks": {"cam":"fr","s":[[{"base":"guard"},0.22],[{"base":"guard","hl":[-0.36800000000000005,1.32,0.35],"tyaw":10},0.16],[{"base":"guard","hl":[-0.0552,1.32,0.48],"tyaw":-30},0.16],[{"base":"guard"},0.22],[{"base":"guard","hr":[0.36800000000000005,1.32,0.35],"tyaw":-10},0.16],[{"base":"guard","hr":[0.0552,1.32,0.48],"tyaw":35},0.16]],"p":"gloves","c":"Hooks i vandret bue, hofte og fod drejer med"},
+  "jab-cross": {"cam":"fr","s":[[{"base":"guard"},0.3],[{"base":"guard","hl":[-0.0184,1.3,0.48],"tyaw":-12},0.14],[{"base":"guard"},0.1],[{"base":"guard","hr":[0.0184,1.3,0.48],"tyaw":38},0.2],[{"base":"guard"},0.4]],"p":"gloves","c":"Jab med forreste hånd og cross fra bageste"},
+  "hårde 1-2 slag": {"cam":"fr","s":[[{"base":"guard"},0.3],[{"base":"guard","hl":[-0.0184,1.3,0.48],"tyaw":-12},0.14],[{"base":"guard"},0.1],[{"base":"guard","hr":[0.0184,1.3,0.48],"tyaw":38},0.2],[{"base":"guard"},0.4]],"p":"gloves","c":"Jab og hård cross med fuld kraft"},
+  "dybe slag": {"cam":"fr","s":[[{"base":"guard","p":[0,0.72,0],"fr":[0.14,0,-0.18],"fl":[-0.12,0,0.18]},0.22],[{"base":"guard","p":[0,0.72,0],"hl":[-0.0184,1.02,0.48],"tyaw":-18,"fr":[0.14,0,-0.18],"fl":[-0.12,0,0.18]},0.18],[{"base":"guard","p":[0,0.72,0],"fr":[0.14,0,-0.18],"fl":[-0.12,0,0.18]},0.22],[{"base":"guard","p":[0,0.72,0],"hr":[0.0184,1.02,0.48],"tyaw":28,"fr":[0.14,0,-0.18],"fl":[-0.12,0,0.18]},0.18]],"p":"gloves","c":"Ned i knæene og lige slag lavt som kropsslag"},
 };
 
 /* ===== Animationer: streg-figurer, der viser bevægelsen i en øvelse =====
@@ -7601,8 +7685,10 @@ function saveTempDef(s, bi, d) {
 /* Finder en tilfældig øvelse af samme slags som plads i (samme kropsdel og type, udstyr som blokken; en sjip-række får en anden sjip-variant). have = navne, der allerede er i blokken. */
 function exPick(b, d, i, have, p) {
   const cur = stepPart(d, i, p), shown = exShown(b, i, p);
-  const want = isSlot(cur) ? slotOf(cur) : oevInfo(shown), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat], eqs = new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), sjip = /sjip/i.test(shown);
-  let pool = sjip ? OEV().filter(e => /sjip/i.test(e.n) && !have.has(e.n.toLowerCase())) : OEV().filter(e => e.del === want.del && e.typ === want.typ && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
+  const want = isSlot(cur) ? slotOf(cur) : oevInfo(shown), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat], eqs = new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), sjip = /sjip/i.test(shown);
+  /* Slag holder sig til samme udstyr: slag på sæk byttes kun med andre slag på sæk, pletslag med pletslag */
+  const ce = want.typ === 'slag' ? (oevInfo(shown).eq || '') : null;
+  let pool = sjip ? OEV().filter(e => /sjip/i.test(e.n) && !have.has(e.n.toLowerCase())) : OEV().filter(e => e.del === want.del && e.typ === want.typ && eqs.has(e.eq || '') && (ce == null || (e.eq || '') === ce) && !have.has(e.n.toLowerCase()));
   if (!pool.length) pool = OEV().filter(e => e.del === want.del && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
@@ -8339,7 +8425,7 @@ const edGetL = (k) => { const { i, p } = parseKey(k); return stepPart(ED.def, i,
 const edSetL = (k, v) => { const { i, p } = parseKey(k); setStepPart(ED.def, i, p, v); };
 function rowState(i) { const x = edGetL(i); if (!ED.rs[i]) ED.rs[i] = isSlot(x) ? { ...slotOf(x) } : x.trim() ? (({ del, typ }) => ({ del, typ }))(oevInfo(x)) : { del: '', typ: '' }; return ED.rs[i]; }
 const fitsRow = (n, r) => { const e = oevInfo(n); return (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ); };
-function edEqs() { const d = ED.def, kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat]; return new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]); }
+function edEqs() { const d = ED.def, kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat]; return new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]); }
 /* Overskriftsrække i "Vælg øvelser" (samme gitter som rækkerne) */
 const edHead = (seq) => ED.slim ? `<div class="erow ex head" aria-hidden="true"><span class="n">#</span><span>Kropsdel</span><span>Type</span><span>Øvelse</span><span class="rb">${seq ? 'Sek. · arbejde/pause' : ''}</span></div>` : '';
 /* Tom række nederst med "+": lægger en ny række til, hvor kropsdel, type og øvelse vælges */
@@ -8386,7 +8472,7 @@ function edEqOpts(cur) {
   return opt('', own.length ? 'Alt udstyr i blokken' : 'Kropsvægt') + (own.length ? opt('kv', 'Kun kropsvægt') + own.map(k => opt(k, 'Kun ' + EQN[k].toLowerCase())).join('') : '') + (rest.length ? `<optgroup label="Andet udstyr">${rest.map(k => opt(k, EQN[k])).join('')}</optgroup>` : '');
 }
 function drawSugg() {
-  const d = ED.def, A = ED.add, toks = A.q.toLowerCase().split(/\s+/).filter(Boolean), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide' }[d.kat];
+  const d = ED.def, A = ED.add, toks = A.q.toLowerCase().split(/\s+/).filter(Boolean), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat];
   const eqs = A.eq === 'kv' ? new Set(['']) : A.eq ? new Set([A.eq]) : new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), have = new Set(edList().map(x => (typeof x === 'string' ? x : Array.isArray(x) ? x[1] : x.l || '').toLowerCase()));
   const all = OEV().filter(e => (!A.del || e.del === A.del) && (!A.typ || e.typ === A.typ) && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()) && toks.every(t => e.n.toLowerCase().includes(t)))
     .sort((a, b) => ((b.kats || []).includes(d.kat) - (a.kats || []).includes(d.kat)) || a.n.localeCompare(b.n, 'da'));

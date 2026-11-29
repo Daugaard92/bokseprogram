@@ -592,7 +592,7 @@ const SUBOF = (needs) => needs.includes('dumb') ? 'dumb' : needs.includes('bar')
 /* ---------------------------------------------------------------- ØVELSER: KROPSDEL OG TYPE */
 /* Hver øvelse får en kropsdel og en type ud fra ord i navnet. Det er en tommelfingerregel, ikke en facitliste. */
 const DELE = [['ben', 'Ben'], ['arme', 'Arme og skuldre'], ['ryg', 'Bryst og ryg'], ['mave', 'Mave'], ['krop', 'Hele kroppen']];
-const TYPER = [['cardio', 'Cardio'], ['styrke', 'Styrke'], ['spring', 'Spring'], ['statisk', 'Statisk hold'], ['stræk', 'Udstræk']];
+const TYPER = [['cardio', 'Cardio'], ['styrke', 'Styrke'], ['spring', 'Spring'], ['statisk', 'Statisk hold'], ['stræk', 'Udstræk'], ['slag', 'Slag']];
 const DELN = Object.fromEntries(DELE), TYPN = Object.fromEntries(TYPER);
 const DEL_KW = [
   ['krop', /burpee|bjørn|bear|mountain|climber|walk-?out|spraldemand|jumping jack|plank jack|kombi|thruster|woodchop|frø|frog|sjip|jog|løb|spurt|sprint|høje knæ|hælspark|shuffle|hurtige fødder|slalom|suicide/i],
@@ -602,6 +602,7 @@ const DEL_KW = [
   ['ryg', /row|ryg|superman|fly|bryst|pull|roning/i],
 ];
 const TYP_KW = [
+  ['slag', /\bslag\b|hooks?\b|uppercut|\bjab|\bcross\b|1-2|smadr|kombination|skyggeboks|på sæk|sækken/i],
   ['stræk', /^(ud)?stræk|stretch/i],
   ['statisk', /\bhold\b|hold i|syrestol|wall ?sit|isometr|planke(?! ?walk)|plank(?! ?jack)(?!e ?walk)|v-hold|vinkelstilling|10 cm over gulv, hold/i],
   ['spring', /jump|hop|spring|frø|frog|pop squat|tuck jump|skater|box|eksplosiv/i],
