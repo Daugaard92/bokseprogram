@@ -96,6 +96,7 @@ Der er ingen testsuite. Jeg testede sådan:
 
 ## Seneste ændringer (30. november 2026)
 
+- **"+ Tilføj øvelse" i blokken** (`data-act="exadd"`, `exAdd(s, bi)` i ui.js, ved siden af "Tilfældig på alle" på blokke, der kan redigeres): lægger én øvelse mere i blokken af samme slags som den sidste (kropsdel, type og udstyr via `exPick`), så den kan skiftes bagefter med Skift/Tilfældig. Lister får et element mere; tidsplaner får et nyt arbejdstrin med samme sekunder som det sidste, og pausen før gentages, hvis trinene veksler med pauser. Er det sidste trin et duo-trin ("A / B"), beholdes A, og B er ny. Gemmes som `t…`-rutine med Fortryd. Test: scratchpad `pw-exadd.js`.
 - **Øvelseslisten i editoren er en egen rulleliste** (`exCombo` i ui.js, `.combo`/`.combo-btn`/`.combo-list`), ikke et `<select>`: hver linje har `data-ex`, så hover-vinduet med animation vises, når musen holdes over en øvelse i listen (en native `<select>` kan ikke det). Listen har et søgefelt (`.combo-q`), piletaster, Enter og Escape; markeret linje med tastatur viser også animationen. Valg går gennem `exChoose(key, value)` (samme logik som den gamle change-handler, som stadig virker for et `<select>` med `data-rex`). Fokus og "Skift"-åbning rammer `.combo-btn`.
 
 ## Seneste ændringer (29. november 2026)

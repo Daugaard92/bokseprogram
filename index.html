@@ -7717,6 +7717,26 @@ function exRandomAll(s, bi) {
   remember(); picks.forEach(([i, pp, nm]) => setStepPart(d, i, pp, nm)); saveTempDef(s, bi, d);
   toast(`${k} ${k === 1 ? 'øvelse er' : 'øvelser er'} skiftet til tilfældige af samme slags.`, 'Fortryd', undo);
 }
+/* "+ Tilføj øvelse" direkte i blokken: en ny plads af samme slags som den sidste øvelse (kropsdel, type og udstyr), som kan skiftes bagefter.
+   Lister får ét element mere; tidsplaner får et trin mere med samme sekunder som det sidste arbejdstrin. */
+function exAdd(s, bi) {
+  const b = s.blocks[bi], d = exDef(b); if (!d) return; const seq = d.kind === 'seq';
+  const idx = seq ? d.steps.map((x, i) => x.k === 'w' ? i : -1).filter(i => i >= 0) : d.items.map((_, i) => i); if (!idx.length) return;
+  const last = idx[idx.length - 1], have = new Set(exNames(b).map(x => x.toLowerCase()));
+  const dm = duo(stepPart(d, last, null));
+  let pick = exPick(b, d, last, have, dm ? 1 : null);
+  if (!pick) pick = OEV().find(e => !have.has(e.n.toLowerCase()));
+  if (!pick) return toast('Der er ingen flere øvelser at lægge i.');
+  const navn = dm ? `${dm[0]} / ${pick.n}` : pick.n; // duo: første del (fx spurten) beholdes, anden del er ny
+  remember();
+  if (seq) {
+    const ref = d.steps[last], pause = d.steps[last - 1] && d.steps[last - 1].k === 'r' ? d.steps[last - 1] : null;
+    if (pause && d.steps[d.steps.length - 1].k === 'w') d.steps.push({ ...pause }); // samme pause som før de andre trin
+    d.steps.push({ l: navn, s: ref.s, k: 'w' });
+  } else d.items.push(navn);
+  saveTempDef(s, bi, d); drawProg();
+  toast(`${pick.n} er lagt i blokken. Tryk Skift eller Tilfældig på den, hvis du vil have en anden.`, 'Fortryd', undo);
+}
 /* Tid på en blok: arbejde/pause/runder for lister, sekunder for makkerøvelser, samlet tid for tidsplaner og andre forløb. Gemmes som en t…-rutine. */
 let TOPEN = null;
 function timeDef(b) { try { return toDef(BYID[b.mid], b.inst, true); } catch (e) { return null; } }
@@ -7754,7 +7774,7 @@ function blockHtml(s, b, bi) {
     <div class="blk-top"><h4 data-rut="${esc(b.mid)}">${n}</h4><button class="blk-min" type="button" data-act="time" title="Juster tiden" aria-expanded="${TOPEN === b}">${tid(b.secs)}</button></div>
     <div class="tags"><span class="tag grp">${esc(m.grp)}</span><span class="tag">${esc(b.inst.timing)}</span>${u && katOf(m) === s.k ? `<span class="tag">${esc(u)}</span>` : ''}${(m.needs || []).filter(k => k !== s.cat && k !== s.k).map(k => `<span class="tag">${esc(EQN[k])}</span>`).join('')}${m.temp ? '<span class="tag">Tilpasset her</span>' : ''}${b.lock ? '<span class="tag lockt">Låst</span>' : ''}</div>
     ${TOPEN === b ? timePanel(b) : ''}${open && body ? `<div class="blk-body">${body}</div>` : ''}
-    <div class="blk-acts"><button class="quiet" type="button" data-act="timer">Timer</button><button class="quiet" type="button" data-act="time" aria-expanded="${TOPEN === b}">Juster tid</button>${m.role || m.wt === 'open' ? '' : '<button class="quiet" type="button" data-act="swap">Byt rutine</button>'}${m.rand ? '<button class="quiet" type="button" data-act="mix">Bland øvelser</button>' : ''}<button class="quiet" type="button" data-act="edit">Vælg øvelser</button>${exEditable(b) ? '<button class="quiet" type="button" data-act="exrandall" title="Byt alle øvelser i blokken til tilfældige af samme slags">Tilfældig på alle</button>' : ''}<button class="quiet" type="button" data-act="lock" aria-pressed="${b.lock ? 'true' : 'false'}" title="Låste blokke bliver stående, når du laver et tilfældigt program">Lås</button>${body ? `<button class="quiet" type="button" data-act="fold" aria-expanded="${open ? 'true' : 'false'}">${open ? 'Skjul indhold' : 'Vis indhold'}</button>` : ''}<span class="spacer"></span><button class="ic" type="button" data-act="up" aria-label="Flyt ${n} op" ${bi === 0 ? 'disabled' : ''}>↑</button><button class="ic" type="button" data-act="down" aria-label="Flyt ${n} ned" ${bi === s.blocks.length - 1 ? 'disabled' : ''}>↓</button><button class="ic" type="button" data-act="del" aria-label="Fjern ${n}">×</button></div>
+    <div class="blk-acts"><button class="quiet" type="button" data-act="timer">Timer</button><button class="quiet" type="button" data-act="time" aria-expanded="${TOPEN === b}">Juster tid</button>${m.role || m.wt === 'open' ? '' : '<button class="quiet" type="button" data-act="swap">Byt rutine</button>'}${m.rand ? '<button class="quiet" type="button" data-act="mix">Bland øvelser</button>' : ''}<button class="quiet" type="button" data-act="edit">Vælg øvelser</button>${exEditable(b) ? '<button class="quiet" type="button" data-act="exrandall" title="Byt alle øvelser i blokken til tilfældige af samme slags">Tilfældig på alle</button><button class="quiet" type="button" data-act="exadd" title="Læg en øvelse mere i blokken; den kan skiftes bagefter">+ Tilføj øvelse</button>' : ''}<button class="quiet" type="button" data-act="lock" aria-pressed="${b.lock ? 'true' : 'false'}" title="Låste blokke bliver stående, når du laver et tilfældigt program">Lås</button>${body ? `<button class="quiet" type="button" data-act="fold" aria-expanded="${open ? 'true' : 'false'}">${open ? 'Skjul indhold' : 'Vis indhold'}</button>` : ''}<span class="spacer"></span><button class="ic" type="button" data-act="up" aria-label="Flyt ${n} op" ${bi === 0 ? 'disabled' : ''}>↑</button><button class="ic" type="button" data-act="down" aria-label="Flyt ${n} ned" ${bi === s.blocks.length - 1 ? 'disabled' : ''}>↓</button><button class="ic" type="button" data-act="del" aria-label="Fjern ${n}">×</button></div>
   </div></article>`;
 }
 function warmChooser(has) {
@@ -7846,6 +7866,7 @@ $('prog').addEventListener('click', (e) => {
     focusSec(k, `.blk[data-b="${bi}"] .blk-min`); return toast(`${BYID[b.mid].name}: ${tid(was)} er ændret til ${tid(s.blocks[bi].secs)}`, 'Fortryd', undo); }
   if (act === 'exrand') { exRandom(s, bi, +btn.dataset.i, btn.dataset.p != null ? +btn.dataset.p : null); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exrand"][data-i="${btn.dataset.i}"]${btn.dataset.p != null ? `[data-p="${btn.dataset.p}"]` : ''}`); }
   if (act === 'exrandall') { exRandomAll(s, bi); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exrandall"]`); }
+  if (act === 'exadd') { exAdd(s, bi); return focusSec(k, `.blk[data-b="${bi}"] [data-act="exadd"]`); }
   if (act === 'exswap') return openEditor({ mode: 'prog', s: prog.sections.indexOf(s), bi, slim: true, row: keyOf(+btn.dataset.i, btn.dataset.p != null ? +btn.dataset.p : null) });
   if (act === 'edit') return openEditor({ mode: 'prog', s: prog.sections.indexOf(s), bi, slim: true });
   if (act === 'swap') { swapBlock(s, bi); return focusSec(k, `.blk[data-b="${bi}"] [data-act="swap"]`); }
