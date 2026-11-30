@@ -63,6 +63,7 @@ $('rand').addEventListener('change', (e) => {
 $('rand').addEventListener('submit', (e) => { e.preventDefault(); randomProgram(); });
 $('btn-random').addEventListener('click', randomProgram);
 $('btn-fill').addEventListener('click', fillRest);
+$('btn-fillrand').addEventListener('click', fillRandom);
 $('btn-clear').addEventListener('click', clearProgram);
 $('btn-run').addEventListener('click', () => openTimer(null));
 $('btn-copy').addEventListener('click', copyText);
@@ -117,7 +118,13 @@ function addKat(k, one) {
 function fillRest() {
   const secs = prog.sections.filter(s => s.k !== 'warm');
   if (!secs.length) return toast('Tilføj først en eller flere kategorier. Så fylder jeg resten af tiden ud med dem.');
-  remember(); const r = rng(); let added = 0;
+  remember(); const added = fillSecs(secs, rng());
+  if (!added) { undoState = null; layout(prog); return toast(leftMin() < 2.5 ? 'Timen er allerede fyldt.' : 'Ingen ledige rutiner passer ind i den tid, der er tilbage. Prøv at tilføje en kategori mere.'); }
+  drawProg(); toast(`${added} ${added === 1 ? 'rutine er' : 'rutiner er'} lagt ind. Programmet er nu på ${tid(prog.total)}`, 'Fortryd', undo);
+}
+/* Fordel den resterende tid på sektionerne secs efter deres andel. Giver antal rutiner, der blev lagt ind. */
+function fillSecs(secs, r) {
+  let added = 0;
   for (let it = 0; it < 3; it++) {
     layout(prog); const left = leftMin(); if (left < 2.5) break;
     const tot = secs.reduce((a, s) => a + KBY[s.k].share, 0); let any = false;
@@ -130,8 +137,31 @@ function fillRest() {
     });
     if (!any) break;
   }
-  if (!added) { undoState = null; layout(prog); return toast(leftMin() < 2.5 ? 'Timen er allerede fyldt.' : 'Ingen ledige rutiner passer ind i den tid, der er tilbage. Prøv at tilføje en kategori mere.'); }
-  drawProg(); toast(`${added} ${added === 1 ? 'rutine er' : 'rutiner er'} lagt ind. Programmet er nu på ${tid(prog.total)}`, 'Fortryd', undo);
+  return added;
+}
+/* "Fyld resten tilfældigt": det, der allerede er i programmet, bliver stående. Mangler opvarmningen, lægges en ind, derefter
+   trækkes tilfældige kategorier, som ikke er der i forvejen (ca. én pr. 12 min., der mangler), hver med sin del af tiden,
+   og til sidst fyldes det sidste op på alle sektioner som "Fyld resten af timen". Er programmet tomt, er det et helt tilfældigt program. */
+function fillRandom() {
+  if (isEmpty()) return randomProgram();
+  layout(prog); if (leftMin() < 3) return toast('Timen er allerede fyldt.');
+  remember(); const r = rng(); const nye = [];
+  if (!secOf('warm')) { const blocks = warmPlan(warmType(r, st), st, ctx(), r); if (blocks.length) { ensureSec('warm').blocks = blocks; warmOpen = false; nye.push('warm'); } }
+  const cand = KATS.map(K => K.k).filter(k => k !== 'warm' && !secOf(k) && katPool(k, st).length);
+  for (let i = cand.length - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [cand[i], cand[j]] = [cand[j], cand[i]]; }
+  layout(prog); let n = Math.max(1, Math.min(cand.length, 4, Math.round(leftMin() / 12)));
+  for (const k of cand) {
+    layout(prog); const left = leftMin() - BLK_BREAK / 60; if (n <= 0 || left < 5) break;
+    const want = Math.min(left, Math.max(5, left / n)); const add = suggest(k, [], idsOf(prog), want, r, st, ctx(), 9, true);
+    if (!add.length) continue;
+    const s = ensureSec(k); placeBlocks(s, add); layout(prog);
+    while (leftMin() < -1 && add.length) { const b = add.pop(); s.blocks = s.blocks.filter(x => x !== b); layout(prog); }
+    if (!s.blocks.length) prog.sections = prog.sections.filter(x => x !== s); else { nye.push(k); n--; }
+  }
+  fillSecs(prog.sections.filter(s => s.k !== 'warm'), r); layout(prog);
+  if (!nye.length && leftMin() >= 3) { undoState = null; return toast('Der er ingen ledige kategorier eller rutiner, der passer i den tid, der er tilbage.'); }
+  drawProg();
+  toast(nye.length ? `Resten er fyldt med ${nye.map(k => KBY[k].n.toLowerCase()).join(', ')}. Programmet er nu på ${tid(prog.total)}` : `Resten er fyldt op. Programmet er nu på ${tid(prog.total)}`, 'Fortryd', undo);
 }
 
 /* ---------- tavlen ---------- */
@@ -157,6 +187,7 @@ function drawHero() {
   if (empty) he.innerHTML = 'Start med "Tilføj kategorier" herunder: tryk på Opvarmning og derefter de kategorier, du vil træne, og vælg rutinerne. "Fyld resten af timen" klarer resten. Du kan også lade programmet trække en tilfældig træning.' + (draft ? `<button type="button" id="btn-draft">Fortsæt, hvor du slap${draftFrom ? ' (fra ' + draftFrom + ')' : ''}: ${esc(draft.name)} (${tid(draft.total)})</button>` : '');
   ['btn-run', 'btn-copy', 'btn-save', 'btn-share', 'btn-clear'].forEach(id => { $(id).disabled = empty; });
   $('btn-fill').hidden = !prog.sections.some(s => s.k !== 'warm') || leftMin() < 3;
+  $('btn-fillrand').hidden = isEmpty() || leftMin() < 3;
   const cb = $('btn-compact'); cb.setAttribute('aria-pressed', ui.compact ? 'true' : 'false'); cb.hidden = empty;
 }
 $('title').addEventListener('input', (e) => grow(e.target));
