@@ -899,7 +899,7 @@ function openEditor(o) {
   if (o.mode === 'new') def = { name: '', kat: o.kat || 'gulv', u: 'egen', kind: o.items ? 'iv' : o.kat === 'plet' || o.kat === 'bag' ? 'pair' : 'iv', items: o.items ? o.items.slice() : undefined };
   else if (o.mode === 'lib') { m = BYID[o.id]; def = toDef(m, build({ mid: m.id, seed: 5, fit: 0 }).inst, false); }
   else { const b = prog.sections[o.s].blocks[o.bi]; m = BYID[b.mid]; def = toDef(m, b.inst, true); }
-  ED = { ...o, m, def: normDef(def), col: 1, back: document.activeElement, slim: !!o.slim, rs: [], add: { del: '', typ: '', eq: '', q: '', n: 24 } }; drawEditor(); $('ed').hidden = false; document.body.style.overflow = 'hidden'; const n = $('ed-name'); if (o.row != null) { const r = $('ed').querySelector(`[data-rex="${o.row}"]`) || $('ed').querySelector(`[data-row="${o.row}"]`); if (r) { r.closest('.erow').scrollIntoView({ block: 'center' }); r.focus(); r.closest('.erow').classList.add('hl'); } } else if (n) n.focus();
+  ED = { ...o, m, def: normDef(def), col: 1, back: document.activeElement, slim: !!o.slim, rs: [], add: { del: '', typ: '', eq: '', q: '', n: 24 } }; drawEditor(); $('ed').hidden = false; document.body.style.overflow = 'hidden'; const n = $('ed-name'); if (o.row != null) { const r = $('ed').querySelector(`[data-rex="${o.row}"] .combo-btn`) || $('ed').querySelector(`[data-rex="${o.row}"]`) || $('ed').querySelector(`[data-row="${o.row}"]`); if (r) { r.closest('.erow').scrollIntoView({ block: 'center' }); r.focus(); r.closest('.erow').classList.add('hl'); } } else if (n) n.focus();
 }
 function closeEditor() { const back = ED && ED.back; $('ed').hidden = true; $('ed').innerHTML = ''; ED = null; document.body.style.overflow = ''; if (back && document.contains(back)) back.focus({ preventScroll: true }); }
 const subOpts = (d) => [...KBY[d.kat].u, ['egen', 'Egne blokke']].map(([u, n]) => `<option value="${u}" ${(d.u || 'egen') === u ? 'selected' : ''}>${esc(n)}</option>`).join('');
@@ -949,9 +949,44 @@ function exSelects(k, x, num) {
   const cur = !sl && x.trim(), inList = cur && opts.some(e => e.n.toLowerCase() === x.trim().toLowerCase());
   const sel = (kk, v, list, lab) => `<select data-r${kk}="${k}" aria-label="${lab} for øvelse ${num}"><option value="">${kk === 'del' ? 'Alle kropsdele' : 'Alle typer'}</option>${list.map(([key, n]) => `<option value="${key}" ${v === key ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
   const exSel = r.txt ? `<input class="field" data-row="${k}"${seq ? ' data-f="l"' : ''} value="${esc(x)}" aria-label="Øvelse ${num}, skriv selv" autocomplete="off" placeholder="Skriv øvelsen">`
-    : `<select class="exsel" data-rex="${k}" aria-label="Øvelse ${num}">${!sl && !cur ? `<option value="" selected>${r.need ? 'Vælg en øvelse, der passer' : 'Vælg øvelse …'}</option>` : ''}${seq ? '' : `<option value="__rand" ${sl ? 'selected' : ''}>Tilfældig: programmet vælger</option>`}${cur && !inList ? `<option value="${esc(x)}" selected>${esc(x)}</option>` : ''}${opts.map(e => `<option value="${esc(e.n)}" ${cur && e.n.toLowerCase() === x.trim().toLowerCase() ? 'selected' : ''}>${esc(e.n)}</option>`).join('')}<option value="__txt">Skriv selv …</option></select>`;
+    : exCombo(k, x, num, r, opts, sl, cur, inList, seq);
   return { r, cur, html: sel('del', r.del, DELE, 'Kropsdel') + sel('typ', r.typ, TYPER, 'Type') + exSel };
 }
+/* Rulleliste med øvelser som egen komponent (ikke <select>), så hver linje viser animationen ved hover og kan søges i.
+   Knappen viser valget; listen åbnes under den. Valg går gennem exChoose(key, value), samme vej som før. */
+function exCombo(k, x, num, r, opts, sl, cur, inList, seq) {
+  const label = sl ? 'Tilfældig: programmet vælger' : cur ? x : (r.need ? 'Vælg en øvelse, der passer' : 'Vælg øvelse …');
+  const li = (v, t, extra) => `<li role="option" data-v="${esc(v)}"${extra || ''} class="${(v === x && cur) || (v === '__rand' && sl) ? 'on' : ''}">${esc(t)}</li>`;
+  return `<div class="combo" data-rex="${k}"><button type="button" class="combo-btn${cur || sl ? '' : ' empty'}" aria-haspopup="listbox" aria-expanded="false" aria-label="Øvelse ${num}">${esc(label)}</button><div class="combo-list" hidden><input class="combo-q" type="text" placeholder="Søg i listen …" aria-label="Søg øvelse" autocomplete="off"><ul role="listbox">${seq ? '' : li('__rand', 'Tilfældig: programmet vælger')}${cur && !inList ? li(x, x, ` data-ex="${esc(x)}"`) : ''}${opts.map(e => li(e.n, e.n, ` data-ex="${esc(e.n)}"`)).join('')}${li('__txt', 'Skriv selv …')}</ul></div></div>`;
+}
+function exChoose(i, value) {
+  const r = rowState(i); r.need = false;
+  if (value === '__rand') edSetL(i, `?${r.del}|${r.typ}`); else if (value === '__txt') { r.txt = true; if (isSlot(edGetL(i))) edSetL(i, ''); } else edSetL(i, value);
+  drawEdType(); const el = r.txt ? $('ed').querySelector(`[data-row="${i}"]`) : $('ed').querySelector(`[data-rex="${i}"] .combo-btn`); if (el) el.focus();
+}
+function comboClose(c) { if (!c) return; c.querySelector('.combo-list').hidden = true; c.querySelector('.combo-btn').setAttribute('aria-expanded', 'false'); c.classList.remove('open'); }
+function comboOpen(c) {
+  $('ed').querySelectorAll('.combo.open').forEach(o => { if (o !== c) comboClose(o); });
+  const L = c.querySelector('.combo-list'), q = c.querySelector('.combo-q'); L.hidden = false; c.classList.add('open'); c.querySelector('.combo-btn').setAttribute('aria-expanded', 'true');
+  q.value = ''; L.querySelectorAll('li').forEach(x => { x.hidden = false; }); const on = L.querySelector('li.on'); if (on) on.scrollIntoView({ block: 'nearest' }); q.focus();
+}
+function comboMove(c, d) {
+  const items = [...c.querySelectorAll('li')].filter(x => !x.hidden); if (!items.length) return; let i = items.findIndex(x => x.classList.contains('hl')); i = Math.max(0, Math.min(items.length - 1, i + d));
+  items.forEach(x => x.classList.remove('hl')); items[i].classList.add('hl'); items[i].scrollIntoView({ block: 'nearest' }); if (items[i].dataset.ex) demoShow(items[i].dataset.ex, items[i]);
+}
+$('ed').addEventListener('click', (e) => {
+  const btn = e.target.closest('.combo-btn'); if (btn) { const c = btn.closest('.combo'); if (c.classList.contains('open')) comboClose(c); else comboOpen(c); return; }
+  const li = e.target.closest('.combo-list li'); if (li) { const c = li.closest('.combo'); comboClose(c); demoHide(); exChoose(c.dataset.rex, li.dataset.v); return; }
+  if (!e.target.closest('.combo')) $('ed').querySelectorAll('.combo.open').forEach(comboClose);
+});
+$('ed').addEventListener('input', (e) => { const q = e.target.closest('.combo-q'); if (!q) return; const s = q.value.trim().toLowerCase(); q.closest('.combo').querySelectorAll('li').forEach(x => { x.hidden = !!s && !x.textContent.toLowerCase().includes(s) && !x.dataset.v.startsWith('__'); }); });
+$('ed').addEventListener('keydown', (e) => {
+  const c = e.target.closest('.combo'); if (!c) return;
+  if (e.key === 'Escape') { e.stopPropagation(); comboClose(c); demoHide(); c.querySelector('.combo-btn').focus(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); if (!c.classList.contains('open')) comboOpen(c); comboMove(c, 1); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); comboMove(c, -1); }
+  else if (e.key === 'Enter' && c.classList.contains('open')) { e.preventDefault(); const hl = c.querySelector('li.hl') || [...c.querySelectorAll('li')].find(x => !x.hidden); if (hl) { comboClose(c); demoHide(); exChoose(c.dataset.rex, hl.dataset.v); } }
+});
 function exRow(x, i) {
   const r = rowState(i), sl = isSlot(x), eqs = edEqs(), d = ED.def, seq = d.kind === 'seq', stp = seq ? d.steps[i] : null;
   const tidK = seq ? `<input class="field sm" type="number" data-row="${i}" data-f="s" value="${stp.s}" min="1" max="7200" aria-label="Sekunder for trin ${i + 1}" inputmode="numeric"><select class="sm" data-row="${i}" data-f="k" aria-label="Type for trin ${i + 1}">${[['w', 'Arbejde'], ['r', 'Pause'], ['s', 'Skift']].map(o => `<option value="${o[0]}" ${stp.k === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>` : '';
@@ -1040,13 +1075,9 @@ $('ed').addEventListener('change', (e) => {
   if (t.dataset.rdel !== undefined || t.dataset.rtyp !== undefined) {
     const i = t.dataset.rdel ?? t.dataset.rtyp, r = rowState(i), x = edGetL(i); if (t.dataset.rdel !== undefined) r.del = t.value; else r.typ = t.value;
     if (isSlot(x)) edSetL(i, `?${r.del}|${r.typ}`); else if (x.trim() && !r.txt && !fitsRow(x, r)) { edSetL(i, ''); r.need = true; }
-    drawEdType(); const el = $('ed').querySelector(`[data-rex="${i}"]`) || $('ed').querySelector(`[data-row="${i}"]`); if (el && edGetL(i) === '') { el.focus(); toast(`Vælg en ny øvelse på plads ${parseKey(i).i + 1}, der passer til det, du har valgt.`); } return;
+    drawEdType(); const el = $('ed').querySelector(`[data-rex="${i}"] .combo-btn`) || $('ed').querySelector(`[data-rex="${i}"]`) || $('ed').querySelector(`[data-row="${i}"]`); if (el && edGetL(i) === '') { el.focus(); toast(`Vælg en ny øvelse på plads ${parseKey(i).i + 1}, der passer til det, du har valgt.`); } return;
   }
-  if (t.dataset.rex !== undefined) {
-    const i = t.dataset.rex, r = rowState(i); r.need = false;
-    if (t.value === '__rand') edSetL(i, `?${r.del}|${r.typ}`); else if (t.value === '__txt') { r.txt = true; if (isSlot(edGetL(i))) edSetL(i, ''); } else edSetL(i, t.value);
-    drawEdType(); const el = r.txt ? $('ed').querySelector(`[data-row="${i}"]`) : $('ed').querySelector(`[data-rex="${i}"]`); if (el) el.focus(); return;
-  }
+  if (t.dataset.rex !== undefined && t.tagName === 'SELECT') { exChoose(t.dataset.rex, t.value); return; }
   if (t.dataset.need) { d.needs = t.checked ? [...new Set([...d.needs, t.dataset.need])] : d.needs.filter(n => n !== t.dataset.need); return; }
   if (t.id === 'ed-swap') { d.swap = t.checked; return edSum(); }
   if (t.id === 'ex-src') EX.src = t.value; else if (t.id === 'ex-eq') EX.eq = t.value; else if (t.id === 'ex-del') EX.del = t.value; else if (t.id === 'ex-typ') EX.typ = t.value; else if (t.id === 'ex-hall') EX.hall = t.checked; else return;
