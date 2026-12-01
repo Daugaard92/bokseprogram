@@ -331,7 +331,7 @@ dialog[open]{display:flex;flex-direction:column}
 .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) auto;padding:6px 0}
 .erow.ex.duo .duo-sep{padding-left:4px}
 .duo-parts{display:flex;flex-direction:column;gap:4px;min-width:0}
-.duo-part{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr) auto;gap:6px;align-items:center}
+.duo-part{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr);gap:6px;align-items:center}
 .duo-part select,.duo-part .field{width:100%;min-width:0;padding:7px 8px}
 .combo{position:relative;min-width:0}
 .combo-btn{width:100%;text-align:left;padding:7px 30px 7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
@@ -8599,11 +8599,11 @@ function exRow(x, i) {
   const m = seq && stp.k === 'w' && duo(x);
   if (m) { /* duo-trin: to øvelser i samme tid, hver med egne vælgere */
     const a = exSelects(keyOf(i, 0), m[0], `${i + 1}a`), b = exSelects(keyOf(i, 1), m[1], `${i + 1}b`);
-    return `<div class="erow ex duo${(a.r.need && !m[0]) || (b.r.need && !m[1]) ? ' need' : ''}"><span class="n">${i + 1}</span><div class="duo-parts"><div class="duo-part"${a.cur ? ` data-ex="${esc(m[0])}"` : ''}>${a.html}${a.cur ? playBtn(m[0]) : '<span class="play-sp"></span>'}</div><div class="duo-sep">og samtidig, skift når der kaldes</div><div class="duo-part"${b.cur ? ` data-ex="${esc(m[1])}"` : ''}>${b.html}${b.cur ? playBtn(m[1]) : '<span class="play-sp"></span>'}</div></div><span class="rb">${tidK}${rowBtns(i)}</span></div>`;
+    return `<div class="erow ex duo${(a.r.need && !m[0]) || (b.r.need && !m[1]) ? ' need' : ''}"><span class="n">${i + 1}</span><div class="duo-parts"><div class="duo-part"${a.cur ? ` data-ex="${esc(m[0])}"` : ''}>${a.html}</div><div class="duo-sep">og samtidig, skift når der kaldes</div><div class="duo-part"${b.cur ? ` data-ex="${esc(m[1])}"` : ''}>${b.html}</div></div><span class="rb">${tidK}${rowBtns(i)}</span></div>`;
   }
   if (stp && stp.k !== 'w') return `<div class="erow" data-row="${i}"><input class="field" data-row="${i}" data-f="l" value="${esc(x)}" aria-label="Navn på trin ${i + 1}"><span class="rb"><input class="field sm" type="number" data-row="${i}" data-f="s" value="${stp.s}" min="1" max="7200" aria-label="Sekunder for trin ${i + 1}" inputmode="numeric"><select class="sm" data-row="${i}" data-f="k" aria-label="Type for trin ${i + 1}">${[['w', 'Arbejde'], ['r', 'Pause'], ['s', 'Skift']].map(o => `<option value="${o[0]}" ${stp.k === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>${rowBtns(i)}</span></div>`;
   const sx = exSelects(i, x, i + 1), cur = sx.cur;
-  return `<div class="erow ex${r.need && !x ? ' need' : ''}"${cur ? ` data-ex="${esc(x)}"` : ''}><span class="n">${i + 1}</span>${sx.html}<span class="rb">${tidK}${cur ? playBtn(x) : '<span class="play-sp"></span>'}${rowBtns(i)}</span></div>`;
+  return `<div class="erow ex${r.need && !x ? ' need' : ''}"${cur ? ` data-ex="${esc(x)}"` : ''}><span class="n">${i + 1}</span>${sx.html}<span class="rb">${tidK}${rowBtns(i)}</span></div>`;
 }
 function drawEdType() {
   const d = ED.def; let h = '';
@@ -8629,7 +8629,7 @@ function drawSugg() {
   const eqs = A.eq === 'kv' ? new Set(['']) : A.eq ? new Set([A.eq]) : new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), have = new Set(edList().map(x => (typeof x === 'string' ? x : Array.isArray(x) ? x[1] : x.l || '').toLowerCase()));
   const all = OEV().filter(e => (!A.del || e.del === A.del) && (!A.typ || e.typ === A.typ) && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()) && toks.every(t => e.n.toLowerCase().includes(t)))
     .sort((a, b) => ((b.kats || []).includes(d.kat) - (a.kats || []).includes(d.kat)) || a.n.localeCompare(b.n, 'da'));
-  $('ed-sugg').innerHTML = all.length ? `<p class="hint">${all.length} øvelser passer. Tryk for at lægge en i blokken.</p><ul class="sugg">${all.slice(0, A.n).map(e => `<li data-ex="${esc(e.n)}"><button type="button" class="sug" data-sug="${esc(e.n)}" aria-label="Læg ${esc(e.n)} i blokken"><span class="sug-t"><b>${esc(e.n)}</b><span class="ex-tags"><span class="et">${esc(DELN[e.del])}</span><span class="et">${esc(TYPN[e.typ])}</span>${e.eq ? `<span class="et">${esc(EQN[e.eq])}</span>` : ''}${e.niv ? `<span class="et">${['', 'Let', 'Mellem', 'Svær'][e.niv]}</span>` : ''}</span>${e.desc ? `<span class="meta">${esc(e.desc)}</span>` : ''}</span><span class="sug-add" aria-hidden="true">Tilføj</span></button>${playBtn(e.n)}</li>`).join('')}</ul>${all.length > A.n ? '<button class="quiet" type="button" data-ed="more">Vis flere</button>' : ''}` : '<p class="hint">Ingen øvelser passer. Vælg en anden kropsdel eller type, eller skriv selv en øvelse.</p>';
+  $('ed-sugg').innerHTML = all.length ? `<p class="hint">${all.length} øvelser passer. Tryk for at lægge en i blokken.</p><ul class="sugg">${all.slice(0, A.n).map(e => `<li data-ex="${esc(e.n)}"><button type="button" class="sug" data-sug="${esc(e.n)}" aria-label="Læg ${esc(e.n)} i blokken"><span class="sug-t"><b>${esc(e.n)}</b><span class="ex-tags"><span class="et">${esc(DELN[e.del])}</span><span class="et">${esc(TYPN[e.typ])}</span>${e.eq ? `<span class="et">${esc(EQN[e.eq])}</span>` : ''}${e.niv ? `<span class="et">${['', 'Let', 'Mellem', 'Svær'][e.niv]}</span>` : ''}</span>${e.desc ? `<span class="meta">${esc(e.desc)}</span>` : ''}</span><span class="sug-add" aria-hidden="true">Tilføj</span></button></li>`).join('')}</ul>${all.length > A.n ? '<button class="quiet" type="button" data-ed="more">Vis flere</button>' : ''}` : '<p class="hint">Ingen øvelser passer. Vælg en anden kropsdel eller type, eller skriv selv en øvelse.</p>';
 }
 const edList = () => ED.def.kind === 'iv' ? ED.def.items : ED.def.kind === 'pair' ? ED.def.rows : ED.def.steps;
 const edBlank = () => ED.def.kind === 'iv' ? '' : ED.def.kind === 'pair' ? ['', ''] : { l: '', s: 30, k: 'w' };
