@@ -331,7 +331,7 @@ dialog[open]{display:flex;flex-direction:column}
 .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) auto;padding:6px 0}
 .erow.ex.duo .duo-sep{padding-left:4px}
 .duo-parts{display:flex;flex-direction:column;gap:4px;min-width:0}
-.duo-part{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr);gap:6px;align-items:center}
+.duo-part{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr);gap:6px;align-items:center}
 .duo-part select,.duo-part .field{width:100%;min-width:0;padding:7px 8px}
 .combo{position:relative;min-width:0}
 .combo-btn{width:100%;text-align:left;padding:7px 30px 7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
@@ -344,11 +344,11 @@ dialog[open]{display:flex;flex-direction:column}
 .combo-list li{padding:7px 9px;border-radius:6px;font-size:14.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .combo-list li:hover,.combo-list li.hl{background:var(--wash)}
 .combo-list li.on{color:var(--fit);font-weight:650}
-.erow.ex{display:grid;grid-template-columns:1.7em minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr) auto;gap:6px;align-items:center}
+.erow.ex{display:grid;grid-template-columns:1.7em minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr) auto;gap:6px;align-items:center}
 .erow.ex select,.erow.ex .field{width:100%;min-width:0;padding:7px 8px}
 .erow.ex .rb{display:flex;gap:4px}
 .erow.ex.need .exsel{outline:2px solid var(--go);outline-offset:1px}
-@media (max-width:600px){ .duo-part{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .duo-part .exsel,.duo-part .field{grid-column:1 / -1} .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr)} .erow.ex{grid-template-columns:1.7em minmax(0,1fr) minmax(0,1fr)} .erow.ex>.exsel,.erow.ex>.field{grid-column:2 / -1} .erow.ex .rb{grid-column:2 / -1;justify-content:flex-end} }
+@media (max-width:600px){ .duo-part{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .duo-part .exsel,.duo-part .field{grid-column:1 / -1} .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr)} .erow.ex{grid-template-columns:1.7em minmax(0,1fr) minmax(0,1fr)} .erow.ex>.exsel,.erow.ex>.field,.erow.ex>div.pick:nth-of-type(3),.duo-part>div.pick:nth-of-type(3){grid-column:1 / -1} .erow.ex .rb{grid-column:2 / -1;justify-content:flex-end} }
 
 /* Tilføj øvelse i editoren: kropsdel og type først, så forslag */
 .adder{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--wash);margin-top:4px}
@@ -462,7 +462,7 @@ dialog[open]{display:flex;flex-direction:column}
 .ed.slim .erow.addrow .plus{width:40px;height:40px;font-size:22px;font-weight:700;border-radius:10px;border:1px dashed var(--ink);background:transparent;color:var(--ink);flex:none}
 .ed.slim .erow.addrow .plus:hover,.ed.slim .erow.addrow .plus:focus-visible{background:var(--ink);color:var(--bg)}
 .ed.slim .erow.addrow .hint{margin:0;font-size:14.5px}
-@media (min-width:601px){ .ed.slim .erow.ex{grid-template-columns:1.7em minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr) 172px} .ed.slim .erows.seq .erow.ex{grid-template-columns:1.7em minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr) 392px} .ed.slim .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 172px} .ed.slim .erows.seq .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 392px} .ed.slim .erow.head .rb{justify-content:flex-start} }
+@media (min-width:601px){ .ed.slim .erow.ex{grid-template-columns:1.7em minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr) 172px} .ed.slim .erows.seq .erow.ex{grid-template-columns:1.7em minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr) 392px} .ed.slim .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 172px} .ed.slim .erows.seq .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 392px} .ed.slim .erow.head .rb{justify-content:flex-start} }
 .ed.slim .erow .n{font-size:14px;font-weight:650}
 .ed.slim .erow select,.ed.slim .erow .field{font-size:15.5px;padding:10px 11px;border-radius:9px}
 .ed.slim .erow select.sm{width:118px}
@@ -834,18 +834,18 @@ const BANK=[["3/4 Sit-Up",0,2,0,0,"Lie down on the floor and secure your feet. Y
 const KILDER = ["Inspireret af Hilary Lissenden, The Complete Guide to Boxing Fitness", "Convict Conditioning Volume II: The Ultimate Bodyweight Squat Course (Paul \"Coach\" Wade)", "Convict Conditioning Volume 3 – Leg Raises: Six-Pack from Hell (Paul \"Coach\" Wade)", "Convict Conditioning Volume 5 – Maximum Strength: The One-Arm Pullup Series (Paul \"Coach\" Wade)", "You Are Your Own Gym: The Bible of Bodyweight Exercises (Mark Lauren)", "100 No-Equipment Workouts, Volume 3 (N. Rey, Darebee, 2018)", "Advanced Circuit Training (Debbie Lawrence)", "The Men's Health Big Book of Exercises (Adam Campbell)"];
 /* [navn, kropsdel, type, udstyr, niveau 1-3, beskrivelse, kategorier, kræver makker] */
 const OVELSER = [
-  ["Squat-hold med lige slag", "ben", "slag", "plet", 2, "Sid i bunden af et squat med ret ryg og slå lige slag mod pletterne uden at rejse dig.", "plet", 1],
-  ["Bokse-sit-up", "mave", "styrke", "plet", 2, "Sit-up med fødderne låst af makkeren. I toppen slås 4 lige slag mod pletterne, så ned igen.", "abs", 1],
-  ["Albueblok med rotation", "mave", "styrke", "plet", 2, "Sid i V-hold og drej fra side til side med albuerne tæt på kroppen, mens makkeren tapper let på albuerne med pletterne.", "abs", 1],
-  ["Stempelarme", "arme", "cardio", "", 1, "Stå over for makkeren, hold hinanden i hænderne og kør armene skiftevis ind og ud så hurtigt som muligt.", "warm", 1],
-  ["Makkerfange", "krop", "cardio", "", 1, "I boksestilling prøver du at røre makkerens forreste fod eller krop, mens makkeren undviger med fodarbejde. Byt roller.", "warm", 1],
-  ["Skub-væk", "krop", "cardio", "plet", 2, "Efter en jab finter pletholderen. Slageren skubber sig væk fra forreste fod og går straks ind igen med 1-2.", "plet", 1],
-  ["Y-slag (brede pletter)", "arme", "slag", "plet", 3, "Pletterne holdes bredt ude til siderne. Lange slag med rotation fra taljen. Ikke ved ondt i ryggen.", "plet", 1],
+  ["Squat-hold med lige slag", "ben", "slag", "plet", 2, "Sid i bunden af et squat med ret ryg og slå lige slag mod pletterne uden at rejse dig.", "plet", 2],
+  ["Bokse-sit-up", "mave", "styrke", "plet", 2, "Sit-up med fødderne låst af makkeren. I toppen slås 4 lige slag mod pletterne, så ned igen.", "abs", 2],
+  ["Albueblok med rotation", "mave", "styrke", "plet", 2, "Sid i V-hold og drej fra side til side med albuerne tæt på kroppen, mens makkeren tapper let på albuerne med pletterne.", "abs", 2],
+  ["Stempelarme", "arme", "cardio", "", 1, "Stå over for makkeren, hold hinanden i hænderne og kør armene skiftevis ind og ud så hurtigt som muligt.", "warm", 2],
+  ["Makkerfange", "krop", "cardio", "", 1, "I boksestilling prøver du at røre makkerens forreste fod eller krop, mens makkeren undviger med fodarbejde. Byt roller.", "warm", 2],
+  ["Skub-væk", "krop", "cardio", "plet", 2, "Efter en jab finter pletholderen. Slageren skubber sig væk fra forreste fod og går straks ind igen med 1-2.", "plet", 2],
+  ["Y-slag (brede pletter)", "arme", "slag", "plet", 3, "Pletterne holdes bredt ude til siderne. Lange slag med rotation fra taljen. Ikke ved ondt i ryggen.", "plet", 2],
   ["Duk", "krop", "cardio", "", 1, "Gå ned i knæene med ret ryg og blikket fremad, så et tænkt slag går over hovedet. Op igen i guard.", "warm", 0],
   ["Skulderstands-squat, halv dybde", "ben", "styrke", "", 1, "Som skulderstands-squat, men knæene sænkes kun halvvejs. Øg dybden lidt fra gang til gang, til knæene rører panden.", "abs", 0],
   ["Skulderstand-hold", "krop", "statisk", "", 1, "Hold kroppen lodret og strakt i skulderstand med hænderne i lænden. Træk vejret roligt og hold vægten væk fra nakken.", "abs", 0],
   ["Jackknife-stræk ved skammel", "ben", "stræk", "stool", 1, "Hænderne på skamlen, strakte ben og flad ryg. Skub hoften bagud, og mærk strækket bag lårene.", "abs", 0],
-  ["Støttet squat med makker", "ben", "styrke", "", 1, "Stå over for makkeren og hold hinanden i hænderne. Squat helt ned på flade fødder og træk lidt i makkerens hænder for at komme op af bunden.", "gulv", 1],
+  ["Støttet squat med makker", "ben", "styrke", "", 1, "Stå over for makkeren og hold hinanden i hænderne. Squat helt ned på flade fødder og træk lidt i makkerens hænder for at komme op af bunden.", "gulv", 2],
   ["Støttet squat ved power bar", "ben", "styrke", "bar", 1, "Stil power baren lodret i gulvet foran dig og hold om den med begge hænder. Squat dybt og brug kun armene lidt i den nederste tredjedel.", "bar", 0],
   ["Støttet squat med én hånd", "ben", "styrke", "", 2, "Støttet squat, hvor du kun hjælper med én hånd (væg, bar eller makker). Skift hånd midt i sættet.", "bar", 0],
   ["Kvart squat", "ben", "styrke", "", 1, "Fødder i skulderbredde, tæerne lidt ud, armene krydset. Bøj kun en kvart vej ned og stræk op igen. God til mange gentagelser og opvarmning.", "warm", 0],
@@ -860,7 +860,7 @@ const OVELSER = [
   ["Halv etbens squat", "ben", "styrke", "", 3, "På ét ben med det frie ben løftet strakt frem. Sænk til låret er vandret med flad fod, hold kort og pres op. Det frie ben må ikke røre gulvet.", "gulv", 0],
   ["Assisteret etbens-squat med medicinbold", "ben", "styrke", "ball", 3, "Medicinbold ved siden af arbejdsbenet. Squat helt ned på ét ben, sæt hånden på bolden i bunden og pres med den de første centimeter op.", "gulv ball mix", 0],
   ["Assisteret etbens-squat med skammel", "ben", "styrke", "stool", 2, "Som med bold, men hånden presser på en højere skammel, så armen kan hjælpe over et længere stykke.", "gulv", 0],
-  ["Assisteret etbens-squat med makker", "ben", "styrke", "", 2, "Hold makker i én eller begge hænder for balance og squat helt ned på ét ben. Brug armene mindst muligt.", "gulv", 1],
+  ["Assisteret etbens-squat med makker", "ben", "styrke", "", 2, "Hold makker i én eller begge hænder for balance og squat helt ned på ét ben. Brug armene mindst muligt.", "gulv", 2],
   ["Etbens squat (pistol)", "ben", "styrke", "", 3, "Stå på ét ben med det andet strakt frem. Sænk helt ned med flad fod og ret ryg, hold kort og pres op gennem hælen.", "gulv", 0],
   ["Etbens-hop op på skammel", "ben", "spring", "stool", 3, "Kom fra siden, sæt af på ét ben fra cirka vandret lår og hop op på skamlen. Træd ned og gentag. Varm knæene godt op først.", "bag mix", 0],
   ["Etbens-hop på stedet", "ben", "spring", "", 3, "Spring lodret op på ét ben og land blødt på samme ben. Start med det svageste ben og match antallet på det andet.", "gulv", 0],
@@ -890,7 +890,7 @@ const OVELSER = [
   ["Liggende knæløft til siden", "mave", "styrke", "", 2, "Fra knæløft-hold løftes knæene skiftevis mod højre og venstre skulder for at ramme de skrå mavemuskler. Rolig rytme.", "abs", 0],
   ["Benløft med medicinbold mellem fødderne", "mave", "styrke", "ball", 3, "Klem en let medicinbold mellem fødderne og lav liggende benløft med bøjede eller strakte ben. Sænk langsomt.", "mix ball", 0],
   ["V-ups med boldaflevering", "mave", "styrke", "ball", 3, "Hold bolden over hovedet, kom op i en V-up, og aflever bolden til fødderne. Næste gentagelse bringer den tilbage til hænderne.", "ball abs", 0],
-  ["Medicinbold sit-up-kast med makker", "mave", "styrke", "ball", 2, "Sid over for makker med bøjede knæ. Rul tilbage med bolden over hovedet og kast den eksplosivt til makker på vej op.", "ball", 1],
+  ["Medicinbold sit-up-kast med makker", "mave", "styrke", "ball", 2, "Sid over for makker med bøjede knæ. Rul tilbage med bolden over hovedet og kast den eksplosivt til makker på vej op.", "ball", 2],
   ["Knæ-tuck med bold mellem knæene", "mave", "styrke", "ball", 2, "Siddende knæ-tuck på gulv eller skammel med en bold klemt mellem knæene for ekstra spænding i inderlår og kerne.", "ball", 0],
   ["Hofteløft-hold", "ben", "statisk", "", 1, "Lig på ryggen med bøjede knæ, og pres hoften op, til kroppen er lige. Hold stillingen, og klem ballerne sammen hele tiden.", "warm abs", 0],
   ["Strakt bro med fødder på skammel", "ryg", "styrke", "stool", 2, "Sid med hælene på skamlen og hænderne bag dig, og løft hofterne, til kroppen er strakt fra hæl til skulder. Hold kort og sænk.", "abs gulv", 0],
@@ -907,10 +907,10 @@ const OVELSER = [
   ["Barnets stilling", "ryg", "stræk", "", 1, "Sid på hælene og stræk armene frem i gulvet med panden ned. Træk vejret ned i ryggen.", "abs", 0],
   ["Liggende rygrotation", "ryg", "stræk", "", 1, "Lig på ryggen, før de bøjede knæ over til den ene side, mens skuldrene bliver i gulvet. Skift side.", "abs", 0],
   ["Bro-stræk over skammel", "ryg", "stræk", "stool", 2, "Sid foran skamlen og læn ryggen bagover hen over den med armene over hovedet. Blid åbning af bryst og mave.", "abs", 0],
-  ["Lodret makkertræk", "ryg", "styrke", "", 1, "Stå tæt over for makker og tag fat om hinandens underarme. Læn jer langsomt bagud til armene er næsten strakte, hold et sekund, og træk jer op igen ved at samle skulderbladene.", "gulv", 1],
+  ["Lodret makkertræk", "ryg", "styrke", "", 1, "Stå tæt over for makker og tag fat om hinandens underarme. Læn jer langsomt bagud til armene er næsten strakte, hold et sekund, og træk jer op igen ved at samle skulderbladene.", "gulv", 2],
   ["Lodret træk i dørkarm", "ryg", "styrke", "", 1, "Tag fat i en lodret kant med begge hænder i brysthøjde, fødderne tæt ved. Læn kroppen skråt bagud på næsten strakte arme og træk dig tilbage til lodret. Fødder længere væk gør det lettere.", "warm gulv", 0],
-  ["Vandret træk under power bar", "ryg", "styrke", "bar", 2, "To makkere holder power bar i hoftehøjde. Den tredje ligger skråt under med strakt krop og hæle i gulvet og trækker brystet op mod stangen. Højere stang gør det lettere.", "bar gulv", 1],
-  ["Vandret træk under power bar med fødder på skammel", "ryg", "styrke", "bar", 3, "Som vandret træk under stangen, men med hælene på en skammel, så kroppen er vandret. Pres let gennem hælene for hjælp og træk brystet op til stangen.", "bar", 0],
+  ["Vandret træk under power bar", "ryg", "styrke", "bar", 2, "To makkere holder power bar i hoftehøjde. Den tredje ligger skråt under med strakt krop og hæle i gulvet og trækker brystet op mod stangen. Højere stang gør det lettere.", "bar gulv", 3],
+  ["Vandret træk under power bar med fødder på skammel", "ryg", "styrke", "bar", 3, "Som vandret træk under stangen, men med hælene på en skammel, så kroppen er vandret. Pres let gennem hælene for hjælp og træk brystet op til stangen.", "bar", 3],
   ["Bøjet roning med power bar", "ryg", "styrke", "bar", 1, "Hofteknæk med lige ryg og let bøjede knæ. Træk stangen op mod navlen med skuldrene trukket ned, hold et sekund i toppen og sænk roligt.", "bar mix", 0],
   ["Langsom negativ roning med power bar", "ryg", "styrke", "bar", 2, "Træk stangen hurtigt op til maven og sænk den over 4 sekunder. Stop med en lille knæk i albuen i bunden uden at hoppe tilbage op.", "bar", 0],
   ["Statisk roningshold med power bar", "ryg", "statisk", "bar", 2, "I bøjet position: træk stangen op til maven og hold den der med skulderbladene samlet, så længe intervallet varer.", "bar", 0],
@@ -928,12 +928,12 @@ const OVELSER = [
   ["Isometrisk curl-hold i 90 grader", "arme", "statisk", "dumb", 2, "Hold håndvægtene med albuerne bøjet i ret vinkel og overarmene langs kroppen. Svarer til bundpositionen i en halv pullup.", "dumb abs", 0],
   ["Greb-hold med to håndvægte (farmer hold)", "arme", "statisk", "dumb", 1, "Stå oprejst med en tung håndvægt i hver hånd, skuldrene trukket ned og maven spændt. Hold, så længe intervallet varer, for at bygge greb.", "dumb", 0],
   ["Etarms greb-hold med håndvægt", "arme", "statisk", "dumb", 2, "Hold én tung håndvægt i én hånd uden at hælde til siden. Byt hånd halvvejs. Forbereder grebet til arbejde på én arm.", "dumb", 0],
-  ["Håndklædetræk med makker", "ryg", "styrke", "", 2, "Makker står fast og holder midten af et håndklæde. Du holder enderne, læner dig bagud på strakte arme og trækker dig op mod makker igen.", "gulv", 1],
-  ["Ujævnt makkertræk", "ryg", "styrke", "", 2, "Som lodret makkertræk, men kun én hånd holder makkeren. Den frie hånd griber om dit eget håndled og hjælper. Jo længere nede på armen, jo sværere.", "gulv", 1],
-  ["Assisteret etarms-makkertræk", "ryg", "styrke", "", 3, "Én hånd holder makkers underarm, den anden et håndklæde makker holder. Hjælp med håndklædet i bunden og slip det på sidste halvdel.", "gulv", 1],
-  ["Etarms makkertræk", "ryg", "styrke", "", 3, "Læn dig bagud med kun én hånd i makkerens greb og den anden hånd bag ryggen. Træk dig op med samlet skulderblad og spændt krop, og byt arm halvvejs.", "gulv", 1],
-  ["Trækkamp med sjippetov", "arme", "statisk", "rope", 1, "To og to holder hver sin ende af et dobbeltlagt sjippetov og trækker imod hinanden med skuldrene nede og vægten bagud. Ingen ryk, kun jævnt træk.", "gulv", 1],
-  ["Reb-hiv med makker på slidere", "krop", "styrke", "rope", 2, "Makkeren sidder på slidere og holder i den ene ende af sjippetovet. Du står fast og hiver makkeren hen til dig hånd over hånd. Byt roller.", "slide mix gulv", 1],
+  ["Håndklædetræk med makker", "ryg", "styrke", "", 2, "Makker står fast og holder midten af et håndklæde. Du holder enderne, læner dig bagud på strakte arme og trækker dig op mod makker igen.", "gulv", 2],
+  ["Ujævnt makkertræk", "ryg", "styrke", "", 2, "Som lodret makkertræk, men kun én hånd holder makkeren. Den frie hånd griber om dit eget håndled og hjælper. Jo længere nede på armen, jo sværere.", "gulv", 2],
+  ["Assisteret etarms-makkertræk", "ryg", "styrke", "", 3, "Én hånd holder makkers underarm, den anden et håndklæde makker holder. Hjælp med håndklædet i bunden og slip det på sidste halvdel.", "gulv", 2],
+  ["Etarms makkertræk", "ryg", "styrke", "", 3, "Læn dig bagud med kun én hånd i makkerens greb og den anden hånd bag ryggen. Træk dig op med samlet skulderblad og spændt krop, og byt arm halvvejs.", "gulv", 2],
+  ["Trækkamp med sjippetov", "arme", "statisk", "rope", 1, "To og to holder hver sin ende af et dobbeltlagt sjippetov og trækker imod hinanden med skuldrene nede og vægten bagud. Ingen ryk, kun jævnt træk.", "gulv", 2],
+  ["Reb-hiv med makker på slidere", "krop", "styrke", "rope", 2, "Makkeren sidder på slidere og holder i den ene ende af sjippetovet. Du står fast og hiver makkeren hen til dig hånd over hånd. Byt roller.", "slide mix gulv", 2],
   ["Skulderbladstræk stående", "ryg", "styrke", "", 1, "Armene strakt frem eller op. Træk skulderbladene ned og sammen uden at bøje albuerne, slip og gentag. Lærer at holde skuldrene stramme.", "warm", 0],
   ["Skulderblads-armbøjning (scapula push-up)", "ryg", "styrke", "", 1, "I plankeposition med strakte arme: lad brystet synke ved at samle skulderbladene, og skub derefter gulvet væk, så de spredes.", "warm gulv", 0],
   ["Y-T-W-løft på maven", "ryg", "styrke", "", 1, "Lig på maven og løft armene skiftevis i Y-, T- og W-form med tommelfingrene op. Hold kort i toppen af hver form.", "warm gulv", 0],
@@ -946,7 +946,7 @@ const OVELSER = [
   ["Dips på skammel med strakte ben", "arme", "styrke", "stool", 2, "Som skamle-dips, men med strakte ben og hælene i gulvet. Brug fuldt bevægeudslag og ingen gyngen.", "gulv", 0],
   ["Klap-armbøjning", "ryg", "spring", "", 3, "Pres eksplosivt fra gulvet, så hænderne slipper, klap, og land med bløde albuer. Kun få skarpe gentagelser, mens du er frisk.", "mix gulv", 0],
   ["Medicinbold-slam", "krop", "cardio", "ball", 1, "Løft bolden over hovedet på strakte arme og træk den med hele kroppen eksplosivt ned i gulvet foran fødderne. Grib og gentag.", "mix ball", 0],
-  ["Medicinboldkast over hovedet til makker", "krop", "styrke", "ball", 2, "Stå over for makker med 3-4 meters afstand. Kast bolden fra bag hovedet med et kraftigt træk i lats og mave. Makker griber og kaster tilbage.", "ball", 1],
+  ["Medicinboldkast over hovedet til makker", "krop", "styrke", "ball", 2, "Stå over for makker med 3-4 meters afstand. Kast bolden fra bag hovedet med et kraftigt træk i lats og mave. Makker griber og kaster tilbage.", "ball", 2],
   ["Liggende pullover med medicinbold", "ryg", "styrke", "ball", 1, "Lig på ryggen med bolden over hovedet. Træk den op over brystet og ned mod knæene, mens du ruller skuldrene let op i en crunch.", "abs ball", 0],
   ["Spring-burpee med armtræk", "krop", "cardio", "", 2, "Burpee, hvor du i opspringet rækker armene op og trækker albuerne hårdt ned til ribbenene, som om du trak dig op over en stang.", "mix ball", 0],
   ["Hurtige slag på sæk", "arme", "slag", "bag", 1, "Korte lige slag i højt tempo tæt på sækken med garden oppe og skuldrene afslappede men stabile.", "bag", 0],
@@ -1003,10 +1003,10 @@ const OVELSER = [
   ["Skuldertræk med strakte arme", "arme", "statisk", "", 1, "Armene strakt ud til siden. Træk skuldrene op mod ørerne og hold nogle sekunder. Sænk skuldrene med armene oppe og gentag. Håndvægte gør den hårdere.", "dumb warm", 0],
   ["Håndstand mod væg", "arme", "statisk", "", 3, "Gå med fødderne op ad væggen og hænderne ind mod den, til kroppen er lodret. Hold stillingen med spændt krop. Kun for øvede.", "warm", 0],
   ["Håndstandsarmbøjning mod væg", "arme", "styrke", "", 3, "I håndstand mod væggen sænkes hovedet kontrolleret mod gulvet mellem hænderne, og der presses op igen. Hold kernen spændt, og undgå svaj.", "gulv", 0],
-  ["Makker-roning", "ryg", "styrke", "", 2, "Stå over for makker og tag hinanden om håndleddene. Begge læner sig bagover med 90 grader i hoften og trækker skiftevis brystet frem. Fødder tættere på = hårdere.", "gulv", 1],
-  ["Roning under makker", "ryg", "styrke", "", 2, "Lig på ryggen, mens makker står skrævende over brystet og holder dine hænder. Træk brystet op med lige krop, så kun hælene rører gulvet.", "gulv", 1],
+  ["Makker-roning", "ryg", "styrke", "", 2, "Stå over for makker og tag hinanden om håndleddene. Begge læner sig bagover med 90 grader i hoften og trækker skiftevis brystet frem. Fødder tættere på = hårdere.", "gulv", 2],
+  ["Roning under makker", "ryg", "styrke", "", 2, "Lig på ryggen, mens makker står skrævende over brystet og holder dine hænder. Træk brystet op med lige krop, så kun hælene rører gulvet.", "gulv", 2],
   ["Foroverbøjet roning med håndvægte", "ryg", "styrke", "dumb", 1, "Bøj frem med lige ryg, og træk vægtene op mod hoften, mens skulderbladene klemmes sammen. Sænk roligt.", "dumb mix bag", 0],
-  ["Makkermodstands-curl", "arme", "styrke", "", 2, "Makkeren holder igen om dine håndled, mens du curler armene op i fem sekunder. Derefter presser makkeren ned, mens du bremser bevægelsen. Byt roller.", "gulv", 1],
+  ["Makkermodstands-curl", "arme", "styrke", "", 2, "Makkeren holder igen om dine håndled, mens du curler armene op i fem sekunder. Derefter presser makkeren ned, mens du bremser bevægelsen. Byt roller.", "gulv", 2],
   ["Isometrisk curl med egen hånd", "arme", "styrke", "", 1, "Den ene hånd presser ned på den andens håndled, mens den arbejdende arm curler op og ned mod modstanden. Skift arm.", "warm", 0],
   ["Bicepscurl med håndvægte", "arme", "styrke", "dumb", 1, "Rank ryg og albuerne låst ind til siden. Curl vægtene op mod skuldrene og sænk kontrolleret.", "dumb mix", 0],
   ["Omvendt curl (overhåndsgreb)", "arme", "styrke", "dumb", 2, "Stå med vægtene i hænderne og håndfladerne vendt nedad. Curl vægtene op mod skuldrene, og sænk langsomt. Rammer ydersiden af underarmen.", "dumb bar", 0],
@@ -1029,7 +1029,7 @@ const OVELSER = [
   ["Etbens hofteløft på skammel", "ben", "styrke", "stool", 3, "Som hofteløft med hæle på skammel, men kun én hæl på skamlen og det andet ben strakt op mod loftet. Tag alle gentagelser på én side før skift.", "gulv", 0],
   ["Balance på ét ben med lukkede øjne", "ben", "statisk", "", 1, "Stå på ét ben med lukkede øjne, og hold balancen så længe du kan. Sværere: læg hovedet bagover, eller stå på en blød måtte.", "warm", 0],
   ["Benløft på maven (bam bams)", "ben", "styrke", "", 2, "Lig på maven med panden på hænderne. Spred de næsten strakte ben, løft dem fra gulvet og saml hælene i en bue højt oppe. Klem balderne 3 sek.", "gulv", 0],
-  ["Nordic hamstring med makker (ham sandwich)", "ben", "styrke", "", 3, "Stå på knæ på en måtte, makkeren holder anklerne. Fald langsomt forover med ret linje fra knæ til hoved, tag imod med hænderne og træk dig op med baglårene.", "gulv", 1],
+  ["Nordic hamstring med makker (ham sandwich)", "ben", "styrke", "", 3, "Stå på knæ på en måtte, makkeren holder anklerne. Fald langsomt forover med ret linje fra knæ til hoved, tag imod med hænderne og træk dig op med baglårene.", "gulv", 2],
   ["Squat mod væg", "ben", "styrke", "", 1, "Stå med ansigtet mod væggen og tæerne 10-15 cm fra den. Squat ned uden at røre væggen; det lærer knæene at blive bagved tæerne.", "warm", 0],
   ["Squat med pause i bund", "ben", "styrke", "", 2, "Almindelig squat, hvor du holder stille et par sekunder i bunden, før du rejser dig kontrolleret.", "gulv bag", 0],
   ["Squat med håndvægte", "ben", "styrke", "dumb", 2, "Hold en håndvægt i hver hånd langs siden eller ved skuldrene og udfør dybe squats med ret ryg og hælene i gulvet.", "dumb", 0],
@@ -1087,7 +1087,7 @@ const OVELSER = [
   ["V-ups", "mave", "styrke", "", 2, "Lig fladt med strakte arme og ben. Løft arme og ben samtidig, så bryst og knæ mødes over bagdelen, og læn dig tilbage, så skuldre og fødder svæver lige over gulvet.", "abs gulv mix dumb", 0],
   ["Roer-crunch (rowers)", "mave", "styrke", "", 2, "Som V-ups, men armene ror: stræk armene frem når knæene trækkes ind, og træk hænderne til brystet når benene strækkes.", "abs", 0],
   ["Side V-ups", "mave", "styrke", "", 3, "Lig på siden med nederste arm strakt frem i gulvet og øverste hånd på hovedet. Løft de samlede, strakte ben op mod albuen ved kun at bøje i hoften.", "abs", 0],
-  ["Flag med makker som anker", "mave", "styrke", "", 3, "Lig på ryggen og hold fast om makkerens ankler bag hovedet. Løft hele den strakte krop til kun skuldrene rører gulvet, hold 2 sekunder og sænk langsomt.", "gulv", 1],
+  ["Flag med makker som anker", "mave", "styrke", "", 3, "Lig på ryggen og hold fast om makkerens ankler bag hovedet. Løft hele den strakte krop til kun skuldrene rører gulvet, hold 2 sekunder og sænk langsomt.", "gulv", 2],
   ["Swimmers (svømmer på maven)", "ryg", "styrke", "", 2, "Lig på maven med armene strakt frem. Løft højre ben og venstre arm, hold 3 sek. og sænk. Skift diagonal hver gang.", "gulv abs", 0],
   ["Supermans", "ryg", "styrke", "", 2, "Lig på maven med armene strakt frem. Løft arme og ben samtidig, så kun mave og hofte rører gulvet. Hold 3 sek. og sænk.", "abs dumb", 0],
   ["Flyvende superman", "ryg", "styrke", "", 2, "Superman-løft med armene ud til siden i 90 grader i stedet for fremad. Variant: hænder under hagen eller langs siden.", "abs", 0],
@@ -1142,11 +1142,11 @@ const OVELSER = [
   ["Squat med lat-træk-arme", "krop", "cardio", "", 1, "Armene strakt op i bunden af et roligt squat. Når du rejser dig, trækkes albuerne ned langs siden, som om du trak noget ned.", "warm", 0],
   ["Bagudfald med brystpres-arme", "krop", "cardio", "", 1, "Skiftevis bagudfald. I hvert udfald skubbes begge hænder frem i brysthøjde, som et brystpres uden vægt.", "warm", 0],
   ["Tåhævning med armræk", "ben", "cardio", "", 1, "Gå op på tæerne og ræk begge arme mod loftet, sænk hælene og armene igen. Roligt tempo i begyndelsen, så hurtigere.", "warm", 0],
-  ["Makkerstræk af baglår", "ben", "stræk", "", 1, "Lig på ryggen og løft det ene strakte ben. Makkeren sidder i knæstående udfald, støtter benet og fører det langsomt lidt nærmere, når du siger til. Skift ben.", "abs", 1],
-  ["Makkerstræk af bryst", "ryg", "stræk", "", 1, "Sid ret op og før armene bagud. Makkeren holder over albuerne og trækker dem roligt lidt længere bagud og ned, når du er klar.", "abs", 1],
-  ["Makkerstræk af inderlår", "ben", "stræk", "", 1, "Sid med benene spredt og hænderne bag dig. Makkeren sidder over for dig med fødderne på indersiden af dine lår over knæet og presser blidt udad.", "abs", 1],
-  ["Makkerstræk af ryg på skammel", "ryg", "stræk", "stool", 1, "Sid på en skammel og læn dig frem over lårene. Makkeren lægger én hånd ved korsbenet og én mellem skulderbladene og presser dem blidt fra hinanden.", "abs", 1],
-  ["PNF-stræk af baglår med makker", "ben", "stræk", "", 2, "Lig på ryggen med det ene ben strakt op mod makkerens skulder til let spænding. Pres benet mod skulderen nogle sekunder uden at det flytter sig, slap af, og lad makkeren føre det lidt længere. Kun for øvede.", "abs", 1],
+  ["Makkerstræk af baglår", "ben", "stræk", "", 1, "Lig på ryggen og løft det ene strakte ben. Makkeren sidder i knæstående udfald, støtter benet og fører det langsomt lidt nærmere, når du siger til. Skift ben.", "abs", 2],
+  ["Makkerstræk af bryst", "ryg", "stræk", "", 1, "Sid ret op og før armene bagud. Makkeren holder over albuerne og trækker dem roligt lidt længere bagud og ned, når du er klar.", "abs", 2],
+  ["Makkerstræk af inderlår", "ben", "stræk", "", 1, "Sid med benene spredt og hænderne bag dig. Makkeren sidder over for dig med fødderne på indersiden af dine lår over knæet og presser blidt udad.", "abs", 2],
+  ["Makkerstræk af ryg på skammel", "ryg", "stræk", "stool", 1, "Sid på en skammel og læn dig frem over lårene. Makkeren lægger én hånd ved korsbenet og én mellem skulderbladene og presser dem blidt fra hinanden.", "abs", 2],
+  ["PNF-stræk af baglår med makker", "ben", "stræk", "", 2, "Lig på ryggen med det ene ben strakt op mod makkerens skulder til let spænding. Pres benet mod skulderen nogle sekunder uden at det flytter sig, slap af, og lad makkeren føre det lidt længere. Kun for øvede.", "abs", 2],
   ["Rygløft med drej", "ryg", "styrke", "", 2, "Lig på maven med hænderne ved panden. Løft overkroppen, drej mod højre, tilbage til midten og ned. Næste gang mod venstre.", "mix", 0],
   ["Gulvpres med håndvægte", "ryg", "styrke", "dumb", 1, "Lig på ryggen med bøjede knæ og vægtene over brystet. Sænk, til overarmene rører gulvet, og pres op igen uden at låse albuerne.", "dumb mix", 0],
   ["Flyes på gulvet med håndvægte", "ryg", "styrke", "dumb", 1, "Lig på ryggen med vægtene over brystet og let bøjede albuer. Før armene ud til siden i en bue og saml dem igen over brystet.", "dumb mix", 0],
@@ -1172,7 +1172,7 @@ const OVELSER = [
   ["Ottetal med medicinbold", "mave", "styrke", "ball", 2, "Bolden over højre skulder, hug ned mod venstre fod, op over venstre skulder og ned mod højre fod, så den tegner et ottetal.", "ball", 0],
   ["Udfald med bold op over hovedet", "ben", "styrke", "ball", 1, "Hold bolden ved maven. Gå frem i udfald og løft samtidig bolden op over hovedet, sænk den, når du træder tilbage. Variant: drej bolden mod forreste ben.", "ball", 0],
   ["Vægkast med skridt frem", "arme", "styrke", "ball", 2, "Bolden bag hovedet på bøjede arme. Tag et skridt frem og kast den kraftigt mod væggen lidt over gulvet. Grib og gentag; skift forreste ben.", "ball", 0],
-  ["Baglæns kast over hovedet med medicinbold", "krop", "styrke", "ball", 2, "Ryggen til makkeren. Før bolden ned mellem knæene i et halvt squat, og stræk eksplosivt ankler, knæ og hofte, så bolden kastes bagud over hovedet.", "ball", 1],
+  ["Baglæns kast over hovedet med medicinbold", "krop", "styrke", "ball", 2, "Ryggen til makkeren. Før bolden ned mellem knæene i et halvt squat, og stræk eksplosivt ankler, knæ og hofte, så bolden kastes bagud over hovedet.", "ball", 2],
   ["Squatkast mod loftet", "krop", "styrke", "ball", 2, "Bolden ved brystet. Hurtigt squat, og eksploder op, så bolden presses og kastes lige op. Lad den hoppe én gang, grib og gentag. Kræver loftshøjde.", "ball", 0],
   ["Rotationskast mod væg", "mave", "styrke", "ball", 2, "Stå sidelæns til væggen med bolden ved bageste hofte. Drej kraftigt og skub bolden mod væggen, mens vægten flyttes til forreste ben. Grib og gentag.", "ball", 0],
   ["Knæstående brystkast til armbøjning", "ryg", "spring", "ball", 3, "Knæl med bolden ved brystet. Kast den kraftigt frem, fald efter den og tag faldet i en armbøjning. Op på knæ igen; makkeren kan rulle bolden tilbage.", "ball", 0],
@@ -1351,14 +1351,14 @@ const OVELSER = [
   ["Spredt L-hold","mave","statisk","",3,"Sid med benene spredt mindst 90 grader og hænderne i gulvet mellem benene i skulderbredde. Læn dig frem over hænderne, pres skuldrene ned og løft begge ben fri af gulvet. Lettere med én hånd uden for benet.","abs gulv",0],
   ["Kompressionsløft siddende","mave","styrke","",1,"Sid med strakte ben og hænderne i gulvet ved knæene. Pres hænderne i gulvet, spænd forlårene og løft kun benene, som om knæene skal op mod ansigtet. Bagdelen bliver på gulvet. Jo nærmere fødderne hænderne står, jo sværere.","abs",0],
   ["Spredt L-hold med hænderne bagved","mave","statisk","",3,"Sid med spredte ben og hænderne i gulvet bag hoften med fingrene bagud. Skub skuldrene ned, rund lænden og løft de spredte ben så højt du kan. Øvet trin på vej mod V-hold.","abs",0],
-  ["Negativt vandret træk under power bar","ryg","styrke","bar",1,"To makkere holder stangen i hoftehøjde. Træk dig op, så brystet er ved stangen, og sænk dig så over fem sekunder med samlede skulderblade og lige krop. Hjælp med benene op igen.","bar gulv",1],
-  ["Bredt vandret træk under power bar","ryg","styrke","bar",2,"Som vandret træk under stangen, men med bredt greb og albuerne ud til siderne i 60–90 grader. Træk, til brystet når stangen, og hold kroppen stiv som en planke.","bar gulv",1],
-  ["Vandret træk under power bar med hold i toppen","ryg","statisk","bar",2,"Vandret træk under stangen, hvor toppen holdes i 3–5 sekunder med skulderbladene samlede og trukket ned, før du sænker dig. Godt mod runde skuldre.","bar gulv",1],
-  ["Archer-træk under power bar","ryg","styrke","bar",3,"Under stangen trækker den ene arm brystet op, mens den anden arm holdes strakt og glider ud ad stangen til siden. Sænk roligt og skift arm. Kroppen må ikke dreje.","bar gulv",1],
-  ["Etarms vandret træk under power bar","ryg","styrke","bar",3,"Fødderne spredt i gulvet, én hånd på stangen og den anden på brystet. Træk brystet så tæt på stangen som muligt, uden at kroppen drejer. Byt arm halvvejs. Øvet trin.","bar gulv",1],
-  ["Negativ roning under makker","ryg","styrke","",1,"Lig på ryggen, mens makkeren står skrævende over brystet og holder dine hænder. Træk dig op med hjælp fra benene, og sænk dig så langsomt over fem sekunder med lige krop og hælene i gulvet.","gulv",1],
-  ["Roning under makker med hold i toppen","ryg","statisk","",2,"Roning under makker, hvor du holder toppen i 3–5 sekunder med brystet oppe og skulderbladene samlede, før du sænker dig roligt ned.","gulv",1],
-  ["Etarms roning under makker","ryg","styrke","",3,"Makkeren står over brystet og holder din ene hånd med begge sine. Den frie hånd ligger på brystet, fødderne spredt. Træk brystet op uden at kroppen drejer, og skift arm halvvejs.","gulv",1],
+  ["Negativt vandret træk under power bar","ryg","styrke","bar",1,"To makkere holder stangen i hoftehøjde. Træk dig op, så brystet er ved stangen, og sænk dig så over fem sekunder med samlede skulderblade og lige krop. Hjælp med benene op igen.","bar gulv", 3],
+  ["Bredt vandret træk under power bar","ryg","styrke","bar",2,"Som vandret træk under stangen, men med bredt greb og albuerne ud til siderne i 60–90 grader. Træk, til brystet når stangen, og hold kroppen stiv som en planke.","bar gulv", 3],
+  ["Vandret træk under power bar med hold i toppen","ryg","statisk","bar",2,"Vandret træk under stangen, hvor toppen holdes i 3–5 sekunder med skulderbladene samlede og trukket ned, før du sænker dig. Godt mod runde skuldre.","bar gulv", 3],
+  ["Archer-træk under power bar","ryg","styrke","bar",3,"Under stangen trækker den ene arm brystet op, mens den anden arm holdes strakt og glider ud ad stangen til siden. Sænk roligt og skift arm. Kroppen må ikke dreje.","bar gulv", 3],
+  ["Etarms vandret træk under power bar","ryg","styrke","bar",3,"Fødderne spredt i gulvet, én hånd på stangen og den anden på brystet. Træk brystet så tæt på stangen som muligt, uden at kroppen drejer. Byt arm halvvejs. Øvet trin.","bar gulv", 3],
+  ["Negativ roning under makker","ryg","styrke","",1,"Lig på ryggen, mens makkeren står skrævende over brystet og holder dine hænder. Træk dig op med hjælp fra benene, og sænk dig så langsomt over fem sekunder med lige krop og hælene i gulvet.","gulv", 2],
+  ["Roning under makker med hold i toppen","ryg","statisk","",2,"Roning under makker, hvor du holder toppen i 3–5 sekunder med brystet oppe og skulderbladene samlede, før du sænker dig roligt ned.","gulv", 2],
+  ["Etarms roning under makker","ryg","styrke","",3,"Makkeren står over brystet og holder din ene hånd med begge sine. Den frie hånd ligger på brystet, fødderne spredt. Træk brystet op uden at kroppen drejer, og skift arm halvvejs.","gulv", 2],
   ["Hollow-planke (let rundet ryg)","mave","statisk","",1,"Høj planke på hænder og tæer, hvor maven trækkes ind, så ryggen bliver en anelse rundet, og hagen går lidt ned. Hold stillingen helt stille uden at svaje i lænden. Byg op fra 25 til 60 sekunder.","abs",0],
   ["Diagonalplanke på én arm og ét ben","mave","statisk","",3,"Fra høj planke løftes den ene hånd og den modsatte fod, så kun to punkter rører gulvet. Hoften må ikke dreje. Hold 25–60 sekunder og skift side.","abs",0],
   ["Albuevægt (elbow lever)","krop","statisk","",3,"Sæt hænderne i gulvet lidt smallere end skulderbredde, fingrene ud til siderne, og stik albuerne ind i maven lige under navlen. Læn langsomt frem, åbn albuerne og hold kroppen strakt og vandret. Balanceøvelse til de øvede.","abs",0],
@@ -1367,7 +1367,7 @@ const OVELSER = [
   ["Ekscentrisk udrul fra fødderne på slidere","mave","styrke","slide",3,"Stå foroverbøjet med hænderne på slidere ved fødderne. Glid så langsomt frem som muligt på strakte ben; lige før du mister kontrollen, går du ned på knæ og fortsætter til gulvet. Træk tilbage på knæ, og rejs dig op på fødderne igen.","abs slide",0],
   ["Fuld udrul fra fødderne på slidere","mave","styrke","slide",3,"Stå foroverbøjet med hænderne på slidere ved fødderne. Glid hænderne frem med strakte arme, til kroppen er helt strakt lige over gulvet, og træk dig tilbage ved at starte fra skuldrene. Den hårdeste udgave uden vægt.","abs slide",0],
   ["Etbens squat fra skammel (trappe-hjælp)","ben","styrke","stool",2,"Stå på ét ben på skamlen med det frie ben hængende ned ved siden af. Sænk dig, til den frie fod rører gulvet, og pres op igen. Dybden bestemmes af skamlens højde, så det er et trin på vej mod pistol.","gulv",0],
-  ["Sidesquat med makkerstøtte","ben","styrke","",1,"Stå bredt over for makkeren og hold hinanden i hænderne. Sæt dig helt ned over det ene ben med det andet strakt, brug makkeren til at komme op af bunden, og skift side.","gulv",1],
+  ["Sidesquat med makkerstøtte","ben","styrke","",1,"Stå bredt over for makkeren og hold hinanden i hænderne. Sæt dig helt ned over det ene ben med det andet strakt, brug makkeren til at komme op af bunden, og skift side.","gulv", 2],
   ["Sidesquat mod pistol (smal stand)","ben","styrke","",2,"Sidesquat med fødderne tættere på hinanden end normalt. Sæt dig helt ned over det ene ben, mens det andet er strakt med tæerne op, så vægten ligger næsten kun på det ene ben. Skift side hver gang.","gulv",0],
   ["Etbens balance-hold i bøjet knæ","ben","statisk","",1,"Stå på ét ben med det andet strakt lidt frem. Bøj knæet en kvart vej og hold stille, bøj så til halv dybde og hold igen. Knæet skal pege over tæerne hele tiden. Byt ben.","gulv",0],
   ["Dyb step-up på høj skammel","ben","styrke","stool",2,"Sæt foden på en høj skammel, så knæet er over hoften. Træd op uden at sætte af fra gulvfoden, ret dig helt ud på toppen, og sænk dig roligt ned igen. Skift ben efter hvert sæt.","gulv",0],
@@ -1705,7 +1705,7 @@ const OVNOTER = [
   ["90-graders rotation med håndvægte", "arme", "styrke", "dumb", 1, "Løft albuerne til skulderhøjde med underarmene bøjet. Drej underarmene op og ned i 90 grader. Hold albuerne i skulderhøjde hele tiden.", "dumb", 0],
   ["Armbøjning og roning med håndvægte", "ryg", "styrke", "dumb", 1, "Stå i planke med hænderne på vægtene. Lav en armbøjning, og ro så vægten op med højre og venstre arm. Hold hoften stille.", "dumb", 0],
   ["Armbøjninger", "ryg", "styrke", "", 1, "Stå i planke med hænderne under skuldrene. Sænk brystet mod gulvet med albuerne ind til kroppen og pres op igen.", "warm plet ball gulv dumb mix", 0],
-  ["Armbøjninger i trillebør med makker", "ryg", "styrke", "", 1, "Stå på hænderne, mens makkeren holder dine ben som en trillebør. Lav armbøjninger med stram krop og albuerne tæt ind til siden, og byt derefter roller.", "gulv", 1],
+  ["Armbøjninger i trillebør med makker", "ryg", "styrke", "", 1, "Stå på hænderne, mens makkeren holder dine ben som en trillebør. Lav armbøjninger med stram krop og albuerne tæt ind til siden, og byt derefter roller.", "gulv", 2],
   ["Armbøjninger med ræk frem", "ryg", "styrke", "", 1, "Tag en armbøjning, og ræk i toppen den ene arm strakt frem. Skift arm for hver gentagelse, og hold kroppen i én lige linje.", "warm", 0],
   ["Atomic sit-ups", "mave", "styrke", "", 1, "Lig på ryggen med armene over hovedet. Sid op og træk knæene ind mod brystet. Sænk dig kontrolleret ned igen.", "dumb warm", 0],
   ["Baglæns løb", "krop", "løb", "", 1, "Løb baglæns i kontrolleret tempo. Tag korte skridt på forfoden, og kig over skulderen for at holde styr på pladsen.", "warm", 0],
@@ -1742,7 +1742,7 @@ const OVNOTER = [
   ["Etbens hofteløft", "ben", "styrke", "", 1, "Lig på ryggen med den ene fod i gulvet og det andet ben strakt op. Pres hoften op, til kroppen er lige fra knæ til skuldre, spænd ballen, og sænk roligt. Skift ben halvvejs.", "gulv", 0],
   ["Etbens lægløft", "ben", "styrke", "", 1, "Stå på ét ben med strakt knæ og let støtte i væggen. Sænk hælen helt ned, og pres op på tæerne så højt du kan. Skift ben halvvejs.", "gulv", 0],
   ["Foroverbøjet spurt på stedet (football sprint)", "krop", "cardio", "", 1, "Stå foroverbøjet med let bøjede knæ og ret ryg. Spurt på stedet med hurtige, små skridt i vedvarende tempo.", "gulv", 0],
-  ["Frit forsvar", "krop", "cardio", "", 1, "Makkeren slår rolige slag uden kontakt. Du blander frit duk, slip og rul under, og holder garden oppe hele tiden.", "warm", 1],
+  ["Frit forsvar", "krop", "cardio", "", 1, "Makkeren slår rolige slag uden kontakt. Du blander frit duk, slip og rul under, og holder garden oppe hele tiden.", "warm", 2],
   ["Frogger burpee", "krop", "spring", "", 1, "Lav en burpee, og hop så frem i et frøhop. Land blødt med bøjede knæ, og hold kroppen stram i plankestillingen.", "warm gulv", 0],
   ["Frøhop", "krop", "spring", "", 1, "Sæt dig i dyb hug med hænderne i gulvet. Hop frem som en frø, og land blødt i hug igen. Hold brystet oppe og knæene åbne.", "gulv", 0],
   ["Frøhop side til side", "ben", "spring", "", 1, "Sæt dig i dyb hug med hænderne i gulvet. Hop som en frø ud til siden og tilbage igen, og land blødt på hele foden med bøjede knæ.", "gulv", 0],
@@ -1782,7 +1782,7 @@ const OVNOTER = [
   ["Liggende skiftevis strakt benløft", "mave", "styrke", "", 1, "Lig på ryggen. Løft langsomt det ene strakte ben højt op, og sænk det igen. Skift ben, og hold lænden presset ned.", "abs", 0],
   ["Lægstræk mod væg", "ben", "stræk", "", 1, "Stå med hænderne mod væggen og bageste ben strakt med hælen i gulvet. Bøj forreste knæ, til du mærker et stræk i læggen. Bøj derefter også bageste knæ lidt for at strække nederst i læggen. Skift side.", "warm abs", 0],
   ["Løb på stedet", "krop", "cardio", "", 1, "Løb på stedet, og sving armene med. Hold kroppen oprejst, og land let på forfødderne.", "gulv warm", 0],
-  ["Markér makkeren på skulderen", "krop", "cardio", "", 1, "Stå over for makkeren med garden oppe. Gå ind, rør let makkerens skulder, og træk hånden hjem igen, mens makkeren prøver det samme. Hold afstand og kontrol.", "gulv", 1],
+  ["Markér makkeren på skulderen", "krop", "cardio", "", 1, "Stå over for makkeren med garden oppe. Gå ind, rør let makkerens skulder, og træk hånden hjem igen, mens makkeren prøver det samme. Hold afstand og kontrol.", "gulv", 2],
   ["Mavebøjning med hænderne mod lårene", "mave", "styrke", "", 1, "Lig på ryggen med bøjede knæ. Løft overkroppen, og pres hænderne mod lårene. Hold presset et øjeblik, og sænk roligt med nakken afslappet.", "abs", 0],
   ["Mavebøjning med pres over hovedet", "mave", "styrke", "dumb", 1, "Lig på ryggen med vægtene ved skuldrene. Kom op i en mavebøjning, og pres vægtene op over hovedet i toppen. Sænk kontrolleret ned igen.", "dumb mix warm", 0],
   ["Mavebøjninger", "mave", "styrke", "", 1, "Lig på ryggen med bøjede knæ og hænderne ved tindingerne. Løft overkroppen, og sænk den roligt. Træk ikke i nakken.", "warm bag abs dumb mix gulv", 0],
@@ -1815,7 +1815,7 @@ const OVNOTER = [
   ["Russian twists", "mave", "styrke", "", 1, "Sid med let bagudlænet ryg og løftede fødder, hænderne samlet foran brystet. Drej overkroppen fra side til side, og rør evt. gulvet ved hver side. Drej fra maven, ikke kun armene.", "warm dumb bag abs", 0],
   ["Russian twists med håndvægt", "mave", "styrke", "dumb", 1, "Sid med let bagudlænet ryg og løftede fødder, og hold en håndvægt med begge hænder. Drej vægten fra side til side ned ved hoften. Drej fra overkroppen, ikke kun armene.", "dumb mix", 0],
   ["Rygbøjninger", "ryg", "styrke", "", 1, "Lig på maven med hænderne ved tindingerne eller langs siden. Løft brystet roligt fra gulvet med rygmusklerne, og sænk igen. Hold nakken lang og blikket i gulvet.", "warm bag", 0],
-  ["Rygbøjninger, makkeren holder benene", "ryg", "styrke", "", 1, "Lig på maven, mens makkeren knæler bag dig og holder dine ben nede. Løft brystet roligt fra gulvet, og sænk det igen. Hold nakken lang. Byt roller.", "gulv", 1],
+  ["Rygbøjninger, makkeren holder benene", "ryg", "styrke", "", 1, "Lig på maven, mens makkeren knæler bag dig og holder dine ben nede. Løft brystet roligt fra gulvet, og sænk det igen. Hold nakken lang. Byt roller.", "gulv", 2],
   ["Sakse", "mave", "styrke", "", 1, "Lig på ryggen med strakte ben lidt over gulvet og hænderne under lænden eller bag hovedet. Før benene i små, hurtige sakse op og ned eller på kryds. Pres lænden mod gulvet, og hold maven spændt.", "warm abs dumb", 0],
   ["Seal jacks", "krop", "cardio", "", 1, "Lav spræld, men klap armene sammen foran brystet i stedet for over hovedet. Hold tempoet oppe og land blødt.", "warm", 0],
   ["Siddende benpendul over medicinbold", "mave", "styrke", "ball", 1, "Sid med hænderne i gulvet bag dig og bolden foran fødderne. Løft benene, skub dem frem over bolden, og træk dem ind igen uden at røre den. Hold maven spændt.", "ball", 0],
@@ -1839,9 +1839,9 @@ const OVNOTER = [
   ["Skaters", "ben", "spring", "", 1, "Hop fra side til side og land på ét ben. Sving armene med og hold balancen. Land blødt på bøjet knæ.", "warm gulv mix dumb", 0],
   ["Skaters med touch i gulvet", "ben", "spring", "", 1, "Spring fra side til side, land på ét ben, og rør gulvet med modsat hånd. Hold knæet over tæerne og kontrollér hver landing.", "warm", 0],
   ["Skrå mavebøjninger med fod på knæ", "mave", "styrke", "", 1, "Lig med hænderne bag hovedet og den ene fod på det andet knæ. Før albuen mod det modsatte knæ med drej fra overkroppen, og sænk igen. Skift side halvvejs.", "abs", 0],
-  ["Skub væk og ud af linjen", "krop", "cardio", "", 1, "Skub makkerens arm til siden, og træd samtidig ud af slaglinjen. Hold garden oppe, og vær klar til næste slag.", "warm", 1],
+  ["Skub væk og ud af linjen", "krop", "cardio", "", 1, "Skub makkerens arm til siden, og træd samtidig ud af slaglinjen. Hold garden oppe, og vær klar til næste slag.", "warm", 2],
   ["Skulderpres i udfald med modsat arm", "ben", "styrke", "dumb", 1, "Stå i et udfald med vægtene ved skuldrene. Pres den arm op, der er modsat det forreste ben. Hold overkroppen rank, og skift ben halvvejs.", "dumb", 0],
-  ["Skulderpres mod makker", "arme", "styrke", "", 1, "Stå foran makkeren, og pres begge hænder mod makkerens skulder, mens makkeren holder imod. Hold kroppen stram, og skub jævnt. Byt roller halvvejs.", "gulv", 1],
+  ["Skulderpres mod makker", "arme", "styrke", "", 1, "Stå foran makkeren, og pres begge hænder mod makkerens skulder, mens makkeren holder imod. Hold kroppen stram, og skub jævnt. Byt roller halvvejs.", "gulv", 2],
   ["Skulderstands-squat", "ben", "styrke", "", 1, "Lig i skulderstand med hænderne i lænden. Bøj knæ og hofter ned mod panden, og stræk benene op igen. Langsomt og kontrolleret, vægten på øvre ryg og arme, ikke nakken.", "gulv abs", 0],
   ["Skyggeboksning", "krop", "slag", "", 1, "Boks mod en forestillet modstander: bevæg dig i garden, slå lige slag, hooks og uppercuts, og træk hænderne hjem efter hvert slag. Varier tempo og fodarbejde.", "gulv warm bag", 0],
   ["Slag mod loftet", "arme", "slag", "", 1, "Stå med let bøjede knæ. Slå skiftevis lige op mod loftet, og stræk armene helt ud. Drej skuldrene med.", "gulv", 0],
@@ -1881,7 +1881,7 @@ const OVNOTER = [
   ["Toe touch", "mave", "styrke", "", 1, "Lig på ryggen med strakte ben lodret op. Løft overkroppen, og ræk op mod tæerne. Sænk roligt, og hold benene stille.", "abs warm", 0],
   ["Tornado", "mave", "styrke", "", 1, "Sid i V-balance med ben og overkrop løftet. Sving ben og overkrop rundt i store cirkler, og hold maven spændt.", "abs", 0],
   ["Triceps kickback med håndvægte", "arme", "styrke", "dumb", 1, "Bøj let forover med ret ryg og albuerne tæt ind til kroppen. Stræk armene bagud, og bøj dem igen. Kun underarmene bevæger sig.", "dumb", 0],
-  ["Træk makker på slidere", "krop", "styrke", "slide", 1, "Makkeren sidder eller ligger på sliderne og holder i et tov eller dine hænder. Træk makkeren hen over gulvet med lige ryg og benene i arbejde, og byt derefter roller.", "gulv", 1],
+  ["Træk makker på slidere", "krop", "styrke", "slide", 1, "Makkeren sidder eller ligger på sliderne og holder i et tov eller dine hænder. Træk makkeren hen over gulvet med lige ryg og benene i arbejde, og byt derefter roller.", "gulv", 2],
   ["Tuck jump", "krop", "spring", "", 1, "Gå i halv squat og spring eksplosivt op, mens knæene trækkes mod brystet. Brug armene, og land blødt med bøjede knæ.", "warm gulv", 0],
   ["Tuck-hold på ryggen", "mave", "statisk", "", 1, "Lig på ryggen, træk knæene ind over brystet og løft skuldrene let. Pres armene ned mod gulvet ved siden af hofterne, eller hold om knæene, og hold stillingen.", "abs", 0],
   ["Tåhævning", "ben", "styrke", "", 1, "Stå med fødderne i hoftebredde. Kom op på tæerne, og sænk roligt ned igen. Hold balancen med strakte knæ.", "warm mix", 0],
@@ -4191,6 +4191,8 @@ const SUBOF = (needs) => needs.includes('dumb') ? 'dumb' : needs.includes('bar')
 const DELE = [['ben', 'Ben'], ['arme', 'Arme og skuldre'], ['ryg', 'Bryst og ryg'], ['mave', 'Mave'], ['krop', 'Hele kroppen']];
 const TYPER = [['cardio', 'Cardio'], ['løb', 'Løb'], ['styrke', 'Styrke'], ['spring', 'Spring'], ['statisk', 'Statisk hold'], ['stræk', 'Udstræk'], ['slag', 'Slag']];
 const DELN = Object.fromEntries(DELE), TYPN = Object.fromEntries(TYPER);
+/* Makkerformat for en øvelse: 0 alene, 2 = 2 & 2 (én makker), 3 = 3 & 3 (to makkere, fx power bar holdt af to). Feltet mak i OVNOTER/OVELSER. */
+const FMT = [['0', 'Alene'], ['2', '2 & 2'], ['3', '3 & 3']], FMTN = Object.fromEntries(FMT), fmtOf = (e) => String((e && e.mak) || 0);
 const DEL_KW = [
   ['krop', /burpee|bjørn|bear|mountain|climber|walk-?out|spraldemand|jumping jack|plank jack|kombi|thruster|woodchop|frø|frog|sjip|jog|løb|spurt|sprint|høje knæ|hælspark|shuffle|hurtige fødder|slalom|suicide/i],
   ['mave', /mave|crunch|sit-?up|situp|hollow|v-up|v-hold|v-crunch|russian|twist|sakse|toe touch|dead ?bug|cykel|cykling|bicycle|10 cm over|knee tuck|knæ til albue|flutter|heel tap|in-?out|ind\/ud|in-og-ud|reverse crunch|planke|plank|butterfly|ben op|ben i vejret|ben mod loftet|ab crunch|rul|toe|heels to/i],
@@ -4222,7 +4224,7 @@ const OVCANON = (n) => { const k = String(n).trim().toLowerCase(), A = typeof OV
 function OEV() {
   if (OEV_) return OEV_; OEV_ = []; const seen = new Map();
   const put = (o) => { const k = o.n.toLowerCase(); if (seen.has(k)) Object.assign(seen.get(k), o); else { seen.set(k, o); OEV_.push(o); } };
-  const row = ([n, del, typ, eq, niv, desc, kats, mak]) => put({ n, del, typ, eq: eq || '', niv: niv || 1, desc: desc || '', kats: kats ? kats.split(' ') : [], mak: !!mak });
+  const row = ([n, del, typ, eq, niv, desc, kats, mak]) => put({ n, del, typ, eq: eq || '', niv: niv || 1, desc: desc || '', kats: kats ? kats.split(' ') : [], mak: mak === 3 ? 3 : mak ? 2 : 0 });
   if (typeof OVNOTER !== 'undefined') OVNOTER.forEach(row);
   if (typeof OVELSER !== 'undefined') OVELSER.forEach(row);
   /* Korte "Sådan gør du"-tekster til øvelser uden beskrivelse (ovelse-tekst.js). */
@@ -4235,11 +4237,11 @@ let OVX = {};
 const setOvx = (x) => { OVX = x || {}; OEV_ = null; };
 /* En tilfældig plads i en blok skrives "?kropsdel|type" i listen. Tom kropsdel eller type betyder "hvad som helst". */
 const isSlot = (x) => typeof x === 'string' && x[0] === '?';
-const slotOf = (x) => { const [del, typ] = x.slice(1).split('|'); return { del: del || '', typ: typ || '' }; };
-const slotName = (x) => { const o = slotOf(x); return 'Tilfældig: ' + [o.del ? DELN[o.del] : 'hele kroppen', o.typ ? TYPN[o.typ].toLowerCase() : ''].filter(Boolean).join(', '); };
+const slotOf = (x) => { const [del, typ, fmt] = x.slice(1).split('|'); return { del: del || '', typ: typ || '', fmt: fmt || '' }; };
+const slotName = (x) => { const o = slotOf(x); return 'Tilfældig: ' + [o.del ? DELN[o.del] : 'hele kroppen', o.typ ? TYPN[o.typ].toLowerCase() : '', o.fmt ? FMTN[o.fmt].toLowerCase() : ''].filter(Boolean).join(', '); };
 function fillSlots(items, r, eqs) {
   const used = new Set(items.filter(x => !isSlot(x)).map(x => x.toLowerCase()));
-  return items.map(x => { if (!isSlot(x)) return x; const o = slotOf(x), ok = (e) => eqs.has(e.eq) && (!o.del || e.del === o.del);
+  return items.map(x => { if (!isSlot(x)) return x; const o = slotOf(x), ok = (e) => eqs.has(e.eq) && (!o.del || e.del === o.del) && (!o.fmt || fmtOf(e) === o.fmt);
     let pool = OEV().filter(e => ok(e) && (!o.typ || e.typ === o.typ) && !used.has(e.n.toLowerCase()));
     if (!pool.length) pool = OEV().filter(e => ok(e) && !used.has(e.n.toLowerCase()));
     if (!pool.length) return slotName(x);
@@ -4509,7 +4511,7 @@ function timerSegs(p, only) {
     b.inst.segs.forEach(x => out.push({ ...x, b, s0: s }));
   })); return out;
 }
-if (typeof module !== 'undefined') module.exports = { setOvx, BUILTIN, classify, OEV, OVCANON, fillSlots, slotName, DELE, TYPER, suggest, placeBlocks, warmPlan, katPool, KATS, KBY, katOf, subOf, katSections, fillSection, orderPool, mk, avail, isOff, LIB, getById: () => BYID, setCustom, compile, toDef, isOff, BUILTIN, BASEMIN, generate, layout, encode, decode, toText, timerSegs, build, mulberry, EQUIP, ORDER, sectionName, mins, tid, mmss };
+if (typeof module !== 'undefined') module.exports = { setOvx, BUILTIN, classify, OEV, OVCANON, fillSlots, slotName, DELE, TYPER, FMT, fmtOf, suggest, placeBlocks, warmPlan, katPool, KATS, KBY, katOf, subOf, katSections, fillSection, orderPool, mk, avail, isOff, LIB, getById: () => BYID, setCustom, compile, toDef, isOff, BUILTIN, BASEMIN, generate, layout, encode, decode, toText, timerSegs, build, mulberry, EQUIP, ORDER, sectionName, mins, tid, mmss };
 
 /* Salkort: en lille plantegning af salen set ovenfra, som viser, hvordan en rutine foregår.
    salScene(m, inst) tolker rutinen (makkerformat, udstyr, kategori og ord i opsætningen) til en scene:
@@ -7546,7 +7548,7 @@ if (!DURS.includes(st.D)) st.D = 90;
 const ui = Object.assign({ compact: window.innerWidth < 700 }, LS.get('ui', {}));
 let saved = LS.get('saved', []), deleted = LS.get('deleted', []), hist = LS.get('hist', []), histT = LS.get('histT', 0), draftT = LS.get('draftT', 0), draftFrom = '';
 let custom = LS.get('custom', []), pref = LS.get('pref', {}), customT = LS.get('customT', 0), ovx = LS.get('ovx', {});
-let libView = 'rut', OVF = { q: '', del: '', typ: '', eq: 'x', kat: '', src: '' }, ovSel = new Set(), ovEdit = null;
+let libView = 'rut', OVF = { q: '', del: '', typ: '', eq: 'x', fmt: '', kat: '', src: '' }, ovSel = new Set(), ovEdit = null;
 let prog = null, prevIds = new Set(), titleEdited = false, undoState = null, draft = null, view = 'prog', libQ = '', warmOpen = false;
 const ctx = () => ({ avoid: st.avoid, prev: prevIds, hist: new Set(hist.flat()) });
 const idsOf = (p) => p ? p.sections.flatMap(s => s.blocks.map(b => b.mid)) : [];
@@ -7762,8 +7764,10 @@ function exPick(b, d, i, have, p) {
   const want = isSlot(cur) ? slotOf(cur) : oevInfo(shown), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat], eqs = new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), sjip = /sjip/i.test(shown);
   /* Slag holder sig til samme udstyr: slag på sæk byttes kun med andre slag på sæk, pletslag med pletslag */
   const ce = want.typ === 'slag' ? (oevInfo(shown).eq || '') : null;
-  let pool = sjip ? OEV().filter(e => /sjip/i.test(e.n) && !have.has(e.n.toLowerCase())) : OEV().filter(e => e.del === want.del && e.typ === want.typ && eqs.has(e.eq || '') && (ce == null || (e.eq || '') === ce) && !have.has(e.n.toLowerCase()));
-  if (!pool.length) pool = OEV().filter(e => e.del === want.del && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
+  /* Makkerformat følger med: en øvelse alene byttes med en alene, 2 & 2 med 2 & 2, 3 & 3 med 3 & 3 */
+  const fmt = isSlot(cur) ? want.fmt : fmtOf(want), fok = (e) => !fmt || fmtOf(e) === fmt;
+  let pool = sjip ? OEV().filter(e => /sjip/i.test(e.n) && !have.has(e.n.toLowerCase())) : OEV().filter(e => e.del === want.del && e.typ === want.typ && fok(e) && eqs.has(e.eq || '') && (ce == null || (e.eq || '') === ce) && !have.has(e.n.toLowerCase()));
+  if (!pool.length) pool = OEV().filter(e => e.del === want.del && fok(e) && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()));
   return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
 }
 function exRandom(s, bi, i, p) {
@@ -8367,13 +8371,14 @@ function ovShell() {
   <div><label class="lab" for="ov-del">Kropsdel</label><select id="ov-del" data-ovf="del"><option value="">Alle</option>${DELE.map(([k, n]) => `<option value="${k}" ${OVF.del === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
   <div><label class="lab" for="ov-typ">Type</label><select id="ov-typ" data-ovf="typ"><option value="">Alle</option>${TYPER.map(([k, n]) => `<option value="${k}" ${OVF.typ === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
   <div><label class="lab" for="ov-eq">Udstyr</label><select id="ov-eq" data-ovf="eq"><option value="x">Alt</option>${EQL.map(([k, n]) => `<option value="${k}" ${OVF.eq === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+  <div><label class="lab" for="ov-fmt">Format</label><select id="ov-fmt" data-ovf="fmt"><option value="">Alle</option>${FMT.map(([k, n]) => `<option value="${k}" ${OVF.fmt === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
   <div><label class="lab" for="ov-kat">Passer til</label><select id="ov-kat" data-ovf="kat"><option value="">Alle kategorier</option>${KATS.map(K => `<option value="${K.k}" ${OVF.kat === K.k ? 'selected' : ''}>${esc(K.n)}</option>`).join('')}</select></div>
 </div>
   <div class="ov-bar" id="ov-bar"></div><div id="ov-list"></div>`;
 }
 function ovHit() {
   const toks = OVF.q.toLowerCase().split(/\s+/).filter(Boolean);
-  return OEV().filter(e => (!OVF.del || e.del === OVF.del) && (!OVF.typ || e.typ === OVF.typ) && (OVF.eq === 'x' || e.eq === OVF.eq) && (!OVF.kat || (e.kats || []).includes(OVF.kat)) && toks.every(t => (e.n + ' ' + (e.desc || '')).toLowerCase().includes(t)));
+  return OEV().filter(e => (!OVF.del || e.del === OVF.del) && (!OVF.typ || e.typ === OVF.typ) && (OVF.eq === 'x' || e.eq === OVF.eq) && (!OVF.fmt || fmtOf(e) === OVF.fmt) && (!OVF.kat || (e.kats || []).includes(OVF.kat)) && toks.every(t => (e.n + ' ' + (e.desc || '')).toLowerCase().includes(t)));
 }
 function drawOvBar() {
   const n = ovSel.size, iv = prog.sections.flatMap((s, si) => s.blocks.map((b, bi) => ({ s, si, bi, b })));
@@ -8385,6 +8390,7 @@ function ovForm(e) {
   <div><label class="lab" for="of-del">Kropsdel</label><select id="of-del">${DELE.map(([k, n]) => `<option value="${k}" ${d.del === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
   <div><label class="lab" for="of-typ">Type</label><select id="of-typ">${TYPER.map(([k, n]) => `<option value="${k}" ${d.typ === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
   <div><label class="lab" for="of-eq">Udstyr</label><select id="of-eq">${EQL.map(([k, n]) => `<option value="${k}" ${(d.eq || '') === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
+  <div><label class="lab" for="of-fmt">Format</label><select id="of-fmt">${FMT.map(([k, n]) => `<option value="${k}" ${fmtOf(d) === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
   <div><label class="lab" for="of-niv">Niveau</label><select id="of-niv">${[[1, 'Let'], [2, 'Mellem'], [3, 'Svær']].map(([k, n]) => `<option value="${k}" ${(d.niv || 1) === k ? 'selected' : ''}>${n}</option>`).join('')}</select></div>
   <div><label class="lab" for="of-anim">Animation</label><select id="of-anim"><option value="">Automatisk</option>${Object.entries(MOVES).sort((a, b) => a[1].n.localeCompare(b[1].n, 'da')).map(([k, a]) => `<option value="${k}" ${d.anim === k ? 'selected' : ''}>${esc(a.n)}</option>`).join('')}<option value="none" ${d.anim === 'none' ? 'selected' : ''}>Ingen animation</option></select></div>
   <div class="wide"><label class="lab" for="of-desc">Beskrivelse</label><textarea class="field" id="of-desc" rows="2">${esc(d.desc || '')}</textarea></div>
@@ -8397,14 +8403,14 @@ function drawOvList() {
   /* én alfabetisk liste; kropsdelen står som mærke */
   [hit.slice().sort((a, b) => a.n.localeCompare(b.n, 'da'))].forEach((g) => { if (!g.length) return;
     h += `<section class="sec c-mid"><header class="sec-h"><h3>Alle øvelser, alfabetisk</h3><span class="count">${g.length} øvelser</span></header>`;
-    h += g.map(e => { const k = ovKey(e.n), sel = ovSel.has(e.n), tags = [DELN[e.del], TYPN[e.typ], e.niv ? ['', 'Let', 'Mellem', 'Svær'][e.niv] : '', e.eq ? EQN[e.eq] : 'Kropsvægt', e.mak ? 'Med makker' : ''].filter(Boolean);
+    h += g.map(e => { const k = ovKey(e.n), sel = ovSel.has(e.n), tags = [DELN[e.del], TYPN[e.typ], e.niv ? ['', 'Let', 'Mellem', 'Svær'][e.niv] : '', e.eq ? EQN[e.eq] : 'Kropsvægt', e.mak ? FMTN[fmtOf(e)] : ''].filter(Boolean);
       return `<div class="ovrow" data-ovk="${esc(k)}"><input type="checkbox" id="ov-${esc(k)}" data-ovsel="${esc(e.n)}" ${sel ? 'checked' : ''} aria-label="Vælg ${esc(e.n)}"><div class="lname"><label for="ov-${esc(k)}"><b data-ex="${esc(e.n)}">${esc(e.n)}</b></label><span class="ex-tags">${tags.map(t => `<span class="et">${esc(t)}</span>`).join('')}${(e.kats || []).map(x => `<span class="et kt">${esc(KBY[x] ? KBY[x].n : x)}</span>`).join('')}</span>${e.desc ? `<span class="meta">${esc(e.desc)}</span>` : ''}<span class="meta">${esc(ovSrc(e))}${e.ret && !e.egen ? 'rettet af dig' : ''}</span>${ovEdit === k ? ovForm(e) : ''}</div><div class="lacts">${playBtn(e.n)}<button class="btn sm" type="button" data-ov="edit">Ret</button></div></div>`; }).join('');
     h += '</section>';
   });
   if (!hit.length) h += '<p class="empty">Ingen øvelser passer til søgningen.</p>';
   $('ov-list').innerHTML = h;
 }
-function ovRead() { const g = (id) => $(id) && $(id).value; return { anim: g('of-anim') || undefined, del: g('of-del'), typ: g('of-typ'), eq: g('of-eq'), niv: +g('of-niv') || 1, desc: (g('of-desc') || '').trim(), kats: [...$('lib').querySelectorAll('[data-ofk]:checked')].map(x => x.dataset.ofk) }; }
+function ovRead() { const g = (id) => $(id) && $(id).value; return { anim: g('of-anim') || undefined, del: g('of-del'), typ: g('of-typ'), eq: g('of-eq'), mak: +g('of-fmt') || 0, niv: +g('of-niv') || 1, desc: (g('of-desc') || '').trim(), kats: [...$('lib').querySelectorAll('[data-ofk]:checked')].map(x => x.dataset.ofk) }; }
 /* Læg de valgte øvelser i en blok i programmet. Blokken bliver en ændring, der kun gælder i dette program. */
 function ovInto(si, bi) {
   const s = prog.sections[si], b = s && s.blocks[bi]; if (!b) return; const m = BYID[b.mid], d = toDef(m, b.inst, true), names = [...ovSel];
@@ -8482,7 +8488,7 @@ function openEditor(o) {
   if (o.mode === 'new') def = { name: '', kat: o.kat || 'gulv', u: 'egen', kind: o.items ? 'iv' : o.kat === 'plet' || o.kat === 'bag' ? 'pair' : 'iv', items: o.items ? o.items.slice() : undefined };
   else if (o.mode === 'lib') { m = BYID[o.id]; def = toDef(m, build({ mid: m.id, seed: 5, fit: 0 }).inst, false); }
   else { const b = prog.sections[o.s].blocks[o.bi]; m = BYID[b.mid]; def = toDef(m, b.inst, true); }
-  ED = { ...o, m, def: normDef(def), col: 1, back: document.activeElement, slim: !!o.slim, rs: [], add: { del: '', typ: '', eq: '', q: '', n: 24 } }; drawEditor(); $('ed').hidden = false; document.body.style.overflow = 'hidden'; const n = $('ed-name'); if (o.row != null) { const r = $('ed').querySelector(`[data-rex="${o.row}"] .combo-btn`) || $('ed').querySelector(`[data-rex="${o.row}"]`) || $('ed').querySelector(`[data-row="${o.row}"]`); if (r) { r.closest('.erow').scrollIntoView({ block: 'center' }); r.focus(); r.closest('.erow').classList.add('hl'); } } else if (n) n.focus();
+  ED = { ...o, m, def: normDef(def), col: 1, back: document.activeElement, slim: !!o.slim, rs: [], add: { del: '', typ: '', fmt: '', eq: '', q: '', n: 24 } }; drawEditor(); $('ed').hidden = false; document.body.style.overflow = 'hidden'; const n = $('ed-name'); if (o.row != null) { const r = $('ed').querySelector(`[data-rex="${o.row}"] .combo-btn`) || $('ed').querySelector(`[data-rex="${o.row}"]`) || $('ed').querySelector(`[data-row="${o.row}"]`); if (r) { r.closest('.erow').scrollIntoView({ block: 'center' }); r.focus(); r.closest('.erow').classList.add('hl'); } } else if (n) n.focus();
 }
 function closeEditor() { const back = ED && ED.back; $('ed').hidden = true; $('ed').innerHTML = ''; ED = null; document.body.style.overflow = ''; if (back && document.contains(back)) back.focus({ preventScroll: true }); }
 const subOpts = (d) => [...KBY[d.kat].u, ['egen', 'Egne blokke']].map(([u, n]) => `<option value="${u}" ${(d.u || 'egen') === u ? 'selected' : ''}>${esc(n)}</option>`).join('');
@@ -8494,7 +8500,7 @@ function drawEditor() {
   $('ed').classList.toggle('slim', ED.slim);
   $('ed').innerHTML = `<div class="ed-box" role="dialog" aria-modal="true" aria-labelledby="ed-h"><header><h2 class="h2" id="ed-h">${ED.slim ? 'Vælg øvelser: ' + esc(d.name) : ED.mode === 'new' ? 'Byg din egen blok' : 'Tilpas blok'}</h2><span class="sec-acts">${ED.slim ? '<button class="btn sm" type="button" data-ed="full">Flere indstillinger</button>' : ''}<button class="btn sm" type="button" data-ed="close">Luk</button></span></header>
   <div class="ed-cols"><div class="ed-main">
-    ${ED.slim && d.kind === 'iv' ? '<p class="hint">Hver plads har en kropsdel, en type og en øvelse. Vælg kropsdel og type, og vælg så en øvelse, der passer. Vælger du "Tilfældig", trækker programmet en, og "Bland øvelser" trækker en ny. Du kan også skrive en øvelse selv.</p>' : ''}
+    ${ED.slim && d.kind === 'iv' ? '<p class="hint">Hver plads har en kropsdel, en type, et format (alene, 2 & 2 eller 3 & 3) og en øvelse. Vælg kropsdel, type og format, og vælg så en øvelse, der passer. Terningerne trækker tilfældigt. Vælger du "Tilfældig", trækker programmet en, og "Bland øvelser" trækker en ny. Du kan også skrive en øvelse selv.</p>' : ''}
     <div class="ed-full"><div class="ed-grid"><div class="wide"><label class="lab" for="ed-name">Navn</label><input class="field" id="ed-name" data-k="name" value="${esc(d.name)}" autocomplete="off"></div>
       <div><label class="lab" for="ed-kat">Kategori</label><select id="ed-kat" data-k="kat">${KATS.map(K => `<option value="${K.k}" ${d.kat === K.k ? 'selected' : ''}>${esc(K.n)}</option>`).join('')}</select></div>
       <div><label class="lab" for="ed-u">Underkategori</label><select id="ed-u" data-k="u">${subOpts(d)}</select></div>
@@ -8518,41 +8524,42 @@ const oevKnown = (n) => { const a = OEV(); if (a !== OEVA) { OEVA = a; OEVM = ne
 const oevInfo = (n) => { const a = OEV(); if (a !== OEVA) { OEVA = a; OEVM = new Map(a.map(e => [e.n.toLowerCase(), e])); } const k = String(n).trim().toLowerCase(); return OEVM.get(k) || OEVM.get(OVCANON(k)) || classify(String(n), ''); };
 const edGetL = (k) => { const { i, p } = parseKey(k); return stepPart(ED.def, i, p); };
 const edSetL = (k, v) => { const { i, p } = parseKey(k); setStepPart(ED.def, i, p, v); };
-function rowState(i) { const x = edGetL(i); if (!ED.rs[i]) ED.rs[i] = isSlot(x) ? { ...slotOf(x) } : x.trim() ? (({ del, typ }) => ({ del, typ }))(oevInfo(x)) : { del: '', typ: '' }; return ED.rs[i]; }
-const fitsRow = (n, r) => { const e = oevInfo(n); return (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ); };
+function rowState(i) { const x = edGetL(i); if (!ED.rs[i]) ED.rs[i] = isSlot(x) ? { ...slotOf(x) } : x.trim() ? ((e) => ({ del: e.del, typ: e.typ, fmt: fmtOf(e) }))(oevInfo(x)) : { del: '', typ: '', fmt: '' }; return ED.rs[i]; }
+const fitsRow = (n, r) => { const e = oevInfo(n); return (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ) && (!r.fmt || fmtOf(e) === r.fmt); };
 function edEqs() { const d = ED.def, kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat]; return new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]); }
 /* Overskriftsrække i "Vælg øvelser" (samme gitter som rækkerne) */
-const edHead = (seq) => ED.slim ? `<div class="erow ex head" aria-hidden="true"><span class="n">#</span><span>Kropsdel</span><span>Type</span><span>Øvelse</span><span class="rb">${seq ? 'Sek. · arbejde/pause' : ''}</span></div>` : '';
+const edHead = (seq) => ED.slim ? `<div class="erow ex head" aria-hidden="true"><span class="n">#</span><span>Kropsdel</span><span>Type</span><span>Format</span><span>Øvelse</span><span class="rb">${seq ? 'Sek. · arbejde/pause' : ''}</span></div>` : '';
 /* Tom række nederst med "+": lægger en ny række til, hvor kropsdel, type og øvelse vælges */
 const edAddRow = () => ED.slim ? `<div class="erow addrow"><button class="ic plus" type="button" data-ed="addrow" aria-label="Tilføj en række">+</button><span class="hint">Tilføj en række, og vælg kropsdel, type og øvelse</span></div>` : '';
 /* Kropsdel, type og øvelse for én plads (nøgle k: tal eller "ipP"). Bruges af exRow for almindelige trin og for hver del af et duo-trin. */
 function exSelects(k, x, num) {
   const r = rowState(k), sl = isSlot(x), eqs = edEqs(), d = ED.def, seq = d.kind === 'seq';
-  const opts = OEV().filter(e => (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ) && eqs.has(e.eq || '')).sort((a, b) => ((b.kats || []).includes(d.kat) - (a.kats || []).includes(d.kat)) || a.n.localeCompare(b.n, 'da'));
+  const opts = OEV().filter(e => (!r.del || e.del === r.del) && (!r.typ || e.typ === r.typ) && (!r.fmt || fmtOf(e) === r.fmt) && eqs.has(e.eq || '')).sort((a, b) => ((b.kats || []).includes(d.kat) - (a.kats || []).includes(d.kat)) || a.n.localeCompare(b.n, 'da'));
   const cur = !sl && x.trim(), inList = cur && opts.some(e => e.n.toLowerCase() === x.trim().toLowerCase());
-  const sel = (kk, v, list, lab) => `<select data-r${kk}="${k}" aria-label="${lab} for øvelse ${num}"><option value="">${kk === 'del' ? 'Alle kropsdele' : 'Alle typer'}</option>${list.map(([key, n]) => `<option value="${key}" ${v === key ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
+  const sel = (kk, v, list, lab) => `<select data-r${kk}="${k}" aria-label="${lab} for øvelse ${num}"><option value="">${kk === 'del' ? 'Alle kropsdele' : kk === 'typ' ? 'Alle typer' : 'Alle formater'}</option>${list.map(([key, n]) => `<option value="${key}" ${v === key ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
   const exSel = r.txt ? `<input class="field" data-row="${k}"${seq ? ' data-f="l"' : ''} value="${esc(x)}" aria-label="Øvelse ${num}, skriv selv" autocomplete="off" placeholder="Skriv øvelsen">`
     : exCombo(k, x, num, r, opts, sl, cur, inList, seq);
   const dice = (w, lab) => `<button type="button" class="ic dice" data-dice="${w}" data-k="${k}" title="${lab}" aria-label="${lab} for øvelse ${num}">⚄</button>`;
-  return { r, cur, html: `<div class="pick">${sel('del', r.del, DELE, 'Kropsdel')}${dice('del', 'Tilfældig kropsdel')}</div><div class="pick">${sel('typ', r.typ, TYPER, 'Type')}${dice('typ', 'Tilfældig type')}</div><div class="pick exsel">${exSel}${r.txt ? '' : dice('ex', 'Tilfældig øvelse inden for kropsdel og type')}</div>` };
+  return { r, cur, html: `<div class="pick">${sel('del', r.del, DELE, 'Kropsdel')}${dice('del', 'Tilfældig kropsdel')}</div><div class="pick">${sel('typ', r.typ, TYPER, 'Type')}${dice('typ', 'Tilfældig type')}</div><div class="pick"><select data-rfmt="${k}" aria-label="Format for øvelse ${num}" title="Alene, 2 & 2 eller 3 & 3"><option value="">Alle formater</option>${FMT.map(([key, n]) => `<option value="${key}" ${r.fmt === key ? 'selected' : ''}>${n}</option>`).join('')}</select>${dice('fmt', 'Tilfældigt format')}</div><div class="pick exsel">${exSel}${r.txt ? '' : dice('ex', 'Tilfældig øvelse inden for kropsdel og type')}</div>` };
 }
 /* Terningerne i "Vælg øvelser": tilfældig kropsdel, tilfældig type eller tilfældig øvelse på én plads. Kropsdel og type vælges kun blandt dem,
    der har øvelser med blokkens udstyr (og den anden indstilling), og der trækkes straks en øvelse, der passer; "programmet vælger"-pladser beholder det. */
+const slotKey = (r) => `?${r.del || ''}|${r.typ || ''}${r.fmt ? '|' + r.fmt : ''}`;
 function exDice(k, what) {
   const r = rowState(k), x = edGetL(k), eqs = edEqs(), sl = isSlot(x), d = ED.def;
   const have = new Set((d.kind === 'iv' ? d.items : d.steps.map(s => s.l)).flatMap(l => { const m = duo(l); return m ? m : [l]; }).map(l => String(l).trim().toLowerCase()));
-  const fits = (e, del, typ) => (!del || e.del === del) && (!typ || e.typ === typ) && eqs.has(e.eq || '');
+  const fits = (e, del, typ, fmt) => (!del || e.del === del) && (!typ || e.typ === typ) && (!fmt || fmtOf(e) === fmt) && eqs.has(e.eq || '');
   const pickOf = (list) => list.length ? list[Math.floor(Math.random() * list.length)] : null;
-  if (what === 'del' || what === 'typ') {
-    const keys = (what === 'del' ? DELE : TYPER).map(o => o[0]).filter(key => key !== r[what] && OEV().some(e => fits(e, what === 'del' ? key : r.del, what === 'typ' ? key : r.typ)));
+  if (what === 'del' || what === 'typ' || what === 'fmt') {
+    const keys = { del: DELE, typ: TYPER, fmt: FMT }[what].map(o => o[0]).filter(key => key !== r[what] && OEV().some(e => fits(e, what === 'del' ? key : r.del, what === 'typ' ? key : r.typ, what === 'fmt' ? key : r.fmt)));
     const key = pickOf(keys); if (!key) return toast('Der er ikke andet at vælge imellem med blokkens udstyr.');
     r[what] = key;
   }
   r.need = false;
-  if (sl) { edSetL(k, `?${r.del}|${r.typ}`); }
+  if (sl) { edSetL(k, slotKey(r)); }
   else {
-    const pool = OEV().filter(e => fits(e, r.del, r.typ) && !have.has(e.n.toLowerCase()) && e.n.toLowerCase() !== String(x).trim().toLowerCase());
-    const e = pickOf(pool.length ? pool : OEV().filter(e => fits(e, r.del, r.typ)));
+    const pool = OEV().filter(e => fits(e, r.del, r.typ, r.fmt) && !have.has(e.n.toLowerCase()) && e.n.toLowerCase() !== String(x).trim().toLowerCase());
+    const e = pickOf(pool.length ? pool : OEV().filter(e => fits(e, r.del, r.typ, r.fmt)));
     if (!e) return toast('Der er ingen øvelser, der passer til det valg med blokkens udstyr.');
     edSetL(k, e.n);
   }
@@ -8567,7 +8574,7 @@ function exCombo(k, x, num, r, opts, sl, cur, inList, seq) {
 }
 function exChoose(i, value) {
   const r = rowState(i); r.need = false;
-  if (value === '__rand') edSetL(i, `?${r.del}|${r.typ}`); else if (value === '__txt') { r.txt = true; if (isSlot(edGetL(i))) edSetL(i, ''); } else edSetL(i, value);
+  if (value === '__rand') edSetL(i, slotKey(r)); else if (value === '__txt') { r.txt = true; if (isSlot(edGetL(i))) edSetL(i, ''); } else edSetL(i, value);
   drawEdType(); const el = r.txt ? $('ed').querySelector(`[data-row="${i}"]`) : $('ed').querySelector(`[data-rex="${i}"] .combo-btn`); if (el) el.focus();
 }
 function comboClose(c) { if (!c) return; c.querySelector('.combo-list').hidden = true; c.querySelector('.combo-btn').setAttribute('aria-expanded', 'false'); c.classList.remove('open'); }
@@ -8616,7 +8623,7 @@ function drawEdType() {
   else h = `<div class="nums">${numF('ed-rounds', 'Gentag listen', 'rounds', d.rounds, 1, 20)}</div><p class="hint">Hvert trin har sin egen tid. Typen styrer farven i timeren: arbejde er rød, pause er blå.</p>
     <div class="erows">${d.steps.map((x, i) => `<div class="erow"><span class="n">${i + 1}</span><input class="field" data-row="${i}" data-f="l" value="${esc(x.l)}" aria-label="Trin ${i + 1}" autocomplete="off"><input class="field sm" type="number" data-row="${i}" data-f="s" value="${x.s}" min="1" max="7200" aria-label="Sekunder for trin ${i + 1}" inputmode="numeric"><select class="sm" data-row="${i}" data-f="k" aria-label="Type for trin ${i + 1}">${[['w', 'Arbejde'], ['r', 'Pause'], ['s', 'Skift']].map(o => `<option value="${o[0]}" ${x.k === o[0] ? 'selected' : ''}>${o[1]}</option>`).join('')}</select>${rowBtns(i)}</div>`).join('')}</div>`;
   const A = ED.add;
-  $('ed-type').innerHTML = h + `<div class="adder"><p class="lab">Tilføj øvelse: vælg først kropsdel og type</p><div class="adder-f"><select data-add="del" aria-label="Kropsdel"><option value="">Alle kropsdele</option>${DELE.map(([k, n]) => `<option value="${k}" ${A.del === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-add="typ" aria-label="Type"><option value="">Alle typer</option>${TYPER.map(([k, n]) => `<option value="${k}" ${A.typ === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-add="eq" aria-label="Udstyr">${edEqOpts(A.eq)}</select><input class="field" type="search" data-add="q" value="${esc(A.q)}" placeholder="Søg, fx squat" aria-label="Søg i øvelserne" autocomplete="off"></div><div id="ed-sugg"></div><div class="sec-acts">${d.kind === 'iv' ? '<button class="btn sm" type="button" data-ed="addslot">Lad programmet trække en tilfældig af denne slags</button>' : ''}<button class="quiet" type="button" data-ed="addrow">Skriv selv en øvelse</button></div></div>`; edSum(); drawSugg();
+  $('ed-type').innerHTML = h + `<div class="adder"><p class="lab">Tilføj øvelse: vælg først kropsdel, type og format</p><div class="adder-f"><select data-add="del" aria-label="Kropsdel"><option value="">Alle kropsdele</option>${DELE.map(([k, n]) => `<option value="${k}" ${A.del === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-add="typ" aria-label="Type"><option value="">Alle typer</option>${TYPER.map(([k, n]) => `<option value="${k}" ${A.typ === k ? 'selected' : ''}>${n}</option>`).join('')}</select><select data-add="eq" aria-label="Udstyr">${edEqOpts(A.eq)}</select><select data-add="fmt" aria-label="Format"><option value="">Alle formater</option>${FMT.map(([k, n]) => `<option value="${k}" ${A.fmt === k ? 'selected' : ''}>${n}</option>`).join('')}</select><input class="field" type="search" data-add="q" value="${esc(A.q)}" placeholder="Søg, fx squat" aria-label="Søg i øvelserne" autocomplete="off"></div><div id="ed-sugg"></div><div class="sec-acts">${d.kind === 'iv' ? '<button class="btn sm" type="button" data-ed="addslot">Lad programmet trække en tilfældig af denne slags</button>' : ''}<button class="quiet" type="button" data-ed="addrow">Skriv selv en øvelse</button></div></div>`; edSum(); drawSugg();
 }
 /* Udstyrsfilter i "Tilføj øvelse": alt, blokken tillader (standard), kun kropsvægt, eller ét bestemt udstyr. Blokkens eget udstyr står øverst. */
 function edEqOpts(cur) {
@@ -8627,7 +8634,7 @@ function edEqOpts(cur) {
 function drawSugg() {
   const d = ED.def, A = ED.add, toks = A.q.toLowerCase().split(/\s+/).filter(Boolean), kq = { dumb: 'dumb', ball: 'ball', bar: 'bar', slide: 'slide', bag: 'bag', plet: 'plet' }[d.kat];
   const eqs = A.eq === 'kv' ? new Set(['']) : A.eq ? new Set([A.eq]) : new Set(['', ...(d.needs || []), ...(kq ? [kq] : [])]), have = new Set(edList().map(x => (typeof x === 'string' ? x : Array.isArray(x) ? x[1] : x.l || '').toLowerCase()));
-  const all = OEV().filter(e => (!A.del || e.del === A.del) && (!A.typ || e.typ === A.typ) && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()) && toks.every(t => e.n.toLowerCase().includes(t)))
+  const all = OEV().filter(e => (!A.del || e.del === A.del) && (!A.typ || e.typ === A.typ) && (!A.fmt || fmtOf(e) === A.fmt) && eqs.has(e.eq || '') && !have.has(e.n.toLowerCase()) && toks.every(t => e.n.toLowerCase().includes(t)))
     .sort((a, b) => ((b.kats || []).includes(d.kat) - (a.kats || []).includes(d.kat)) || a.n.localeCompare(b.n, 'da'));
   $('ed-sugg').innerHTML = all.length ? `<p class="hint">${all.length} øvelser passer. Tryk for at lægge en i blokken.</p><ul class="sugg">${all.slice(0, A.n).map(e => `<li data-ex="${esc(e.n)}"><button type="button" class="sug" data-sug="${esc(e.n)}" aria-label="Læg ${esc(e.n)} i blokken"><span class="sug-t"><b>${esc(e.n)}</b><span class="ex-tags"><span class="et">${esc(DELN[e.del])}</span><span class="et">${esc(TYPN[e.typ])}</span>${e.eq ? `<span class="et">${esc(EQN[e.eq])}</span>` : ''}${e.niv ? `<span class="et">${['', 'Let', 'Mellem', 'Svær'][e.niv]}</span>` : ''}</span>${e.desc ? `<span class="meta">${esc(e.desc)}</span>` : ''}</span><span class="sug-add" aria-hidden="true">Tilføj</span></button></li>`).join('')}</ul>${all.length > A.n ? '<button class="quiet" type="button" data-ed="more">Vis flere</button>' : ''}` : '<p class="hint">Ingen øvelser passer. Vælg en anden kropsdel eller type, eller skriv selv en øvelse.</p>';
 }
@@ -8678,9 +8685,9 @@ $('ed').addEventListener('input', (e) => {
 $('ed').addEventListener('change', (e) => {
   if (!ED) return; const t = e.target, d = ED.def;
   if (t.name === 'ed-kind') return switchKind(t.value);
-  if (t.dataset.rdel !== undefined || t.dataset.rtyp !== undefined) {
-    const i = t.dataset.rdel ?? t.dataset.rtyp, r = rowState(i), x = edGetL(i); if (t.dataset.rdel !== undefined) r.del = t.value; else r.typ = t.value;
-    if (isSlot(x)) edSetL(i, `?${r.del}|${r.typ}`); else if (x.trim() && !r.txt && !fitsRow(x, r)) { edSetL(i, ''); r.need = true; }
+  if (t.dataset.rdel !== undefined || t.dataset.rtyp !== undefined || t.dataset.rfmt !== undefined) {
+    const i = t.dataset.rdel ?? t.dataset.rtyp ?? t.dataset.rfmt, r = rowState(i), x = edGetL(i); if (t.dataset.rdel !== undefined) r.del = t.value; else if (t.dataset.rtyp !== undefined) r.typ = t.value; else r.fmt = t.value;
+    if (isSlot(x)) edSetL(i, slotKey(r)); else if (x.trim() && !r.txt && !fitsRow(x, r)) { edSetL(i, ''); r.need = true; }
     drawEdType(); const el = $('ed').querySelector(`[data-rex="${i}"] .combo-btn`) || $('ed').querySelector(`[data-rex="${i}"]`) || $('ed').querySelector(`[data-row="${i}"]`); if (el && edGetL(i) === '') { el.focus(); toast(`Vælg en ny øvelse på plads ${parseKey(i).i + 1}, der passer til det, du har valgt.`); } return;
   }
   if (t.dataset.rex !== undefined && t.tagName === 'SELECT') { exChoose(t.dataset.rex, t.value); return; }
@@ -8704,7 +8711,7 @@ $('ed').addEventListener('click', (e) => {
   if (act === 'close') return closeEditor();
   if (act === 'full') { ED.slim = false; drawEditor(); return; }
   if (act === 'addrow') { const i = L.length; L.push(edBlank()); ED.rs[i] = { del: '', typ: '' }; drawEdType(); const el = document.querySelector(`[data-rdel="${i}"]`); if (el) { el.focus(); el.scrollIntoView({ block: 'nearest' }); } return; }
-  if (act === 'addslot') { ED.rs[L.length] = { del: ED.add.del, typ: ED.add.typ }; L.push(`?${ED.add.del}|${ED.add.typ}`); drawEdType(); return toast('En tilfældig øvelse er lagt i blokken.'); }
+  if (act === 'addslot') { ED.rs[L.length] = { del: ED.add.del, typ: ED.add.typ, fmt: ED.add.fmt }; L.push(slotKey(ED.add)); drawEdType(); return toast('En tilfældig øvelse er lagt i blokken.'); }
   if (act === 'more') { ED.add.n += 24; return drawSugg(); }
   if (act === 'addrow') { L.push(edBlank()); drawEdType(); const ins = $('ed-type').querySelectorAll('.erow input.field'); const last = [...ins].filter(x => +x.dataset.row === L.length - 1)[0]; if (last) last.focus(); return; }
   const R = ED.rs; if ((ED.def.kind === 'iv' || ED.slim) && (act === 'up' || act === 'down' || act === 'rm')) { while (R.length < L.length) R.push(undefined); }

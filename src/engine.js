@@ -594,6 +594,8 @@ const SUBOF = (needs) => needs.includes('dumb') ? 'dumb' : needs.includes('bar')
 const DELE = [['ben', 'Ben'], ['arme', 'Arme og skuldre'], ['ryg', 'Bryst og ryg'], ['mave', 'Mave'], ['krop', 'Hele kroppen']];
 const TYPER = [['cardio', 'Cardio'], ['løb', 'Løb'], ['styrke', 'Styrke'], ['spring', 'Spring'], ['statisk', 'Statisk hold'], ['stræk', 'Udstræk'], ['slag', 'Slag']];
 const DELN = Object.fromEntries(DELE), TYPN = Object.fromEntries(TYPER);
+/* Makkerformat for en øvelse: 0 alene, 2 = 2 & 2 (én makker), 3 = 3 & 3 (to makkere, fx power bar holdt af to). Feltet mak i OVNOTER/OVELSER. */
+const FMT = [['0', 'Alene'], ['2', '2 & 2'], ['3', '3 & 3']], FMTN = Object.fromEntries(FMT), fmtOf = (e) => String((e && e.mak) || 0);
 const DEL_KW = [
   ['krop', /burpee|bjørn|bear|mountain|climber|walk-?out|spraldemand|jumping jack|plank jack|kombi|thruster|woodchop|frø|frog|sjip|jog|løb|spurt|sprint|høje knæ|hælspark|shuffle|hurtige fødder|slalom|suicide/i],
   ['mave', /mave|crunch|sit-?up|situp|hollow|v-up|v-hold|v-crunch|russian|twist|sakse|toe touch|dead ?bug|cykel|cykling|bicycle|10 cm over|knee tuck|knæ til albue|flutter|heel tap|in-?out|ind\/ud|in-og-ud|reverse crunch|planke|plank|butterfly|ben op|ben i vejret|ben mod loftet|ab crunch|rul|toe|heels to/i],
@@ -625,7 +627,7 @@ const OVCANON = (n) => { const k = String(n).trim().toLowerCase(), A = typeof OV
 function OEV() {
   if (OEV_) return OEV_; OEV_ = []; const seen = new Map();
   const put = (o) => { const k = o.n.toLowerCase(); if (seen.has(k)) Object.assign(seen.get(k), o); else { seen.set(k, o); OEV_.push(o); } };
-  const row = ([n, del, typ, eq, niv, desc, kats, mak]) => put({ n, del, typ, eq: eq || '', niv: niv || 1, desc: desc || '', kats: kats ? kats.split(' ') : [], mak: !!mak });
+  const row = ([n, del, typ, eq, niv, desc, kats, mak]) => put({ n, del, typ, eq: eq || '', niv: niv || 1, desc: desc || '', kats: kats ? kats.split(' ') : [], mak: mak === 3 ? 3 : mak ? 2 : 0 });
   if (typeof OVNOTER !== 'undefined') OVNOTER.forEach(row);
   if (typeof OVELSER !== 'undefined') OVELSER.forEach(row);
   /* Korte "Sådan gør du"-tekster til øvelser uden beskrivelse (ovelse-tekst.js). */
@@ -638,11 +640,11 @@ let OVX = {};
 const setOvx = (x) => { OVX = x || {}; OEV_ = null; };
 /* En tilfældig plads i en blok skrives "?kropsdel|type" i listen. Tom kropsdel eller type betyder "hvad som helst". */
 const isSlot = (x) => typeof x === 'string' && x[0] === '?';
-const slotOf = (x) => { const [del, typ] = x.slice(1).split('|'); return { del: del || '', typ: typ || '' }; };
-const slotName = (x) => { const o = slotOf(x); return 'Tilfældig: ' + [o.del ? DELN[o.del] : 'hele kroppen', o.typ ? TYPN[o.typ].toLowerCase() : ''].filter(Boolean).join(', '); };
+const slotOf = (x) => { const [del, typ, fmt] = x.slice(1).split('|'); return { del: del || '', typ: typ || '', fmt: fmt || '' }; };
+const slotName = (x) => { const o = slotOf(x); return 'Tilfældig: ' + [o.del ? DELN[o.del] : 'hele kroppen', o.typ ? TYPN[o.typ].toLowerCase() : '', o.fmt ? FMTN[o.fmt].toLowerCase() : ''].filter(Boolean).join(', '); };
 function fillSlots(items, r, eqs) {
   const used = new Set(items.filter(x => !isSlot(x)).map(x => x.toLowerCase()));
-  return items.map(x => { if (!isSlot(x)) return x; const o = slotOf(x), ok = (e) => eqs.has(e.eq) && (!o.del || e.del === o.del);
+  return items.map(x => { if (!isSlot(x)) return x; const o = slotOf(x), ok = (e) => eqs.has(e.eq) && (!o.del || e.del === o.del) && (!o.fmt || fmtOf(e) === o.fmt);
     let pool = OEV().filter(e => ok(e) && (!o.typ || e.typ === o.typ) && !used.has(e.n.toLowerCase()));
     if (!pool.length) pool = OEV().filter(e => ok(e) && !used.has(e.n.toLowerCase()));
     if (!pool.length) return slotName(x);
@@ -912,5 +914,5 @@ function timerSegs(p, only) {
     b.inst.segs.forEach(x => out.push({ ...x, b, s0: s }));
   })); return out;
 }
-if (typeof module !== 'undefined') module.exports = { setOvx, BUILTIN, classify, OEV, OVCANON, fillSlots, slotName, DELE, TYPER, suggest, placeBlocks, warmPlan, katPool, KATS, KBY, katOf, subOf, katSections, fillSection, orderPool, mk, avail, isOff, LIB, getById: () => BYID, setCustom, compile, toDef, isOff, BUILTIN, BASEMIN, generate, layout, encode, decode, toText, timerSegs, build, mulberry, EQUIP, ORDER, sectionName, mins, tid, mmss };
+if (typeof module !== 'undefined') module.exports = { setOvx, BUILTIN, classify, OEV, OVCANON, fillSlots, slotName, DELE, TYPER, FMT, fmtOf, suggest, placeBlocks, warmPlan, katPool, KATS, KBY, katOf, subOf, katSections, fillSection, orderPool, mk, avail, isOff, LIB, getById: () => BYID, setCustom, compile, toDef, isOff, BUILTIN, BASEMIN, generate, layout, encode, decode, toText, timerSegs, build, mulberry, EQUIP, ORDER, sectionName, mins, tid, mmss };
 

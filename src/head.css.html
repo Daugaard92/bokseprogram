@@ -331,7 +331,7 @@ dialog[open]{display:flex;flex-direction:column}
 .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) auto;padding:6px 0}
 .erow.ex.duo .duo-sep{padding-left:4px}
 .duo-parts{display:flex;flex-direction:column;gap:4px;min-width:0}
-.duo-part{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr);gap:6px;align-items:center}
+.duo-part{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr);gap:6px;align-items:center}
 .duo-part select,.duo-part .field{width:100%;min-width:0;padding:7px 8px}
 .combo{position:relative;min-width:0}
 .combo-btn{width:100%;text-align:left;padding:7px 30px 7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;position:relative}
@@ -344,11 +344,11 @@ dialog[open]{display:flex;flex-direction:column}
 .combo-list li{padding:7px 9px;border-radius:6px;font-size:14.5px;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .combo-list li:hover,.combo-list li.hl{background:var(--wash)}
 .combo-list li.on{color:var(--fit);font-weight:650}
-.erow.ex{display:grid;grid-template-columns:1.7em minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr) auto;gap:6px;align-items:center}
+.erow.ex{display:grid;grid-template-columns:1.7em minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr) auto;gap:6px;align-items:center}
 .erow.ex select,.erow.ex .field{width:100%;min-width:0;padding:7px 8px}
 .erow.ex .rb{display:flex;gap:4px}
 .erow.ex.need .exsel{outline:2px solid var(--go);outline-offset:1px}
-@media (max-width:600px){ .duo-part{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .duo-part .exsel,.duo-part .field{grid-column:1 / -1} .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr)} .erow.ex{grid-template-columns:1.7em minmax(0,1fr) minmax(0,1fr)} .erow.ex>.exsel,.erow.ex>.field{grid-column:2 / -1} .erow.ex .rb{grid-column:2 / -1;justify-content:flex-end} }
+@media (max-width:600px){ .duo-part{grid-template-columns:minmax(0,1fr) minmax(0,1fr)} .duo-part .exsel,.duo-part .field{grid-column:1 / -1} .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr)} .erow.ex{grid-template-columns:1.7em minmax(0,1fr) minmax(0,1fr)} .erow.ex>.exsel,.erow.ex>.field,.erow.ex>div.pick:nth-of-type(3),.duo-part>div.pick:nth-of-type(3){grid-column:1 / -1} .erow.ex .rb{grid-column:2 / -1;justify-content:flex-end} }
 
 /* Tilføj øvelse i editoren: kropsdel og type først, så forslag */
 .adder{display:flex;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:var(--wash);margin-top:4px}
@@ -462,7 +462,7 @@ dialog[open]{display:flex;flex-direction:column}
 .ed.slim .erow.addrow .plus{width:40px;height:40px;font-size:22px;font-weight:700;border-radius:10px;border:1px dashed var(--ink);background:transparent;color:var(--ink);flex:none}
 .ed.slim .erow.addrow .plus:hover,.ed.slim .erow.addrow .plus:focus-visible{background:var(--ink);color:var(--bg)}
 .ed.slim .erow.addrow .hint{margin:0;font-size:14.5px}
-@media (min-width:601px){ .ed.slim .erow.ex{grid-template-columns:1.7em minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr) 172px} .ed.slim .erows.seq .erow.ex{grid-template-columns:1.7em minmax(0,.8fr) minmax(0,.8fr) minmax(0,1.8fr) 392px} .ed.slim .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 172px} .ed.slim .erows.seq .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 392px} .ed.slim .erow.head .rb{justify-content:flex-start} }
+@media (min-width:601px){ .ed.slim .erow.ex{grid-template-columns:1.7em minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr) 172px} .ed.slim .erows.seq .erow.ex{grid-template-columns:1.7em minmax(0,.75fr) minmax(0,.75fr) minmax(0,.65fr) minmax(0,1.6fr) 392px} .ed.slim .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 172px} .ed.slim .erows.seq .erow.ex.duo{grid-template-columns:1.7em minmax(0,1fr) 392px} .ed.slim .erow.head .rb{justify-content:flex-start} }
 .ed.slim .erow .n{font-size:14px;font-weight:650}
 .ed.slim .erow select,.ed.slim .erow .field{font-size:15.5px;padding:10px 11px;border-radius:9px}
 .ed.slim .erow select.sm{width:118px}
