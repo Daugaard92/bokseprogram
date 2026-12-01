@@ -400,6 +400,11 @@ dialog[open]{display:flex;flex-direction:column}
 .play{flex:none;display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;padding:0;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font-size:10px;line-height:1;vertical-align:1px}
 .play:hover{border-color:var(--ink)}
 .play-sp{display:inline-block;width:26px}
+/* Kropsdel, type og øvelse med en terning ved siden af: tilfældigt valg inden for det, der står i de andre felter */
+.pick{display:flex;gap:4px;align-items:center;min-width:0}
+.pick>select,.pick>.combo,.pick>.field{flex:1 1 auto;min-width:0;width:auto}
+.ic.dice{flex:0 0 28px;width:28px;height:30px;font-size:17px;color:var(--fit);background:var(--wash);border:1px solid var(--line)}
+.ic.dice:hover{background:var(--fit);color:var(--go-ink)}
 [data-ex]{cursor:help}
 .sugg li{display:flex;align-items:center;gap:6px;padding-right:10px}
 .sugg li .sug{flex:1}

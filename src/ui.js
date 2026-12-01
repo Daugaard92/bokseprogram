@@ -1002,7 +1002,30 @@ function exSelects(k, x, num) {
   const sel = (kk, v, list, lab) => `<select data-r${kk}="${k}" aria-label="${lab} for øvelse ${num}"><option value="">${kk === 'del' ? 'Alle kropsdele' : 'Alle typer'}</option>${list.map(([key, n]) => `<option value="${key}" ${v === key ? 'selected' : ''}>${n}</option>`).join('')}</select>`;
   const exSel = r.txt ? `<input class="field" data-row="${k}"${seq ? ' data-f="l"' : ''} value="${esc(x)}" aria-label="Øvelse ${num}, skriv selv" autocomplete="off" placeholder="Skriv øvelsen">`
     : exCombo(k, x, num, r, opts, sl, cur, inList, seq);
-  return { r, cur, html: sel('del', r.del, DELE, 'Kropsdel') + sel('typ', r.typ, TYPER, 'Type') + exSel };
+  const dice = (w, lab) => `<button type="button" class="ic dice" data-dice="${w}" data-k="${k}" title="${lab}" aria-label="${lab} for øvelse ${num}">⚄</button>`;
+  return { r, cur, html: `<div class="pick">${sel('del', r.del, DELE, 'Kropsdel')}${dice('del', 'Tilfældig kropsdel')}</div><div class="pick">${sel('typ', r.typ, TYPER, 'Type')}${dice('typ', 'Tilfældig type')}</div><div class="pick exsel">${exSel}${r.txt ? '' : dice('ex', 'Tilfældig øvelse inden for kropsdel og type')}</div>` };
+}
+/* Terningerne i "Vælg øvelser": tilfældig kropsdel, tilfældig type eller tilfældig øvelse på én plads. Kropsdel og type vælges kun blandt dem,
+   der har øvelser med blokkens udstyr (og den anden indstilling), og der trækkes straks en øvelse, der passer; "programmet vælger"-pladser beholder det. */
+function exDice(k, what) {
+  const r = rowState(k), x = edGetL(k), eqs = edEqs(), sl = isSlot(x), d = ED.def;
+  const have = new Set((d.kind === 'iv' ? d.items : d.steps.map(s => s.l)).flatMap(l => { const m = duo(l); return m ? m : [l]; }).map(l => String(l).trim().toLowerCase()));
+  const fits = (e, del, typ) => (!del || e.del === del) && (!typ || e.typ === typ) && eqs.has(e.eq || '');
+  const pickOf = (list) => list.length ? list[Math.floor(Math.random() * list.length)] : null;
+  if (what === 'del' || what === 'typ') {
+    const keys = (what === 'del' ? DELE : TYPER).map(o => o[0]).filter(key => key !== r[what] && OEV().some(e => fits(e, what === 'del' ? key : r.del, what === 'typ' ? key : r.typ)));
+    const key = pickOf(keys); if (!key) return toast('Der er ikke andet at vælge imellem med blokkens udstyr.');
+    r[what] = key;
+  }
+  r.need = false;
+  if (sl) { edSetL(k, `?${r.del}|${r.typ}`); }
+  else {
+    const pool = OEV().filter(e => fits(e, r.del, r.typ) && !have.has(e.n.toLowerCase()) && e.n.toLowerCase() !== String(x).trim().toLowerCase());
+    const e = pickOf(pool.length ? pool : OEV().filter(e => fits(e, r.del, r.typ)));
+    if (!e) return toast('Der er ingen øvelser, der passer til det valg med blokkens udstyr.');
+    edSetL(k, e.n);
+  }
+  drawEdType(); const el = $('ed').querySelector(`[data-dice="${what}"][data-k="${k}"]`); if (el) el.focus();
 }
 /* Rulleliste med øvelser som egen komponent (ikke <select>), så hver linje viser animationen ved hover og kan søges i.
    Knappen viser valget; listen åbnes under den. Valg går gennem exChoose(key, value), samme vej som før. */
@@ -1145,6 +1168,7 @@ $('ed').addEventListener('click', (e) => {
     drawEdType(); return toast(`"${en.n}" er lagt i blokken.`); }
   const sg = e.target.closest('[data-sug]');
   if (sg) { const n = sg.dataset.sug, d = ED.def, L0 = edList(); if (d.kind === 'iv') { const i = L0.findIndex(x => !x); if (i >= 0) { L0[i] = n; ED.rs[i] = undefined; } else L0.push(n); } else if (d.kind === 'pair') { const i = L0.findIndex(r => !r[1]); if (i >= 0) L0[i][1] = n; else L0.push(['', n]); } else { const i = L0.findIndex(x => !x.l); if (i >= 0) L0[i].l = n; else L0.push({ l: n, s: 30, k: 'w' }); } drawEdType(); return toast(`"${n}" er lagt i blokken.`); }
+  const dc = e.target.closest('[data-dice]'); if (dc) return exDice(dc.dataset.k, dc.dataset.dice);
   const btn = e.target.closest('[data-ed]'); if (!btn) return; const act = btn.dataset.ed, i = +btn.dataset.i, L = edList();
   if (act === 'close') return closeEditor();
   if (act === 'full') { ED.slim = false; drawEditor(); return; }
