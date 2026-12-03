@@ -378,6 +378,7 @@ dialog[open]{display:flex;flex-direction:column}
 .demo.three{width:330px}
 /* hover-vindue for en rutine */
 .gsign{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:-4px 0 8px}
+.filebar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
 .gsign .hint{margin:0}
 .rdemo{width:380px}
 .rdemo-map{margin:4px 0 8px}
@@ -732,6 +733,7 @@ dialog .tour{position:absolute}
         <p class="hint" id="sync-note">Gemmes i denne browser.</p>
         <div class="gsign" id="gsign" hidden><button class="btn sm" type="button" id="btn-gsign">Log ind med Google</button><span class="hint" id="gsign-note"></span></div>
         <ul id="saved-list"></ul>
+        <div class="filebar" id="filebar"><button class="btn sm" type="button" id="btn-export" title="Gem alle gemte programmer, egne blokke og egne øvelser i en fil">Gem til fil</button><button class="btn sm" type="button" id="btn-import" title="Hent programmer, blokke og øvelser fra en fil, du har gemt før">Hent fra fil</button><input type="file" id="file-in" accept=".json,application/json" hidden></div>
         <form class="codeform" id="codeform" autocomplete="off">
           <div><label class="lab" for="code">Åbn programkode</label><input class="field" id="code" placeholder="BX1-90-…" spellcheck="false"></div>
           <button class="btn sm" type="submit">Åbn</button>
@@ -8074,6 +8076,37 @@ $('saved-list').addEventListener('click', (e) => {
   if (o) { const x = saved.find(y => y.id === o.dataset.open); if (x) openCode(x.code, x.title); }
   if (r) { saved = saved.filter(y => y.id !== r.dataset.rm); deleted = [r.dataset.rm, ...deleted].slice(0, 100); persist(); drawSaved(); }
 });
+/* Gem til fil og hent fra fil: gemte programmer, egne blokke og egne øvelser som én JSON-fil, så de kan flyttes mellem enheder
+   uden Google-konto eller gemmes som sikkerhedskopi. Download er ikke tilladt inde i artifacten, så der skjules knapperne. */
+const antal = (n, en, fl) => `${n} ${n === 1 ? en : fl}`;
+function fileExport() {
+  const data = { app: 'bokseprogram', v: 1, ts: Date.now(), saved, custom, pref, ovx };
+  const name = `bokseprogram-${new Date().toISOString().slice(0, 10)}.json`;
+  try {
+    const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: 'application/json' }));
+    const a = document.createElement('a'); a.href = url; a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 2000);
+    toast(`${antal(saved.length, 'program', 'programmer')}, ${antal(custom.length, 'blok', 'blokke')} og ${antal(Object.keys(ovx).length, 'øvelse', 'øvelser')} er gemt i filen ${name}.`);
+  } catch (e) { toast('Filen kunne ikke gemmes i denne browser.'); }
+}
+function fileImport(text) {
+  let d; try { d = JSON.parse(text); } catch (e) { d = null; }
+  if (!d || d.app !== 'bokseprogram' || !Array.isArray(d.saved)) return toast('Filen kunne ikke læses. Vælg en fil, der er gemt med "Gem til fil".');
+  const before = { saved: saved.slice(), deleted: deleted.slice(), custom: custom.slice(), pref: { ...pref }, ovx: { ...ovx } };
+  const codes = new Set(saved.map(x => x.code)), ids = new Set(saved.map(x => x.id)); let np = 0, nb = 0, no = 0;
+  d.saved.forEach(x => { if (!x || !x.code || codes.has(x.code)) return; const id = x.id && !ids.has(x.id) ? x.id : Date.now().toString(36) + Math.floor(Math.random() * 1296).toString(36);
+    saved.push({ id, title: x.title || 'Program', D: x.D || 60, total: x.total || 0, code: x.code, ts: x.ts || Date.now() }); codes.add(x.code); ids.add(id); np++; });
+  saved.sort((a, b) => (b.ts || 0) - (a.ts || 0)); deleted = deleted.filter(id => !ids.has(id));
+  (Array.isArray(d.custom) ? d.custom : []).forEach(c => { if (!c || !c.id) return; custom = custom.filter(x => x.id !== c.id); custom.push(c); nb++; });
+  if (d.pref && typeof d.pref === 'object') pref = { ...pref, ...d.pref };
+  if (d.ovx && typeof d.ovx === 'object') Object.entries(d.ovx).forEach(([k, o]) => { if (o && typeof o === 'object') { ovx[k] = o; no++; } });
+  persist(); LS.set('ovx', ovx); setOvx(ovx); IDX = null; saveLib(); drawSaved();
+  const undoFile = () => { saved = before.saved; deleted = before.deleted; custom = before.custom; pref = before.pref; ovx = before.ovx; persist(); LS.set('ovx', ovx); setOvx(ovx); IDX = null; saveLib(); drawSaved(); toast('Det hentede er fjernet igen.'); };
+  toast(np || nb || no ? `Hentet fra filen: ${antal(np, 'nyt program', 'nye programmer')}, ${antal(nb, 'blok', 'blokke')} og ${antal(no, 'øvelse', 'øvelser')}.` : 'Alt i filen var der allerede.', np || nb || no ? 'Fortryd' : null, np || nb || no ? undoFile : null);
+}
+$('filebar').hidden = !!window.claude;
+$('btn-export').addEventListener('click', fileExport);
+$('btn-import').addEventListener('click', () => { $('file-in').value = ''; $('file-in').click(); });
+$('file-in').addEventListener('change', () => { const f = $('file-in').files[0]; if (!f) return; const r = new FileReader(); r.onload = () => fileImport(String(r.result || '')); r.onerror = () => toast('Filen kunne ikke læses.'); r.readAsText(f); });
 $('codeform').addEventListener('submit', (e) => { e.preventDefault(); const v = $('code').value.replace(/^.*?(BX1-)/s, '$1').trim(); if (v) openCode(v); });
 /* Delingskode: programkoden plus de egne og ændrede blokke, programmet bruger, så en kollega kan åbne det komplet.
    Format: BX1-… |D.<base64url af JSON-liste med blokdefinitioner>. Åbn programkode forstår begge dele. */

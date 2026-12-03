@@ -96,6 +96,7 @@ Der er ingen testsuite. Jeg testede sådan:
 
 ## Seneste ændringer (3. december 2026)
 
+- **Gem til fil / Hent fra fil** (`#filebar` under "Gemte programmer", `fileExport`/`fileImport` i ui.js): én JSON-fil (`bokseprogram-ÅÅÅÅ-MM-DD.json`, `{ app: 'bokseprogram', v: 1, saved, custom, pref, ovx }`) med gemte programmer, egne blokke og egne øvelser, til sikkerhedskopi og flytning mellem enheder uden Google. Hent fletter: programmer med samme kode springes over (id'er, der findes, får nyt id, og de fjernes fra `deleted`), blokke med samme id erstattes, egne øvelser lægges oven i; derefter `persist()`, `setOvx`, `saveLib()` (skubber til skyen) og besked med Fortryd, der lægger det gamle tilbage. Knapperne skjules i artifacten (`window.claude`), hvor download ikke er tilladt. Test: scratchpad `pw-file.js`.
 - **"Tilfældig anden rutine"** (før "Byt rutine", `data-act="swap"`, `swapBlock`): knappen står nu på alle blokke, også åbnere (`wt: 'open'`, fx w01 og p00) og afsluttere (`role: 'close'`), som før ikke havde den. Rollen følger med (åbner → åbner, ekstra → ekstra, afslutter → afslutter, ellers hele kategorien); findes der ingen anden med samme rolle, tages hele kategorien uden afsluttere. Samme underkategori og cirka samme længde foretrækkes som før. Nu med `remember()` og besked med Fortryd. Test: scratchpad `pw-swap.js`.
 
 ## Seneste ændringer (1. december 2026)
