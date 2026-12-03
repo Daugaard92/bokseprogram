@@ -308,7 +308,7 @@ function blockHtml(s, b, bi) {
     <div class="blk-top"><h4 data-rut="${esc(b.mid)}">${n}</h4><button class="blk-min" type="button" data-act="time" title="Juster tiden" aria-expanded="${TOPEN === b}">${tid(b.secs)}</button></div>
     <div class="tags"><span class="tag grp">${esc(m.grp)}</span><span class="tag">${esc(b.inst.timing)}</span>${u && katOf(m) === s.k ? `<span class="tag">${esc(u)}</span>` : ''}${(m.needs || []).filter(k => k !== s.cat && k !== s.k).map(k => `<span class="tag">${esc(EQN[k])}</span>`).join('')}${m.temp ? '<span class="tag">Tilpasset her</span>' : ''}${b.lock ? '<span class="tag lockt">Låst</span>' : ''}</div>
     ${TOPEN === b ? timePanel(b) : ''}${open && body ? `<div class="blk-body">${body}</div>` : ''}
-    <div class="blk-acts"><button class="quiet" type="button" data-act="timer">Timer</button><button class="quiet" type="button" data-act="time" aria-expanded="${TOPEN === b}">Juster tid</button>${m.role || m.wt === 'open' ? '' : '<button class="quiet" type="button" data-act="swap">Byt rutine</button>'}${m.rand ? '<button class="quiet" type="button" data-act="mix">Bland øvelser</button>' : ''}<button class="quiet" type="button" data-act="edit">Vælg øvelser</button>${exEditable(b) ? '<button class="quiet" type="button" data-act="exrandall" title="Byt alle øvelser i blokken til tilfældige af samme slags">Tilfældig på alle</button><button class="quiet" type="button" data-act="exadd" title="Læg en øvelse mere i blokken; den kan skiftes bagefter">+ Tilføj øvelse</button>' : ''}<button class="quiet" type="button" data-act="lock" aria-pressed="${b.lock ? 'true' : 'false'}" title="Låste blokke bliver stående, når du laver et tilfældigt program">Lås</button>${body ? `<button class="quiet" type="button" data-act="fold" aria-expanded="${open ? 'true' : 'false'}">${open ? 'Skjul indhold' : 'Vis indhold'}</button>` : ''}<span class="spacer"></span><button class="ic" type="button" data-act="up" aria-label="Flyt ${n} op" ${bi === 0 ? 'disabled' : ''}>↑</button><button class="ic" type="button" data-act="down" aria-label="Flyt ${n} ned" ${bi === s.blocks.length - 1 ? 'disabled' : ''}>↓</button><button class="ic" type="button" data-act="del" aria-label="Fjern ${n}">×</button></div>
+    <div class="blk-acts"><button class="quiet" type="button" data-act="timer">Timer</button><button class="quiet" type="button" data-act="time" aria-expanded="${TOPEN === b}">Juster tid</button><button class="quiet" type="button" data-act="swap" title="Byt hele blokken til en tilfældig anden rutine i samme kategori, cirka lige så lang">Tilfældig anden rutine</button>${m.rand ? '<button class="quiet" type="button" data-act="mix">Bland øvelser</button>' : ''}<button class="quiet" type="button" data-act="edit">Vælg øvelser</button>${exEditable(b) ? '<button class="quiet" type="button" data-act="exrandall" title="Byt alle øvelser i blokken til tilfældige af samme slags">Tilfældig på alle</button><button class="quiet" type="button" data-act="exadd" title="Læg en øvelse mere i blokken; den kan skiftes bagefter">+ Tilføj øvelse</button>' : ''}<button class="quiet" type="button" data-act="lock" aria-pressed="${b.lock ? 'true' : 'false'}" title="Låste blokke bliver stående, når du laver et tilfældigt program">Lås</button>${body ? `<button class="quiet" type="button" data-act="fold" aria-expanded="${open ? 'true' : 'false'}">${open ? 'Skjul indhold' : 'Vis indhold'}</button>` : ''}<span class="spacer"></span><button class="ic" type="button" data-act="up" aria-label="Flyt ${n} op" ${bi === 0 ? 'disabled' : ''}>↑</button><button class="ic" type="button" data-act="down" aria-label="Flyt ${n} ned" ${bi === s.blocks.length - 1 ? 'disabled' : ''}>↓</button><button class="ic" type="button" data-act="del" aria-label="Fjern ${n}">×</button></div>
   </div></article>`;
 }
 function warmChooser(has) {
@@ -360,12 +360,17 @@ function drawProg() {
 }
 function swapBlock(s, bi) {
   const b = s.blocks[bi], m = BYID[b.mid], used = new Set(idsOf(prog)), cur = b.secs / 60, r = rng(), u = subOf(m);
-  const cls = (x) => s.k === 'warm' ? (x.wt === 'extra' ? 'extra' : 'main') : 'k';
-  const pool = LIB.filter(x => katOf(x) === s.k && !x.temp && !x.role && !isOff(x) && x.wt !== 'open' && x.id !== 'w04' && x.id !== 'm11' && avail(x, st) && !used.has(x.id) && cls(x) === cls(m) && !(st.grp === '2' && x.grp === '3 & 3'));
+  /* Rollen følger med: en åbner i opvarmningen byttes med en anden åbner, en ekstra med en ekstra, en afslutter med en afslutter */
+  const cls = (x) => s.k === 'warm' ? (x.wt === 'open' ? 'open' : x.wt === 'extra' ? 'extra' : 'main') : (x.role || 'k');
+  const all = LIB.filter(x => katOf(x) === s.k && !x.temp && !isOff(x) && x.id !== 'w04' && x.id !== 'm11' && avail(x, st) && !used.has(x.id) && !(st.grp === '2' && x.grp === '3 & 3'));
+  let pool = all.filter(x => cls(x) === cls(m));
+  if (!pool.length) pool = all.filter(x => x.role !== 'close'); /* findes der ingen anden med samme rolle (fx den eneste åbner), tages hele kategorien */
   if (!pool.length) return toast('Der er ingen anden rutine at bytte til med det valgte udstyr.');
   const cands = orderPool(r, pool, ctx(), st, s.cat).map(x => mk(x, r, cur)).map(nb => ({ nb, d: Math.abs(nb.secs / 60 - cur), same: subOf(BYID[nb.mid]) === u ? 0 : 1 }));
   const close = cands.filter(c => c.d <= Math.max(1.5, cur * 0.3)).sort((a, c) => a.same - c.same);
+  remember();
   const nb = (close[0] || cands.sort((a, c) => a.d - c.d)[0]).nb; nb.lock = b.lock; s.blocks[bi] = nb; drawProg();
+  toast(`${m.name} er byttet til ${BYID[nb.mid].name} (${tid(nb.secs)}).`, 'Fortryd', undo);
 }
 function focusSec(k, sel) {
   const root = document.querySelector(`#prog .sec[data-k="${k}"]`); if (!root) return;

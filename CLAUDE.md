@@ -94,6 +94,10 @@ Der er ingen testsuite. Jeg testede sådan:
 - Synkroniseringen til Claude-kontoen er ikke testet uden for artifacten.
 - Testudgaven (https://claude.ai/artifact/EB5e6VrckgCuPMJNMSu4fx) er fra version 16 udgivet med `capabilities: { db: {}, user: {} }`, så synkroniseringen virker der. Opdateres den originale artifact, skal den have de samme capabilities. Dokumentet ligger under `data/users/<id>/` og kan ikke læses af andre, heller ikke af Claude.
 
+## Seneste ændringer (3. december 2026)
+
+- **"Tilfældig anden rutine"** (før "Byt rutine", `data-act="swap"`, `swapBlock`): knappen står nu på alle blokke, også åbnere (`wt: 'open'`, fx w01 og p00) og afsluttere (`role: 'close'`), som før ikke havde den. Rollen følger med (åbner → åbner, ekstra → ekstra, afslutter → afslutter, ellers hele kategorien); findes der ingen anden med samme rolle, tages hele kategorien uden afsluttere. Samme underkategori og cirka samme længde foretrækkes som før. Nu med `remember()` og besked med Fortryd. Test: scratchpad `pw-swap.js`.
+
 ## Seneste ændringer (1. december 2026)
 
 - **Makkerformat på øvelser** (Mathias' forslag): feltet `mak` i `OVNOTER`/`OVELSER` er nu 0 = alene, 2 = 2 & 2 (én makker), 3 = 3 & 3 (to makkere, de syv træk under power bar, som to holder). `FMT`/`FMTN`/`fmtOf(e)` i engine.js. Det bruges som kropsdel og type: en fjerde vælger "Format" pr. plads i "Vælg øvelser" (`data-rfmt`, terning `data-dice="fmt"`, `rowState().fmt`, `fitsRow`, `slotKey(r)` → `"?del|typ|fmt"`; `slotOf` læser det tredje led, gamle slots uden led = alle formater), filter i "Tilføj øvelse" (`ED.add.fmt`) og i Bibliotek → Øvelser (`OVF.fmt`, mærke "2 & 2"/"3 & 3"), felt på egne øvelser (`of-fmt` → `mak`), og `exPick` holder formatet, så en makkerøvelse kun byttes med en makkerøvelse og en alene med en alene. 40 øvelser er 2 & 2, 7 er 3 & 3. Test: scratchpad `pw-fmt.js`.
